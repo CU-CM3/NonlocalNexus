@@ -1,0 +1,179 @@
+/* Formula typography and horizontal scrolling */
+
+.math-display {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 12px 0;
+    margin: 8px 0;
+}
+
+.math-inline {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.15em;
+    vertical-align: middle;
+    line-height: normal;
+}
+
+.math-display:focus-visible,
+.math-inline:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.math-inline math {
+    font-size: 1.08em;
+}
+
+math {
+    font-family: 'Cambria Math', 'STIX Two Math', serif;
+}
+
+.formula-fallback {
+    color: #824a22;
+    background: #fff0dd;
+}
+
+/* Statements and source details */
+
+.result-number {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    color: #42674d;
+    white-space: nowrap;
+}
+
+.theorem-body .why {
+    font-size: 15px;
+    color: #476650;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edf1ee;
+}
+
+.theorem-body ul {
+    padding-left: 23px;
+}
+
+.scope-limit {
+    font-size: 14px;
+    color: #695b3a;
+    background: #fcf8ef;
+    padding: 12px 15px;
+    border-radius: 5px;
+}
+
+.source-location {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 20px 0 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e7ede9;
+}
+
+.source-location small {
+    display: block;
+    width: 100%;
+    font-size: 12px;
+}
+
+.source-location > details {
+    width: 100%;
+    font-size: 12px;
+}
+
+.source-location > details small {
+    margin-top: 5px;
+}
+
+/* Numerical evidence and experiment controls */
+
+.evidence-result {
+    border: 1px solid #dce5df;
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 14px 0;
+}
+
+.evidence-result code {
+    word-break: break-all;
+    font-size: 13px;
+}
+
+.evidence-result pre {
+    padding: 12px;
+    background: var(--soft);
+    overflow: auto;
+    font-size: 14px;
+}
+
+.experiment {
+    border: 1px solid #b8d4c1;
+    border-radius: 9px;
+    padding: 24px;
+    background: var(--soft);
+    margin: 20px 0;
+}
+
+.experiment input,
+.experiment select {
+    font-size: 15px;
+    padding: 8px;
+    margin: 0 12px;
+    border: 1px solid #bfd3c5;
+    background: white;
+    border-radius: 4px;
+}
+
+.experiment table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 18px 0;
+}
+
+.experiment td,
+.experiment th {
+    text-align: right;
+    border-bottom: 1px solid #dce8df;
+    padding: 8px;
+}
+
+.experiment td:first-child,
+.experiment th:first-child {
+    text-align: left;
+}
+
+.exp-table {
+    overflow: auto;
+}
+
+@media (max-width: 600px) {
+    .experiment {
+        padding: 14px;
+    }
+}
+
+/* Paper relations and references */
+
+.relation-detail {
+    border-bottom: 1px solid #e0e8e3;
+    padding: 14px 0;
+    font-size: 14px;
+}
+
+.relation-detail summary {
+    font-weight: 600;
+}
+
+.relation-detail summary span {
+    font-weight: normal;
+    color: var(--muted);
+    margin-left: 15px;
+}

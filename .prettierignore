@@ -1,0 +1,7 @@
+feed/
+dist/
+
+# Use npm run format to preserve spacing in JavaScript and Vue expressions.
+*.js
+*.mjs
+*.vue

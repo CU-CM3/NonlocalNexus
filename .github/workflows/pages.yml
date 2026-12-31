@@ -1,0 +1,51 @@
+name: Deploy Nonlocal Nexus to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install dependencies
+        run: npm ci
+      - name: Build and test Nonlocal Nexus
+        env:
+          # Browser-visible project settings. Forks must supply their own values.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || (github.repository == 'CU-CM3/NonlocalNexus' && 'https://cgtjryxslkrokgcpypjd.supabase.co') || '' }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || (github.repository == 'CU-CM3/NonlocalNexus' && 'sb_publishable_IYhzq0R19d5c064nJQBAjw_KN9-1Bfd') || '' }}
+        run: npm test
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

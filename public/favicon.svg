@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="favicon-title favicon-desc">
+  <title id="favicon-title">Nonlocal Nexus</title>
+  <desc id="favicon-desc">Two white letter N shapes share the spine of an open blue book.</desc>
+  <defs>
+    <filter id="recess" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dy="6" result="depth"/>
+      <feComposite in="SourceAlpha" in2="depth" operator="out" result="shade"/>
+      <feFlood flood-color="#032360" flood-opacity=".52"/>
+      <feComposite in2="shade" operator="in"/>
+      <feComposite in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+
+  <path fill="#043a94" d="M24 96Q24 68 52 64Q156 48 256 116V464Q156 396 52 412Q24 416 24 388Z"/>
+  <path fill="#1f7ecd" d="M256 116Q356 48 460 64Q488 68 488 96V388Q488 416 460 412Q356 396 256 464Z"/>
+
+  <g filter="url(#recess)" fill="none" stroke-width="52" stroke-linejoin="round">
+    <path stroke="#d9eeff" d="M96 356V142L256 372V166"/>
+    <path stroke="#fff" d="M256 382V166L416 346V120"/>
+  </g>
+</svg>
