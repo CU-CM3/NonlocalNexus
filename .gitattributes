@@ -1,2 +1,5 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+lean/** text eol=lf
+records/experiment.json -text
+data/** -text
+data/*.zip binary

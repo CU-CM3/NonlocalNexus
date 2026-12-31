@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+*.log
+*.tmp
+*.pyc
+
+# Local website outputs survive a switch from main.
+dist/
+.nexus-build-*/
+.preview/
+.cache/
+supabase/.temp/
+supabase/.branches/

@@ -1,0 +1,13 @@
+name = "Client"
+defaultTargets = ["Client"]
+packagesDir = "../../.lake/packages"
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "NonLocalLib"
+path = "../.."
+
+[[lean_lib]]
+name = "Client"

@@ -1,0 +1,18 @@
+{
+  "arxivByDoi": {},
+  "projects": [
+    {
+      "project": "Pith",
+      "url": "https://pith.science/",
+      "records": [
+        {
+          "arxiv": "1104.4345",
+          "url": "https://pith.science/paper/1104.4345",
+          "checkedAt": "2026-11-13",
+          "version": "arXiv 1104.4345 · Reviewed edition unknown",
+          "scope": "An AI review questions a scaling factor in the proof of Theorem 7.1. Pith marks this concern as unverified."
+        }
+      ]
+    }
+  ]
+}
