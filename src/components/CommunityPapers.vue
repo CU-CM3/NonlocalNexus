@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, ref, shallowRef } from 'vue';
+import { computed, inject, onBeforeUnmount, ref, shallowRef, useId, watch } from 'vue';
 import {
     communityClient,
     contributionKinds,
@@ -8,8 +8,19 @@ import {
     submissionInterval,
 } from '../community.js';
 import { paperHref } from '../router/index.js';
+import { reviewKinds, reviewTargetsKey } from '../reviews.js';
+import { researchRevision, researchSource } from '../research.js';
+import { proposalFields, summarySources } from '../proposals.js';
+import ProposalFields from './ProposalFields.vue';
+import ReviewFields from './ReviewFields.vue';
 
-const { catalog, claims } = defineProps( { catalog: Array, claims: Array } );
+const { library, fixed } = defineProps( {
+    library: Object,
+    fixed: Object,
+} );
+const { papers: catalog = [], claims = [] } = library || {};
+const reviews = inject( reviewTargetsKey );
+const limitId = useId();
 const community = communityClient(
     import.meta.env.VITE_SUPABASE_URL,
     import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
@@ -21,15 +32,53 @@ const notice = ref( '' );
 const remaining = ref( 0 );
 let timer;
 onBeforeUnmount( () => clearInterval( timer ) );
-const emptyDraft = () => ( { kind: 'paper', title: '', doi: '', notes: '', target_id: '' } );
+const emptyDraft = () => ( {
+    kind: fixed?.kind || 'paper',
+    title: '',
+    doi: '',
+    notes: '',
+    verdict: '',
+    scope: 'project',
+    field: '',
+    papers: [],
+    source: '',
+    target_id: fixed?.claim.id || '',
+} );
 const draft = ref( emptyDraft() );
 const isPaper = computed( () => draft.value.kind === 'paper' );
+const reviewing = computed( () => Object.hasOwn( reviewKinds, draft.value.kind ) );
+const review = computed( () => reviewing.value && reviews.value.get( draft.value.target_id ) );
+const proposal = computed( () => proposalFields[ draft.value.kind ] );
+const notesLabel = computed( () => {
+    if ( proposal.value ) return proposal.value.label;
+    if ( reviewing.value ) return 'Reasons for your assessment';
+    return isPaper.value ? 'Notes (optional)' : 'Notes';
+} );
+watch(
+    () => draft.value.kind,
+    ( kind ) => {
+        if ( !fixed ) draft.value.target_id = '';
+        if ( kind === 'summary' && ![ 'field', 'papers' ].includes( draft.value.scope ) )
+            draft.value.scope = 'field';
+        error.value = '';
+    },
+);
+watch(
+    () => draft.value.target_id,
+    () => {
+        draft.value.verdict = '';
+    },
+);
 const entries = shallowRef( null );
+const sources = computed( () => summarySources( library, entries.value || [] ) );
 const next = ref( null );
 const targets = computed( () => {
     const byPaper = new Map( catalog.map( ( paper ) => [ paper.id, { paper, results: [] } ] ) );
-    for ( const claim of claims ) byPaper.get( claim.paperId )?.results.push( claim );
-    return [ ...byPaper.values() ];
+    for ( const claim of claims ) {
+        if ( reviewing.value && reviews.value.get( claim.id )?.kind !== draft.value.kind ) continue;
+        byPaper.get( claim.paperId )?.results.push( claim );
+    }
+    return [ ...byPaper.values() ].filter( ( group ) => !reviewing.value || group.results.length );
 } );
 // Links always come from the loaded research release. Keep older IDs readable after a revision.
 const sourceLinks = computed(
@@ -57,7 +106,7 @@ async function load( offset = 0 ) {
     error.value = '';
     try {
         const [ page, open ] = await Promise.all( [
-            community.list( offset ),
+            community.list( offset, fixed ),
             offset ? accepting.value : community.submissionsOpen().catch( () => null ),
         ] );
         accepting.value = open;
@@ -73,14 +122,14 @@ async function load( offset = 0 ) {
 async function submit() {
     if ( busy.value || remaining.value || !accepting.value ) return;
     notice.value = '';
-    const entry = submission( draft.value, catalog, claims );
+    const entry = submission( draft.value, catalog, claims, reviews.value, sources.value );
     error.value = entry.error || '';
     if ( entry.error ) return;
     busy.value = true;
     try {
         await community.submit( entry );
+        notice.value = contributionKinds[ draft.value.kind ] + ' submitted for review.';
         draft.value = emptyDraft();
-        notice.value = contributionKinds[ entry.kind ] + ' submitted for review.';
         startCountdown( submissionInterval );
     } catch ( failure ) {
         if ( failure.status === 429 ) {
@@ -99,21 +148,34 @@ async function submit() {
 </script>
 
 <template>
-    <details v-if="community" class="community" @toggle="$event.target.open && load()">
-        <summary>Community contributions</summary>
+    <details
+        v-if="community"
+        class="community"
+        :class="{ 'result-reviews': fixed }"
+        @toggle="$event.target.open && load()"
+    >
+        <summary>{{ fixed ? reviewKinds[ fixed.kind ] + 's' : 'Community contributions' }}</summary>
         <div class="community-grid">
             <section>
                 <div class="actions">
-                    <h2>Community feed</h2>
+                    <h2>{{ fixed ? 'Reader assessments' : 'Community feed' }}</h2>
                     <button type="button" :disabled="busy" @click="load()">Refresh</button>
                 </div>
-                <p>
+                <p v-if="fixed">
+                    These anonymous reviews cover this version only. They do not change the
+                    verification badge.
+                </p>
+                <p v-else>
                     Maintainers approved these suggestions for display. The research catalog and its
                     verification records stay separate.
                 </p>
-                <p v-if="entries?.length === 0">No approved suggestions yet.</p>
+                <p v-if="entries?.length === 0">
+                    {{ fixed ? 'No published reviews yet.' : 'No approved suggestions yet.' }}
+                </p>
                 <article v-for="entry in entries" :key="entry.id">
-                    <span>{{ contributionKinds[ entry.kind ] }}</span>
+                    <span>
+                        {{ entry.revision ? 'Reader review' : contributionKinds[ entry.kind ] }}
+                    </span>
                     <h3>{{ entry.title }}</h3>
                     <a
                         v-if="entry.doi"
@@ -123,14 +185,61 @@ async function submit() {
                     >
                         {{ entry.doi }}
                     </a>
-                    <div v-if="entry.target_id">
+                    <div v-if="entry.scope">
+                        <template v-if="entry.scope === 'project'">Whole project</template>
+                        <template v-else-if="entry.field">{{ entry.field }}</template>
+                        <template v-for="( id, i ) in entry.ids" :key="id">
+                            {{ i ? ' · ' : '' }}
+                            <a v-if="sourceLinks.has( id )" :href="sourceLinks.get( id )">{{ id }}</a>
+                            <template v-else>{{ id }}</template>
+                        </template>
+                    </div>
+                    <template v-else-if="entry.source">
+                        <details v-if="sources.has( entry.source )">
+                            <summary>
+                                Original · {{ sources.get( entry.source ).group }} ·
+                                {{ sources.get( entry.source ).label }}
+                            </summary>
+                            <p>{{ sources.get( entry.source ).text }}</p>
+                        </details>
+                        <p v-else-if="entry.source.startsWith( 'post:' )">
+                            Community summary · {{ entry.source.slice( 5, 13 ) }}
+                        </p>
                         <a
-                            v-if="sourceLinks.has( entry.target_id )"
+                            v-else
+                            :href="researchSource( entry.source.slice( -40 ) )"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Earlier version · {{ entry.source.split( '@' )[ 0 ] }}
+                        </a>
+                    </template>
+                    <div v-else-if="entry.target_id && !fixed">
+                        <a
+                            v-if="
+                                sourceLinks.has( entry.target_id ) &&
+                                ( !entry.revision || entry.revision === researchRevision() )
+                            "
                             :href="sourceLinks.get( entry.target_id )"
                         >
                             {{ entry.target_id }}
                         </a>
                         <template v-else>{{ entry.target_id }}</template>
+                        <template v-if="entry.revision">
+                            · {{ reviewKinds[ entry.kind ] }} ·
+                            <a
+                                :href="researchSource( entry.revision )"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                {{
+                                    entry.revision === researchRevision()
+                                        ? 'Current snapshot'
+                                        : 'Other snapshot'
+                                }}
+                                {{ entry.revision.slice( 0, 12 ) }}
+                            </a>
+                        </template>
                     </div>
                     <p v-if="entry.notes">{{ entry.notes }}</p>
                 </article>
@@ -139,7 +248,7 @@ async function submit() {
                 </button>
             </section>
             <section>
-                <h2>Contribute</h2>
+                <h2>{{ fixed ? 'Add your review' : 'Contribute' }}</h2>
                 <p v-if="accepting === false">
                     Submissions are closed. You can still read approved contributions.
                 </p>
@@ -153,11 +262,11 @@ async function submit() {
                         Anyone can submit without an account. Maintainers review each contribution
                         before publication. Keep personal information out of your submission.
                     </p>
-                    <p id="submission-limit">
+                    <p :id="limitId">
                         We allow one submission per IP address every
                         {{ submissionInterval }} seconds. All contribution types share this limit.
                     </p>
-                    <label>
+                    <label v-if="!fixed">
                         Contribution type
                         <select v-model="draft.kind" :disabled="busy">
                             <option
@@ -169,9 +278,29 @@ async function submit() {
                             </option>
                         </select>
                     </label>
-                    <label>
-                        {{ isPaper ? 'Paper title' : 'Title' }}
-                        <input v-model="draft.title" required maxlength="300" :disabled="busy" />
+                    <ProposalFields
+                        v-if="proposal"
+                        v-model="draft"
+                        :sources="sources"
+                        :papers="catalog"
+                        :more="!!next"
+                        :disabled="busy"
+                    />
+                    <label v-if="!reviewing">
+                        {{
+                            isPaper
+                                ? 'Paper title'
+                                : draft.kind === 'summary_update'
+                                  ? 'What changes and why?'
+                                  : 'Title'
+                        }}
+                        <input
+                            v-model="draft.title"
+                            name="title"
+                            required
+                            maxlength="300"
+                            :disabled="busy"
+                        />
                     </label>
                     <label v-if="isPaper">
                         DOI or DOI link
@@ -182,16 +311,34 @@ async function submit() {
                             :disabled="busy"
                         />
                     </label>
-                    <label v-else>
-                        Related paper or result
+                    <label
+                        v-else-if="
+                            !fixed &&
+                            ( !proposal ||
+                                ( draft.kind !== 'summary_update' && draft.scope === 'result' ) )
+                        "
+                    >
+                        {{
+                            reviewing
+                                ? 'Result to review'
+                                : proposal
+                                  ? 'Related result'
+                                  : 'Related paper or result'
+                        }}
                         <select v-model="draft.target_id" required :disabled="busy">
-                            <option disabled value="">Choose a paper or result</option>
+                            <option disabled value="">
+                                {{
+                                    reviewing || proposal
+                                        ? 'Choose a result'
+                                        : 'Choose a paper or result'
+                                }}
+                            </option>
                             <optgroup
                                 v-for="{ paper, results } in targets"
                                 :key="paper.id"
                                 :label="paper.id"
                             >
-                                <option :value="paper.id">
+                                <option v-if="!reviewing && !proposal" :value="paper.id">
                                     {{ paper.id }} · {{ paper.shortTitle || paper.title }}
                                 </option>
                                 <option
@@ -204,13 +351,24 @@ async function submit() {
                             </optgroup>
                         </select>
                     </label>
+                    <ReviewFields
+                        v-if="review"
+                        :review="review"
+                        v-model:verdict="draft.verdict"
+                        :disabled="busy"
+                    />
                     <label>
-                        {{ isPaper ? 'Notes (optional)' : 'Notes' }}
+                        {{ notesLabel }}
                         <textarea
                             v-model="draft.notes"
+                            :placeholder="
+                                reviewing
+                                    ? 'Cite a passage, assumption, figure or table. Explain what matches or differs.'
+                                    : proposal?.hint
+                            "
                             :required="!isPaper"
                             maxlength="2000"
-                            rows="3"
+                            :rows="proposal ? 6 : 3"
                             :disabled="busy"
                         ></textarea>
                     </label>
@@ -218,7 +376,7 @@ async function submit() {
                         type="submit"
                         class="primary"
                         :disabled="busy || remaining > 0"
-                        aria-describedby="submission-limit"
+                        :aria-describedby="limitId"
                     >
                         {{ remaining ? 'Submit again in ' + remaining + 's' : 'Submit for review' }}
                     </button>
@@ -241,6 +399,7 @@ async function submit() {
 summary {
     width: fit-content;
     font-weight: 600;
+    cursor: pointer;
     padding-block: 6px;
 }
 .community-grid {
@@ -251,6 +410,16 @@ summary {
     border: 1px solid #bad1ca;
     border-radius: 10px;
     padding: var(--panel-inset);
+    color: var(--atlas-ink);
+}
+.community-grid > section {
+    min-width: 0;
+}
+.result-reviews .community-grid > section:last-child {
+    grid-row: 1;
+}
+.paper-galaxy .result-reviews > summary {
+    color: var(--star-accent);
 }
 h2,
 h3 {
@@ -287,8 +456,8 @@ article span {
 article p {
     white-space: pre-wrap;
 }
-input,
-select,
+form :deep(input:not([type='checkbox'])),
+form :deep(select),
 textarea {
     display: block;
     width: 100%;

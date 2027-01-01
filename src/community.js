@@ -1,4 +1,6 @@
 import { normalizeDoi } from './discovery.js';
+import { readReview, reviewKinds, reviewOptions, reviewTitle } from './reviews.js';
+import { proposalEntry, proposalKinds, readProposal } from './proposals.js';
 
 // No community settings means a fully functional research-only site.
 export function communityOrigin( url, key ) {
@@ -23,6 +25,8 @@ export const contributionKinds = {
     paper: 'Paper',
     theorem: 'Theorem',
     numerical: 'Numerical result',
+    ...reviewKinds,
+    ...proposalKinds,
     correction: 'Correction',
     comment: 'Comment',
 };
@@ -32,23 +36,42 @@ export function doiHref( doi ) {
     return 'https://doi.org/' + doi.split( '/' ).map( encodeURIComponent ).join( '/' );
 }
 
-export function submission( draft, catalog, claims = [] ) {
+export function submission( draft, catalog, claims = [], targets = new Map(), sources = new Map() ) {
     const kind = draft.kind ?? 'paper';
-    const title = draft.title.trim();
     const notes = draft.notes.trim();
     if ( !Object.hasOwn( contributionKinds, kind ) ) return { error: 'Select a contribution type.' };
-    if ( !title || title.length > 300 ) return { error: 'Enter a title (1–300 characters).' };
     if ( notes.length > 2000 ) return { error: 'Limit the notes to 2,000 characters.' };
+    if ( Object.hasOwn( reviewKinds, kind ) ) {
+        const target = targets.get( draft.target_id );
+        if ( target?.kind !== kind ) return { error: 'Choose a result with matching evidence.' };
+        if ( !Object.hasOwn( reviewOptions[ kind ], draft.verdict ) )
+            return { error: 'Select your assessment.' };
+        if ( !notes ) return { error: 'Explain what you compared with the paper.' };
+        return {
+            kind: 'comment',
+            target_id: target.claim.id,
+            doi: null,
+            notes,
+            title: reviewTitle( kind, draft.verdict, target.revision ),
+        };
+    }
+    const title = draft.title.trim();
+    if ( !title || title.length > 300 ) return { error: 'Enter a title (1–300 characters).' };
     if ( kind !== 'paper' ) {
         const target = draft.target_id;
         if ( !notes ) return { error: 'Describe your contribution in the notes.' };
+        if ( Object.hasOwn( proposalKinds, kind ) )
+            return proposalEntry( draft, catalog, claims, sources );
         if (
             !target ||
             ( !catalog.some( ( item ) => item.id === target ) &&
                 !claims.some( ( item ) => item.id === target ) )
         )
             return { error: 'Choose a paper or result from the current catalog.' };
-        return { kind, title, doi: null, notes, target_id: target };
+        const entry = { kind, title, doi: null, notes, target_id: target };
+        if ( readReview( entry ) )
+            return { error: 'Choose the matching review type to submit an assessment.' };
+        return entry;
     }
     const doi = normalizeDoi( draft.doi );
     if ( !validDoi( doi ) ) return { error: 'Enter a DOI, such as 10.1000/example.' };
@@ -63,6 +86,8 @@ export const submissionInterval = 60;
 
 function validEntry( row ) {
     if ( row?.status !== 'approved' || !Object.hasOwn( contributionKinds, row.kind ) ) return false;
+    if ( Object.hasOwn( reviewKinds, row.kind ) || Object.hasOwn( proposalKinds, row.kind ) )
+        return false;
     if ( typeof row.title !== 'string' || typeof row.notes !== 'string' ) return false;
     if ( row.doi !== null && ( typeof row.doi !== 'string' || !validDoi( row.doi ) ) ) return false;
     if ( row.kind === 'paper' ) return row.target_id === null && row.doi !== null;
@@ -113,7 +138,7 @@ export function communityClient( url, key, send = fetch ) {
         // The server derives the visitor's IP and enforces the shared limit for every kind.
         submit: ( { kind, title, doi, notes, target_id } ) =>
             request( '/rest/v1/rpc/submit_community', { kind, title, doi, notes, target_id } ),
-        async list( offset = 0 ) {
+        async list( offset = 0, review ) {
             const query = new URLSearchParams( {
                 select: 'id,kind,title,doi,notes,target_id,status',
                 status: 'eq.approved',
@@ -121,12 +146,40 @@ export function communityClient( url, key, send = fetch ) {
                 limit: pageSize + 1,
                 offset,
             } );
+            if ( review ) {
+                const { kind, claim, revision } = review;
+                const titles = Object.keys( reviewOptions[ kind ] ).map(
+                    ( verdict ) => '"' + reviewTitle( kind, verdict, revision ) + '"',
+                );
+                query.set( 'kind', 'eq.comment' );
+                query.set( 'target_id', 'eq.' + claim.id );
+                query.set( 'title', 'in.(' + titles.join( ',' ) + ')' );
+            }
             const response = await request( table + '?' + query );
             const rows = await response.json();
             if ( !Array.isArray( rows ) || !rows.every( validEntry ) )
                 throw new Error( 'Invalid submission list.' );
+            const items = rows.slice( 0, pageSize ).map( ( row ) => {
+                const proposal = readProposal( row );
+                if ( proposal ) return { ...row, ...proposal };
+                const assessment = readReview( row );
+                return assessment
+                    ? {
+                          ...row,
+                          ...assessment,
+                          title: reviewOptions[ assessment.kind ][ assessment.verdict ],
+                      }
+                    : row;
+            } );
             return {
-                items: rows.slice( 0, pageSize ),
+                items: review
+                    ? items.filter(
+                          ( item ) =>
+                              item.kind === review.kind &&
+                              item.target_id === review.claim.id &&
+                              item.revision === review.revision,
+                      )
+                    : items,
                 next: rows.length > pageSize ? offset + pageSize : null,
             };
         },

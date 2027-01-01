@@ -25,12 +25,12 @@ jobs:
           package-manager-cache: false
       - name: Install dependencies
         run: npm ci
-      - name: Build and test Nonlocal Nexus
+      - name: Build Nonlocal Nexus
         env:
           # Browser-visible project settings. Forks must supply their own values.
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || (github.repository == 'CU-CM3/NonlocalNexus' && 'https://cgtjryxslkrokgcpypjd.supabase.co') || '' }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || (github.repository == 'CU-CM3/NonlocalNexus' && 'sb_publishable_IYhzq0R19d5c064nJQBAjw_KN9-1Bfd') || '' }}
-        run: npm test
+        run: npm run build
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

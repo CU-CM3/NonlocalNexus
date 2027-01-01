@@ -6,6 +6,8 @@ import { marks } from '../verification.js';
 import CoreProof from './CoreProof.vue';
 import NumericalReplay from './NumericalReplay.vue';
 import { interiorId, studies } from '../numerical.js';
+import { reviewTargetsKey } from '../reviews.js';
+import CommunityPapers from './CommunityPapers.vue';
 
 const { claim, section } = defineProps( {
     claim: { type: Object, required: true },
@@ -35,6 +37,8 @@ const selected = ref(
     ) || '',
 );
 const shownKind = computed( () => declarationKind( proof.value, selected.value ) );
+const targets = inject( reviewTargetsKey, null );
+const review = computed( () => targets?.value.get( claim.id ) );
 if ( matrixDeclaration ) matrixDeclaration.value = selected.value;
 // A result selection is already the reader's request to see its code.
 const expanded = ref( true );
@@ -71,7 +75,9 @@ async function toggleProof( event ) {
 </script>
 
 <template>
-    <NumericalReplay v-if="hasStudy" :key="'study-' + claim.id" :claim="claim" />
+    <NumericalReplay v-if="hasStudy" :key="'study-' + claim.id" :claim="claim">
+        <CommunityPapers v-if="review?.kind === 'numerical_reproduction'" :fixed="review" />
+    </NumericalReplay>
     <p v-if="claim.id === interiorId && !interiorAvailable" class="no-lean" role="status">
         The interior experiment file is unavailable or out of date. Reload to check this result.
     </p>
@@ -123,6 +129,11 @@ async function toggleProof( event ) {
         <p>No checked proof or draft is linked to this result version.</p>
         <a :href="coreHref( claim.id )">View statement and coverage ↗</a>
     </div>
+    <CommunityPapers
+        v-if="!numerical && review?.kind === 'lean_fidelity' && shownKind === 'full'"
+        :key="claim.id"
+        :fixed="review"
+    />
 </template>
 
 <style scoped>
