@@ -61,5 +61,6 @@ With Node.js 22.12 or later and a full clone of both branches, run `npm ci`, the
 Open the [local reader](http://127.0.0.1:4175/NonlocalNexus/). Run `npm test` to build and check the site.
 
 Publish both branches with their history. Set `main` as the default branch and select [GitHub Actions](.github/workflows/pages.yml) as the Pages source.
+Each push to `main` runs the tests and deploys the site if they pass.
 
 [GPL v3](LICENSE) · [Third-party notices](public/THIRD_PARTY_NOTICES.txt)
