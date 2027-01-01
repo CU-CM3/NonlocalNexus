@@ -4,6 +4,7 @@
   "type": "module",
   "engines": { "node": ">=22.12.0" },
   "scripts": {
+    "lock:lean": "node scripts/lock-lean.mjs",
     "export": "node scripts/export.mjs",
     "check": "node scripts/export.mjs --check",
     "test": "npm run check && node --test \"tests/*.test.mjs\"",

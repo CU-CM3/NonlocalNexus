@@ -1,4 +1,112 @@
 {
+  "A7-t1@1": {
+    "paperId": "A7",
+    "year": 2006,
+    "kind": "step",
+    "fingerprint": "3655122c0d06fdb32999edd307ab27c6be0deef3922dea770cc75f70f2b1f311"
+  },
+  "A7-t2-1@1": {
+    "paperId": "A7",
+    "year": 2006,
+    "kind": "full",
+    "fingerprint": "922a123af99b915263591bb5709e96d6beb13c5584bcf60c7b41c19b9eca4a34"
+  },
+  "A7-t2-2@1": {
+    "paperId": "A7",
+    "year": 2006,
+    "kind": "full",
+    "fingerprint": "6fcc468d125f4de977eb54cb16ef0c0575b8e0b8228fc6c068a5abcf047cc511"
+  },
+  "A7-t2@1": {
+    "paperId": "A7",
+    "year": 2006,
+    "kind": "step",
+    "fingerprint": "0a1f2d49930beac81866082adcb1b6e81dd2178f329178849db5d2e3aa89ece4"
+  },
+  "A7-t3-1@1": {
+    "paperId": "A7",
+    "year": 2006,
+    "kind": "full",
+    "fingerprint": "bcb2495c72c1d8371be7f33ae6871797dc75616b80b924b1862ff3478a53d4e7"
+  },
+  "A7-t3@1": {
+    "paperId": "A7",
+    "year": 2006,
+    "kind": "step",
+    "fingerprint": "d42224c72d8b2a9a7fcd8aa6dfabcf1412c26b87592bafa86bb872c1158d5a3d"
+  },
+  "A7-t4-1@1": {
+    "paperId": "A7",
+    "year": 2006,
+    "kind": "full",
+    "fingerprint": "996e08b56a6bc48c0ba86eca0d9f7c203d86dbf13a86d9bca60789ba304d09ab"
+  },
+  "A7-t4-2@1": {
+    "paperId": "A7",
+    "year": 2006,
+    "kind": "step",
+    "fingerprint": "4973ee69c16cef6753800e5c1127e5ad9760587532b038b935a361b2530da961"
+  },
+  "A7-t5-1@1": {
+    "paperId": "A7",
+    "year": 2006,
+    "kind": "step",
+    "fingerprint": "d3983631bf587030cc3fda5fa384487ad2a5c0b6c7c02bcca96eeb0e911a3943"
+  },
+  "B2-result-1@1": {
+    "paperId": "B2",
+    "year": 2019,
+    "kind": "model",
+    "fingerprint": "d205aeb6bcff65302a657750cbf5adde16512e95492b4a337e42ec605843797d"
+  },
+  "B2-result-2@1": {
+    "paperId": "B2",
+    "year": 2019,
+    "kind": "model",
+    "fingerprint": "d2bd118fc66bba2169bd7ba285e3d23b3cd3d7a52d422046e56b61dcc9414ac4"
+  },
+  "B2-result-3@1": {
+    "paperId": "B2",
+    "year": 2019,
+    "kind": "model",
+    "fingerprint": "ba97a3938c2928403cb47340d660728bc6b5bee662f14f71b2cc53c27c4990f7"
+  },
+  "B2-result-4@1": {
+    "paperId": "B2",
+    "year": 2019,
+    "kind": "model",
+    "fingerprint": "d338e127c32a21690569477552b4eb4d13483c2d0b7c786289d13143eede1adf"
+  },
+  "B7-t3-5@2": {
+    "paperId": "B7",
+    "year": 2013,
+    "kind": "full",
+    "fingerprint": "d0b7350277085afb5ba553aa70ab346c011178d653db05f8e9077e6c77e27175"
+  },
+  "B7-t4-1@1": {
+    "paperId": "B7",
+    "year": 2013,
+    "kind": "full",
+    "fingerprint": "b34eef4cab4fe51b4612e7ff9d005c417ac6142dde4ab6c08685635e06817402"
+  },
+  "B7-t4-4@1": {
+    "paperId": "B7",
+    "year": 2013,
+    "kind": "full",
+    "fingerprint": "477dc16655e7be8229f5ecc087614dada4f4a7c68d24694831688869648d7e9b"
+  },
+  "B7-t5-3@1": {
+    "paperId": "B7",
+    "year": 2013,
+    "kind": "full",
+    "fingerprint": "dbed67a7055caf2160ba9528661bb5d3c1db5249f2a000c7293eba910e2a2370"
+  },
+  "B8-t4-1@1": {
+    "paperId": "B8",
+    "year": 2015,
+    "kind": "step",
+    "fingerprint": "018f0bbf9e3492d628da3587f80867eb243040012d342fba410a837dd2e30732"
+  },
   "C10-t3-11@1": {
     "paperId": "C10",
     "year": 2019,
@@ -130,6 +238,48 @@
     "year": 2019,
     "kind": "full",
     "fingerprint": "4d1eb3e21f47c08b9a14afb8357cfcfb163b5d7a1b7042ba4cd1d9f4dc41e873"
+  },
+  "C13-t2-2@2": {
+    "paperId": "C13",
+    "year": 2020,
+    "kind": "full",
+    "fingerprint": "043996ae6d4b85163625b83e1dbfa88be34f92726888a08877e51bd22fbc2db2"
+  },
+  "C13-t2-3@1": {
+    "paperId": "C13",
+    "year": 2020,
+    "kind": "full",
+    "fingerprint": "660d209adc874afebdbd0baec577258da362f0f70f7803f34c4ff7f393fc2c05"
+  },
+  "C13-t3-6@1": {
+    "paperId": "C13",
+    "year": 2020,
+    "kind": "full",
+    "fingerprint": "6257e3715cb6783a55745fae0c2f67951347a38aec2e091cf7901fc98cf24ece"
+  },
+  "C13-t4-2@1": {
+    "paperId": "C13",
+    "year": 2020,
+    "kind": "full",
+    "fingerprint": "0250337e4944d89c9fb4ee59ef296d5ffd1063f6767cc563a876d8520a17b120"
+  },
+  "C13-t5-2@1": {
+    "paperId": "C13",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "75d6c3dc970bca98ee6074ba5e95b43e529c231d8f38f311bfc72371836282f0"
+  },
+  "C13-t6-1@1": {
+    "paperId": "C13",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "18bd5d30f8f6a0b3a5cfb5a47cade3891f004d22fe4fc3e9b76e9f2f00454ff5"
+  },
+  "C13-t6-2@1": {
+    "paperId": "C13",
+    "year": 2020,
+    "kind": "full",
+    "fingerprint": "d84c59dc52f4daa8c8ebefed79645838b998f16b21c78135f8c71b7381562f5c"
   },
   "C2-C4.1@1": {
     "paperId": "C2",
@@ -263,6 +413,822 @@
     "kind": "full",
     "fingerprint": "2f09ffea8d14d9fdb0a199883608bb7bbe39ff18ece3ff2c12f5efad2d4410eb"
   },
+  "C7-result-1@1": {
+    "paperId": "C7",
+    "year": 2019,
+    "kind": "model",
+    "fingerprint": "bd5bebd7bf867ebb87211219415478aaa5a222578fae5b78187780a013f8ef2f"
+  },
+  "C7-result-2@2": {
+    "paperId": "C7",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "780af231531985e7eb2122e4264450c929b3ea838acff807345c8f84d9a54eb9"
+  },
+  "C7-result-3@1": {
+    "paperId": "C7",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "d3ef6c87dca6e6df3996da9f585b2bea09678b77fe5d8e4d697af8aafd2d0a56"
+  },
+  "C7-result-4@1": {
+    "paperId": "C7",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "320b1e5d87438000753aba4ac3f2dc7194211b2a3bb06a010b6d5bb4db5ecea7"
+  },
+  "C7-result-5@2": {
+    "paperId": "C7",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "5c45c1f562d32a48b44314442fcb4b8c2121c2606d32d5712597ae7dcdcbf7c5"
+  },
+  "C7-result-6@1": {
+    "paperId": "C7",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "40cf8aa7d3328722cf4c48e607bf92706ef24c84f623f96dab24d9277fe3801e"
+  },
+  "C7-result-7@1": {
+    "paperId": "C7",
+    "year": 2019,
+    "kind": "step",
+    "fingerprint": "fecb03b6422afe868102ebc7f5b5a6b4ba4aef218c4e5d13e0ae3c5d7ee06cf4"
+  },
+  "C9-t1-10@2": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "33573e3c3a8f283288ce8c0a3b4502e6a7e4054856206fd329aacb21bb1c4f34"
+  },
+  "C9-t1-11@1": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "3f44c348ac1386cff193b94b9f7d889360a81439bed9a9048a9b453b37c5e0fe"
+  },
+  "C9-t1-12@1": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "6cd768afeaa0a826e0a79179a1f08b79704d68a4e6dd277dd2d5d8ed69d3c8fc"
+  },
+  "C9-t1-13@1": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "2a262248852246bae6c8103de4fe3290b8df1cfaf624fc779cbd8d90ef436f45"
+  },
+  "C9-t1-17@1": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "step",
+    "fingerprint": "3a10082a1101177c012dc566848bfe1983950f2c508729001ba6dec2875e4fc8"
+  },
+  "C9-t1-18@1": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "step",
+    "fingerprint": "3a3b8d0fc7ad8064ded02c3712acadc20c85248cb81c518b11756aa16b9ac008"
+  },
+  "C9-t1-2@1": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "ac06b584bd0b96d33828c0b5098ee198ecd2b003557a1a325503b4382f7414c2"
+  },
+  "C9-t1-3@1": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "9e0927d2e26786199a9f371ae3b4177c904d6c791971c9658e456d1c0090f20e"
+  },
+  "C9-t1-4@2": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "a2df65bb048c98b2967d784423a9ba9e8fa10d2f19f04bca69df65dce2b5a980"
+  },
+  "C9-t1-7@1": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "9ab7538d6b46f269e24c7e73b519fcafe2ae3dd7bae681b2a1490b64dbcbbf48"
+  },
+  "C9-t1-8@1": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "4823cb93497c7b6e8796370dda5c6e619a3db0fdabc39eb17ac297c9f8c2da73"
+  },
+  "C9-t1-9@1": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "2da191ad805a2e3846ff885083a0fbcc0b67f66aabb35cd7a3d3993dde1939cc"
+  },
+  "C9-t2-2@1": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "step",
+    "fingerprint": "20fbb81c6e5e2c0f6b4e14832f6ce6f11da69db1fbc32a256104bc19e6e43427"
+  },
+  "C9-t3-3@2": {
+    "paperId": "C9",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "09f390995d77faf55081e4860cb680fd997abe5a267a747a19cf6f7322babdec"
+  },
+  "E1-t1-1@1": {
+    "paperId": "E1",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "7dc4c1cb8147d72ec0e920dfa7ec5e9efcf36be897092b6df622b112c02714d7"
+  },
+  "E1-t1-2@1": {
+    "paperId": "E1",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "38bc7960ad12871a5969b60a2ec8766b8acb8eb7812df0641c14321874432258"
+  },
+  "E1-t1-4@1": {
+    "paperId": "E1",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "4c4acdd59510d754dfc6c08d78f032d54f525409ea79294e7cb787c922922ea0"
+  },
+  "E1-t2-3@2": {
+    "paperId": "E1",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "a11de4427a91d5daa279cfee4bd3c8e688289ffbf8980a5e4dc78408554d752b"
+  },
+  "E2-t1-1@1": {
+    "paperId": "E2",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "f56a0d70f838428ac3e2a0c4e1724f12fe67dda57b16563d31d459aa9dd48037"
+  },
+  "E2-t1-2@1": {
+    "paperId": "E2",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "8f5607cd1f64e4b2c638656fd0bc4854e8bcb560409870a860642654f16257e2"
+  },
+  "E2-t2-2@2": {
+    "paperId": "E2",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "7defcc9d1bc1d080093de8ff998835164c6f67040282599d704998647926f8e9"
+  },
+  "E2-t2-4@2": {
+    "paperId": "E2",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "3ff6c24d4784a0a6eb98496d65ccc65526b892bbfc1d8d9a08897561f00132c8"
+  },
+  "E3-t1-1@1": {
+    "paperId": "E3",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "b1aa7a23319b1e376d86b840c317f9eb22ddc3c7a05a99d3f56a380e663bd6ed"
+  },
+  "E3-t1-2@1": {
+    "paperId": "E3",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "0f8df4ba1ad5b8eb6e10c40170709dea9f3179f311f389c7800292a7d3e9b37d"
+  },
+  "E3-t1-3@1": {
+    "paperId": "E3",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "3d8796fdcdfd7940e8f12279a8a3de449b8f9bad4362c245d47c86ac7c3eef7d"
+  },
+  "E3-t1-4@1": {
+    "paperId": "E3",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "0ae5bca4659c11df1fa84bd24ee7949cef7a7425a3020431268460b69430cf71"
+  },
+  "E3-t1-5@1": {
+    "paperId": "E3",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "0f0865e5ab667fde258a531a79201ace238c8fc7f648cfe316b4d789521f1f7a"
+  },
+  "E3-t1-6@1": {
+    "paperId": "E3",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "a73d5cec6a09cdad0050381f289de4be5bad2008ed033a7bfa8c431432385823"
+  },
+  "E3-t2-1@1": {
+    "paperId": "E3",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "c9925fc76121f95c544b951ba1b367e09085902a3bd97d4a392cf54a35758631"
+  },
+  "E3-t2-2@1": {
+    "paperId": "E3",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "1b5e8d1ae70726fbda7df4614a2db8bd23adff7b5929dfd32dd57502780bd8a7"
+  },
+  "E3-t2-3@1": {
+    "paperId": "E3",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "c46d17bcc005c793cc8c51dd8732edfb44ae2fd6c11a1f2eb6382e553add6563"
+  },
+  "E3-t7-1@1": {
+    "paperId": "E3",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "e69bf728109178a5edc1858d460a9ba39edc5a054b2a273a964c707027de6674"
+  },
+  "E4-t1-4@1": {
+    "paperId": "E4",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "197943ab7f3335a13d31926760c58bdbf1d6c1f17c5ab81a3c081d2c894bebbb"
+  },
+  "E4-t2-8@1": {
+    "paperId": "E4",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "d8a7d7ca839fc7cdd711cab4176a048d50a2f43c6030286eca2632c65adae30a"
+  },
+  "E4-t3-1@1": {
+    "paperId": "E4",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "296acf623795a6ecd5ccb6788a632dbe44262fc4766b44b0a8912cc865fdb707"
+  },
+  "E4-t3-2@1": {
+    "paperId": "E4",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "ce26321c6953dba90905581305425e6c33a482eb7edf92f9eb0edfa56df5d793"
+  },
+  "E4-t3-6@1": {
+    "paperId": "E4",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "ff837080b7d4e5f2dfee2e0d4bd578ecd530cbf3786d417b5f330911672e1eac"
+  },
+  "E4-t4-2@1": {
+    "paperId": "E4",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "62c9b014edffdd10906749b0a67c3f10b92a5455e008c0e02a7bcd5f5a5f3e6a"
+  },
+  "E4-t5-2@1": {
+    "paperId": "E4",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "0ad538f7815f38a853c7383b8efa0b2543a377bce718f9b9afce94ba285c0ad1"
+  },
+  "E5-t2-1@1": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "step",
+    "fingerprint": "a1ccf0de885321bdede999d9672fc41f54e97bedabc952a218eee518152772cc"
+  },
+  "E5-t2-2@1": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "step",
+    "fingerprint": "de8ef6df6e32075fa08972bb5e3cecaf925ee2f5a2c333ea64d4b0b1065143a1"
+  },
+  "E5-t2-3@1": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "b33c52f452e0a4447225cfe63c502fd3ea9ac0dc42d77857a53299b85e9bda34"
+  },
+  "E5-t2-4@1": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "4ddb252f5ec6bda6096bc8b0cf1a35032f7c7c3d4d819a636720cbfeff5268a5"
+  },
+  "E5-t2-5@1": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "c5d8d427519c10ed9369612645abff4ad0a0d4e9afd2e29d5f1eb47d2a1acff4"
+  },
+  "E5-t2-6@2": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "80f7d8485f1e3a54368c2b8965ccce486c365a214f9bc238fa80f20a087af22a"
+  },
+  "E5-t3-1@2": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "125f8f1bf4435dbafb75f9bbb81c75525c328a8a52e6534661a152406ab87f41"
+  },
+  "E5-t3-2@1": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "step",
+    "fingerprint": "1fbd297a5da7b8a485c44a2263cca1d54ce0ca878d16cf9bda869759069ab39d"
+  },
+  "E5-t5-1@1": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "a334c42df132a49cb88f8d10443cc5baeed665dc5842fb47aeac645737a844c4"
+  },
+  "E5-t5-2@2": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "6f7cba1ddbcca7d6dd85d54cb818836b2d44ccc7182b33d084a4ab6c0f2a6484"
+  },
+  "E5-t5-3@1": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "step",
+    "fingerprint": "421ad3a3eb7dfe70bcf5ce44ed934ad7368fffa9ee7ad1aad8edf9c1204b1689"
+  },
+  "E5-t5-4@1": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "3a721ceb5c6d1c7d07b061e4474abc4e32bd6c5a9dfc7c5a7a58bcc3cc3828e5"
+  },
+  "E5-t7-1@1": {
+    "paperId": "E5",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "885d2c3cec751b3555bcd35c7a83154c2cad7472c89c0df7560df70078feaf15"
+  },
+  "E6-t10-1@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "9388afe96ec1105f1f719eaa28f0dfe0e4ee15df9cd8a77a6211812285bebf6d"
+  },
+  "E6-t10-2@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "e339ac16b0d7a4866499f57ca1063fa6bbe0012cb3b6f13143350af2e974c918"
+  },
+  "E6-t2-1@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "e4005de7add29aeb359b42090babce97aaa4afac0dbcf537c41f069e54f93935"
+  },
+  "E6-t2-2@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "step",
+    "fingerprint": "dde6852f7a229484a1e11efa6dfc98790a5016ae52414f71149818aa54c6084f"
+  },
+  "E6-t2-3@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "c0632664780856b64661c35b0f27a1f160b5c699fe9360aae750a0825a30af4a"
+  },
+  "E6-t2-4@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "34be1c490a43b68caebcef2fb5dce3fd62840ee1236035b52de1c8822f7c02f0"
+  },
+  "E6-t4-1@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "6369a21d11f8d3bdb4d5cb96575a354537894716f2fc28ebd1ee0f2e0d019785"
+  },
+  "E6-t4-2@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "ff5d07c979d7b80d5e4f841f281ebbbee42c091e30722f5449420d2532ac82c6"
+  },
+  "E6-t6-1@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "3818206d3b18de293a7d279dc747b92119607709a9ed38067fe3bd82cb0a2810"
+  },
+  "E6-t6-2@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "09a07b6d69004d0cdbe281a0bf331a8133ccb88044f66e234ac58963a62ff468"
+  },
+  "E6-t7-1@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "53243f4279650b32866d892fe6e36169fb2447dea63c584753872fb5c1b4802e"
+  },
+  "E6-t7-2@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "9fbb5a6130412d1872f143cfbd936d9d709f784eec598e0f1db18fd87be39b8f"
+  },
+  "E6-t7-3@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "b5d24c1211d4e8e44f181956c6353cec5633c0833b561fa990d05344f24d841a"
+  },
+  "E6-t8-1@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "eeeed697bdc4963cf3d163beeabce48c9af05202d910a3524334aa7a12e8c3b0"
+  },
+  "E6-t8-2@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "14222c4d0c3af08413d5185f7ffa7b390caf97548eca150970ddf31a9dab7c78"
+  },
+  "E6-t8-3@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "5a0bde61e1ba4141a9a22e5330783cc1e4cbdaed7e1499537686d99dda5eb113"
+  },
+  "E6-t8-4@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "8f02fd62ab0f6f4ce9e5bccc6b364f33565949cff7c0dbc4c9be6d40e47ba42b"
+  },
+  "E6-t9-1@2": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "2ee4ab7a23d0673060a801a19565f2934f9aa273f2781b50d249f864e13881ee"
+  },
+  "E6-t9-2@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "step",
+    "fingerprint": "2aa0a7d4e66f053ffab2221e74dc14e313db758854ef3af8a7adc82458114534"
+  },
+  "E6-t9-3@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "ff21828e5c714e72a509ae4756bb2310ae53a0cf7ff89154b2b03e7bb1b7f2be"
+  },
+  "E6-t9-4@1": {
+    "paperId": "E6",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "1c12553a496b0fa0bd27ec61b487adb542e744dd86a3a20a86b69da19bef5b82"
+  },
+  "E7-t3-2@1": {
+    "paperId": "E7",
+    "year": 2010,
+    "kind": "step",
+    "fingerprint": "d0b471037a86c2288335c0d8976f09101e69b6af9e75dccb46454780122e12d3"
+  },
+  "E7-t4-1@1": {
+    "paperId": "E7",
+    "year": 2010,
+    "kind": "step",
+    "fingerprint": "e12118c78ab35e10f19903d024ff5257790ac7ffb6a91ec01f4df0b30354b39f"
+  },
+  "E7-t4-2@1": {
+    "paperId": "E7",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "35d7524c9bf7e8bdcb0423d4dcaa42639731ea866bcf2c3fafff33500f5f53a2"
+  },
+  "E7-t4-4@1": {
+    "paperId": "E7",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "6993156e20634c1447cb0f07c1ad9141cc569e52f46e4db3169118a0f11f353f"
+  },
+  "E7-t5-1@1": {
+    "paperId": "E7",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "19bb1e854b62ec736a3f8a7e22461b67a16d3f1e3e89bd198e6a315240ea39ae"
+  },
+  "E7-t6-1@2": {
+    "paperId": "E7",
+    "year": 2010,
+    "kind": "full",
+    "fingerprint": "c38b555e4262ee658acb2b638a292ed744339fdbd3b1ece204b4dda76b728d25"
+  },
+  "E8-t2-2@1": {
+    "paperId": "E8",
+    "year": 2015,
+    "kind": "step",
+    "fingerprint": "42d0b4993fd986ea4c07c05ef1cb24c24044b324e8b50887f424ff3d58496353"
+  },
+  "E8-t2-3@1": {
+    "paperId": "E8",
+    "year": 2015,
+    "kind": "step",
+    "fingerprint": "3c3e9e4f88550ca7ce5aab907ba2b3ae879ba44a60d0e7cdaa5f48a9b7fa80fd"
+  },
+  "E8-t2-5@2": {
+    "paperId": "E8",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "fcab2a62e69289b054b16f239a63e25b0b8981c7a036f8e139899408b8e7ac19"
+  },
+  "E8-t2-6@2": {
+    "paperId": "E8",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "b89156c227169855d7131e79fd3f89a9d3559f0be4c77490a85ae08ab7966fd7"
+  },
+  "E8-t5-2@2": {
+    "paperId": "E8",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "0ad77d87847410a2a7b5c38ca8b7a4bfa9dcbf2eb6307123082ce30a550097f3"
+  },
+  "E8-t7-1@2": {
+    "paperId": "E8",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "cb02ef70cbc70e4f4abc3b784a07fbef5806895c806d24c0b32b873fa4cf3073"
+  },
+  "E8-t7-2@1": {
+    "paperId": "E8",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "5697b239949cf05cdc7101022e35dbcb2c1396c35a9170053397bbd9b440a6a8"
+  },
+  "E8-t7-3@1": {
+    "paperId": "E8",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "17f273a143a7b2ca777ccab9954737dedd15a9093edc68f21f2cb55e6750d4b2"
+  },
+  "E8-t7-5@2": {
+    "paperId": "E8",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "bc8dd3aa0a149c43f60de5cc359848f7054ec274c21a21bd90488668ee2e1a94"
+  },
+  "E8-t8-1@1": {
+    "paperId": "E8",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "092b22ef8f1c59ebc2c24da88e25035f2c7761b7076f9ca2c97dafddf63a27a7"
+  },
+  "F1-t1@1": {
+    "paperId": "F1",
+    "year": 2002,
+    "kind": "full",
+    "fingerprint": "83eae502345cf39fd1c579cf951f6c5ecd63b19439b848ec11c068b35af76788"
+  },
+  "F1-t2@1": {
+    "paperId": "F1",
+    "year": 2002,
+    "kind": "full",
+    "fingerprint": "1f466204b5811c00c9e66b09512a818a8a386930aa9d44e03a8a92845fc25ee4"
+  },
+  "F10-t3-11@2": {
+    "paperId": "F10",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "0bdd20638170e936a71c3b1e55cbae6456094496788cf4ac750d097810984d5a"
+  },
+  "F10-t3-9@2": {
+    "paperId": "F10",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "2b3eff959c6d605bf3082adb58cf47f752a58b7f76fd84ca8713d6b561afce4c"
+  },
+  "F10-t6-1@1": {
+    "paperId": "F10",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "51cc5a361e191b9c36d82d2b79e81a2be00b803baf96efc58a1fa596f25c3fa0"
+  },
+  "F2-t5-1@1": {
+    "paperId": "F2",
+    "year": 2007,
+    "kind": "full",
+    "fingerprint": "69bc40f275396b78345fd2a142d35885790070e1b3f762ada72cd47f0a0cc255"
+  },
+  "F2-t5-3@1": {
+    "paperId": "F2",
+    "year": 2007,
+    "kind": "step",
+    "fingerprint": "b1b731d2110516fa88ab08b5e0431483d6f814e3800c58939c9d8508349ab0d3"
+  },
+  "F2-t6-1@1": {
+    "paperId": "F2",
+    "year": 2007,
+    "kind": "step",
+    "fingerprint": "7e6a4133c18f7f4feeb6218d9f542a429849d7f01c41cc2e5478a0296805d279"
+  },
+  "F3-t3-1@1": {
+    "paperId": "F3",
+    "year": 2008,
+    "kind": "step",
+    "fingerprint": "aef61c137b9a7643045de4a37a1d958e7da23822451fbe03a5dde99b192f30ea"
+  },
+  "F3-t5-7@1": {
+    "paperId": "F3",
+    "year": 2008,
+    "kind": "step",
+    "fingerprint": "972690fa2e1f88798d244327ffc13bce04075521d407bcebe05b5b933bb1f425"
+  },
+  "F3-t6-7@1": {
+    "paperId": "F3",
+    "year": 2008,
+    "kind": "step",
+    "fingerprint": "d278d0be10e0181672c1a84a5852319c19b03f7d5e3f6155159b24952bf44e3e"
+  },
+  "F3-t7-1@1": {
+    "paperId": "F3",
+    "year": 2008,
+    "kind": "step",
+    "fingerprint": "e9915be8b5a132d803e3e04cd2e933feb938cba8f6853ac5663d9118e3846fac"
+  },
+  "F3-t7-7@1": {
+    "paperId": "F3",
+    "year": 2008,
+    "kind": "step",
+    "fingerprint": "fc1631a2055a0382be074f7ee63ece29fbeef94d84e04a5941b901fd307c3811"
+  },
+  "F4-t10-3@1": {
+    "paperId": "F4",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "e4fda5f3cb919676fe2dcea5bc59fa35ef8130bfaa8430f2518900d7a398225c"
+  },
+  "F4-t10-4@1": {
+    "paperId": "F4",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "6fd28d3b558aab4dddf58f1ba0bf5001ce2a6bd762800c5c6fa6f3ee35d438da"
+  },
+  "F4-t11-1@1": {
+    "paperId": "F4",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "d9d98c08ffb170a3776d2c5cd8f01344eb418f3c599f2ca5bb82b6148ce5fd66"
+  },
+  "F4-t12-1@1": {
+    "paperId": "F4",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "7fab0fa0e8109341eb690cc3b83b502b517dfc97ccd48ee8bc07700b54476fc1"
+  },
+  "F4-t13-1@1": {
+    "paperId": "F4",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "6c893405a47e1c12cdd45aece4a6e6a5b876e2bf025d2adf6223f1210a554e3a"
+  },
+  "F4-t14-3@1": {
+    "paperId": "F4",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "cf72322f2d2aadd9257562a1fabf6e1cc931f94aa673fd28baf540f7a18ab1de"
+  },
+  "F4-t14-4@1": {
+    "paperId": "F4",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "cd5fa2a3c3c60fa2877b4b9ba5f5013dfb6ce3203530aeb931f542b53a34bbf9"
+  },
+  "F4-t5-2@1": {
+    "paperId": "F4",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "8727b836054ce4acb87a04f5e2039653b31bc7b97e27b108dbe9539da51db187"
+  },
+  "F4-t5-9@1": {
+    "paperId": "F4",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "46954c1a83f4a1591824d693e628d7c43298fa509557bf2fe209270628cc9bdb"
+  },
+  "F4-t8-7@2": {
+    "paperId": "F4",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "7fbe80f94f7828b3e60e27ddc4e3eb86438eb1ee1bf1bfc6cb17ed3b11de71d9"
+  },
+  "F5-t10-1@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "58ea15aaf239e9d4e30f4286716d3a01b32ea6b80b213d13f969ca767d4b2a3c"
+  },
+  "F5-t10-3@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "5a00073e4892fa2a5454cd173fcef37e753a5a511435682daccbe5763c8a4977"
+  },
+  "F5-t10-4@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "step",
+    "fingerprint": "a363d166791e1ed35f79d71468fc1e6170bf03f687fe091151c915fdc67c6f38"
+  },
+  "F5-t2-4@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "step",
+    "fingerprint": "10d723438bbcfd37d0f300774a750995fbeb678045bf5b67dca910d6ab2b25b5"
+  },
+  "F5-t3-2@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "4ea50c4819018d0901cd46e536274478daf5f83f477fa3b5d8a045216ba3c43d"
+  },
+  "F5-t3-3@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "a897faa1c23e3a9f9ffa08e66a68d7e09d436d89e329b35d123f16228403022a"
+  },
+  "F5-t4-1@2": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "6d1d9d2bd258903ac11311615a262a584c4b9f1df97bd700a81fcbcd71f6b623"
+  },
+  "F5-t5-1@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "578080bc57cb4b70c78097cbafebf072270736201dfe4ce403f62c1e95738261"
+  },
+  "F5-t6-1@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "f3a06cf6256d4076d4bfefd58a2192cff6ac17a2689fa030cb2d8825eaeabb5a"
+  },
+  "F5-t6-3@2": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "35e427276c19232da3679f52444c53ff178fd58dd3b400a1a86412ee4e417750"
+  },
+  "F5-t6-4@2": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "acbe3b76f5ffb8df309fb7ea1ea0a2b7e9b13623d29b5c3d27c07d865f7ef2ad"
+  },
+  "F5-t6-5@2": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "6fe89335387f36f6b9330069e3db9774c125f1fc34157561d4503406daf92665"
+  },
+  "F5-t6-8@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "7a10a734423475b8190688f1cb8cfb5c0f4a32774c7ab70ebb75ded60d1d8299"
+  },
+  "F5-t8-1@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "1c35ae44a624245cbfe409316ea20afe92f54e30677a26fd33f030281bdcf1ee"
+  },
+  "F5-t9-2@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "step",
+    "fingerprint": "d171296de73f9efdc4edda994467582536849442a59dd842da72841465baa57f"
+  },
+  "F5-t9-4@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "ac5919c1fc4d8a7718ee7d045ec6da74e419e005e9fc311a8a8379ff66a3cb6b"
+  },
+  "F5-t9-6@1": {
+    "paperId": "F5",
+    "year": 2009,
+    "kind": "step",
+    "fingerprint": "c740111dc154171ebfcf3c68f0f85640f96f58fb0be8193477eeb45d876cf77c"
+  },
   "F7-result-1@1": {
     "paperId": "F7",
     "year": 2011,
@@ -305,6 +1271,978 @@
     "kind": "full",
     "fingerprint": "385d1c51a25ad152b69865bbca3a452ce74b3e791fc9ecaea32ebaa53611ae99"
   },
+  "F8-t1-4@1": {
+    "paperId": "F8",
+    "year": 2012,
+    "kind": "step",
+    "fingerprint": "2e0defba9daa74948578293dc5eac4b5cf4bd1f87a555f330305d93fc94acbad"
+  },
+  "F8-t1-5@1": {
+    "paperId": "F8",
+    "year": 2012,
+    "kind": "step",
+    "fingerprint": "815c5ca64c4d254969f3d5f9480273cabeed50a95f4b1d85824d4326d8240e6d"
+  },
+  "F8-t1-6@2": {
+    "paperId": "F8",
+    "year": 2012,
+    "kind": "full",
+    "fingerprint": "ecae50bd8c08fdb5d6b02f17e356eb6e94618af6400a4ae7ec5881d713276037"
+  },
+  "F8-t1-7@1": {
+    "paperId": "F8",
+    "year": 2012,
+    "kind": "step",
+    "fingerprint": "a8179a646129f1b31420f6b83e6569a07fb6069945be6ef44d597a0e89c65fc3"
+  },
+  "F8-t4-2@1": {
+    "paperId": "F8",
+    "year": 2012,
+    "kind": "step",
+    "fingerprint": "e91c0173f373050cdad350b1ed47b6e08754421c6462b04e7672a675c91bdb60"
+  },
+  "F9-t1-2@1": {
+    "paperId": "F9",
+    "year": 2012,
+    "kind": "step",
+    "fingerprint": "395de57bfa7d5f35368687ddfc486f9f548b38ff4f2ded9745adee42dfc51a4b"
+  },
+  "F9-t1-5@1": {
+    "paperId": "F9",
+    "year": 2012,
+    "kind": "step",
+    "fingerprint": "07811f83c2c1e1b0fc2cb9df90ae15c7df0c6f8ebe76fe986a8d42427fbf2e0f"
+  },
+  "G1-t2-1@1": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "62c112753b81a92564358afda5af3ce9bcc87aaf3648f0f4b8289c79366331a2"
+  },
+  "G1-t2-2@2": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "f2f625ad6d1ade3652768e218bcc27e3430e592acd214625a6cc02d5044de20e"
+  },
+  "G1-t2-3@1": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "f424da3fd9fb9073001e666f794cb0d24bc6331302b35328159fa01531f17de9"
+  },
+  "G1-t2-4@1": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "dae1f42026f6a1fc4223edac8fd16f362b9e2ae766e9313dba1e1c03dea5fb19"
+  },
+  "G1-t2-5@2": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "3cbd2b560c19a4f42606802f766e9ee52fa97cf061d7e64b44e1c36eb80f1aa5"
+  },
+  "G1-t2-8@1": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "811c33100f1944d0608bda51603b3006d435e4719bf0d23b91d345fd9123d7eb"
+  },
+  "G1-t2-9@1": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "31c9e7e7dab14f945702f702ab734bf75be4cfce1065bb0a0dd3489e58404a1f"
+  },
+  "G1-t3-2@2": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "248637668755cf18b3ea8b4e0d61ef6c66adb03e32b180a72861df69713622f3"
+  },
+  "G1-t3-3@2": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "38cc87746313addd1c40648640e9e070aa704c74d5e5125bfafe5437a16293c7"
+  },
+  "G1-t3-4@2": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "890f1c7c04903c4d59d5e32db24abd6d3c525ae6991ecbe5b82a1e2f8c1886de"
+  },
+  "G1-t3-5@2": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "084dc2789edfdccf11714f87e31b4a5ee029ae0398a1d5a3497c53fb65021ac2"
+  },
+  "G1-t3-6@1": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "step",
+    "fingerprint": "131989aff55b623cbe5e7395ea47f8549e6193779a93da13edb4ea3eb7d99066"
+  },
+  "G1-t5-5@1": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "step",
+    "fingerprint": "63ead9830c21c6ec8a5af6fa336d240d8035c234f7ccbaa609f3a8935d505256"
+  },
+  "G1-t5-6@2": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "0d0e481fb68e949ae655e016c4af3e7784d43a01ebd70d08e0f621dfd9f6404f"
+  },
+  "G1-t5-7@2": {
+    "paperId": "G1",
+    "year": 2005,
+    "kind": "full",
+    "fingerprint": "eb7dc9081a21d2df58e4a263ac003f9b8b417eff3c0ce87c9a87891e6a445853"
+  },
+  "G2-t5-1@2": {
+    "paperId": "G2",
+    "year": 2007,
+    "kind": "full",
+    "fingerprint": "daa8f158a3ba0e0f075d15347c82047decf15b34d3fe53525902ba3b95430cc9"
+  },
+  "G5-t1-1@1": {
+    "paperId": "G5",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "9b57176aca1011fdca49833694cabc7bf0e06ced72bfd74e051e9dd2f1685f8b"
+  },
+  "G5-t1-2@1": {
+    "paperId": "G5",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "58cc9d0191449bf48c75a174410dc0dafd9d5ecb30d562156106ac8300ef421f"
+  },
+  "G5-t2-5@1": {
+    "paperId": "G5",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "b80d4d18c8786c5595538b5715b89fc893ec2f264c5bb291350b322a99cf201b"
+  },
+  "G5-t4-1@1": {
+    "paperId": "G5",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "2e78690dd6cfb3c73a0d9e5eb1715a77390bc10761a6174a05060465b26ec6f2"
+  },
+  "G6-t1-2@2": {
+    "paperId": "G6",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "986875689a6a031fe3eeb2b5471bf594b840292b938e4ac919b1d26baa37a6c9"
+  },
+  "G6-t1-4@1": {
+    "paperId": "G6",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "148ea81f92791b52283b05205e6fb980263db7aa3f53ab4b42a2b3d95a5e31d6"
+  },
+  "G6-t1-5@2": {
+    "paperId": "G6",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "f7dfd07dade2269859f39db03b2c9185a5bd4b30a380d816458f801f3a25a5da"
+  },
+  "G6-t1-6@1": {
+    "paperId": "G6",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "99ac59968a9dce6ba08d0e36b51bc4fb5020c990942b1f705e955e1c2622825f"
+  },
+  "G6-t1-8@1": {
+    "paperId": "G6",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "592eb5880b849a7f89bcad903fa51c6334a15c0194697460c1729a3d33910dc2"
+  },
+  "G7-t1@1": {
+    "paperId": "G7",
+    "year": 2018,
+    "kind": "step",
+    "fingerprint": "3e15fa9ad3f01580e2b416eb78f461110cef950fa1f3a454d9d754ed895c760a"
+  },
+  "G7-t2@1": {
+    "paperId": "G7",
+    "year": 2018,
+    "kind": "step",
+    "fingerprint": "2893177387c2dadb50813ae22e9d472fbf615711dc6b4e6b9ce7af372b190099"
+  },
+  "G7-t3@1": {
+    "paperId": "G7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "01c369260c43374a94d4e08369c7a4ab049253535c1d810f81eb28e043073bca"
+  },
+  "G7-t4@1": {
+    "paperId": "G7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "3a7a3fc6856665e716d43438f33f4e6e3f4df6b515ab3217b1ac8367f5782f4b"
+  },
+  "G7-t5@2": {
+    "paperId": "G7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "8e0127ae6bb8701576d879da755d39cc4a1a6a39612181650998536d4676041a"
+  },
+  "G7-t6@1": {
+    "paperId": "G7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "614abbed0447d665bc765145faedcb1fa384acd0a06a4ebfb02c8af88197feea"
+  },
+  "G7-t7@1": {
+    "paperId": "G7",
+    "year": 2018,
+    "kind": "step",
+    "fingerprint": "38b207532f466d3b3bc8b1d18dc6841f602722a3238f7922123ab840c036fa25"
+  },
+  "G7-t8@1": {
+    "paperId": "G7",
+    "year": 2018,
+    "kind": "step",
+    "fingerprint": "c07633b5218e37e2bd7640abd00801ebb2f8b5a0a79187d4838f25104fc9f05f"
+  },
+  "G8-t2-10@2": {
+    "paperId": "G8",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "567eccf05c1269854c85380bc27dd614623420f150df59458340cc990514e392"
+  },
+  "G8-t2-2@1": {
+    "paperId": "G8",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "29d58e3bc3348130f05eb656e9425a41b2e6894d03ba07ae801f6a1fe5acfd56"
+  },
+  "G8-t2-4@1": {
+    "paperId": "G8",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "df1862432512c9e36803c7b9f455d956e281279e46318b8d7d4c031aef99e427"
+  },
+  "G8-t2-6@1": {
+    "paperId": "G8",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "c0255c484ae703dcc1803e1ab816edd49ea1e288c8615c9a29b884faff233758"
+  },
+  "G8-t2-7@2": {
+    "paperId": "G8",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "2516b3971f1079db0405955666ff76df229542c42ad8146376a8243f18cd015d"
+  },
+  "G8-t3-1@1": {
+    "paperId": "G8",
+    "year": 2019,
+    "kind": "step",
+    "fingerprint": "5b165f760d4525c1591216f5d2d2574214f5a050ff5b39bd5f2dc24dc65d1edd"
+  },
+  "G8-t4-1@1": {
+    "paperId": "G8",
+    "year": 2019,
+    "kind": "step",
+    "fingerprint": "af92b619a1cbeaa1fbb0d4b18249ea49f158857443947babe35caabeac9be48c"
+  },
+  "G8-t4-5@1": {
+    "paperId": "G8",
+    "year": 2019,
+    "kind": "step",
+    "fingerprint": "4570f58c8377f780bd575048b825e5ac994696d61ef81a6b30c1a597830a7c94"
+  },
+  "G8-ta-2@1": {
+    "paperId": "G8",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "cebae2642630f2e814424c2ae080012f0ff3c8f614e30dce53e601ea74ed0397"
+  },
+  "G8-ta-3@1": {
+    "paperId": "G8",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "1db4ad12adc5f3be66830f484dc30db543ecd4e67f4180bed5cb13db6886851d"
+  },
+  "H1-t3-10@1": {
+    "paperId": "H1",
+    "year": 2018,
+    "kind": "step",
+    "fingerprint": "701fb65331004f797e82af7c52016f8407032041aba6cfdce35c9f7ca4eca240"
+  },
+  "H1-t4-10@1": {
+    "paperId": "H1",
+    "year": 2018,
+    "kind": "step",
+    "fingerprint": "3201d6b91fa0d5100ced308c8f5d19d3dfc5855f05919e6f577064a9b173e7f8"
+  },
+  "H10-t3-1@1": {
+    "paperId": "H10",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "42a463825f6f4b7941a57c3de53c3e8ac2917112d0a12d85374ea52b13491702"
+  },
+  "H10-t3-2@1": {
+    "paperId": "H10",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "6cc6b944b3b9d9d5f0be543f1bd49d86d8d095eca3db940b07a968118003040c"
+  },
+  "H10-t4-2@1": {
+    "paperId": "H10",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "5dbd30a66a49735b1ab3df2a6cc592d72cec1cf6629e82ca61150ea3e8a0ab9e"
+  },
+  "H3-t3-1@1": {
+    "paperId": "H3",
+    "year": 2004,
+    "kind": "full",
+    "fingerprint": "298dd981c8a4d0dd8cf5df58401cf2645ca84e5956c4a018e824ed82854365e4"
+  },
+  "H3-t3-2@1": {
+    "paperId": "H3",
+    "year": 2004,
+    "kind": "full",
+    "fingerprint": "f17fa5c87e1cbb7db73f5ac54c7ea6f39e6c756641b396e91666a4a576f58535"
+  },
+  "H3-t4-1@1": {
+    "paperId": "H3",
+    "year": 2004,
+    "kind": "full",
+    "fingerprint": "2f9af757e4f04761f244c8bf3fca14421889ecb4f498758958d8c1aa905454fb"
+  },
+  "H3-t4-2@1": {
+    "paperId": "H3",
+    "year": 2004,
+    "kind": "full",
+    "fingerprint": "e31d14f470b0e27095beadeef1e5918126e5adc6f13d132cd36da258bb7b8e0d"
+  },
+  "H3-t4-3@1": {
+    "paperId": "H3",
+    "year": 2004,
+    "kind": "full",
+    "fingerprint": "aef5dc12c26641c440fbf882ee5d238d9ba3c1a729a1ed830a2625a98c972787"
+  },
+  "H3-t5-1@1": {
+    "paperId": "H3",
+    "year": 2004,
+    "kind": "step",
+    "fingerprint": "52a5e8e0bf3f12384e3b786fe2a22473d03153b601f6154276b8a5fd718c3612"
+  },
+  "H4-t3-1@1": {
+    "paperId": "H4",
+    "year": 2009,
+    "kind": "step",
+    "fingerprint": "5f32f6ede702791c26a61a768573222a8e9ebc6d08237a80f64faedcb563e9f1"
+  },
+  "H4-t3-6@1": {
+    "paperId": "H4",
+    "year": 2009,
+    "kind": "step",
+    "fingerprint": "a0bcce484bdb61f674840db6fa062f92dadcd934564c7973dfe68a77ab545ceb"
+  },
+  "H4-t4-1@1": {
+    "paperId": "H4",
+    "year": 2009,
+    "kind": "step",
+    "fingerprint": "ca4d2d3448b0ee20cf7e4e6e61c051f48ce729ad0f4313ea245913d27f8eb23c"
+  },
+  "H4-t4-4@1": {
+    "paperId": "H4",
+    "year": 2009,
+    "kind": "step",
+    "fingerprint": "abf194ada88559f7fe320dc239bad0356b4f5f04e22bbd3bbf2effd49bf3167f"
+  },
+  "H5-t2-3@1": {
+    "paperId": "H5",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "58e9dbeccaa6b3033d3088443843d216f69d70a473cf904ead593ce83452b939"
+  },
+  "H5-t3-1@1": {
+    "paperId": "H5",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "6bbfd5d2df5aad1d4a50c199cd9409c18aea3af4e450ba19f0cc1849a146bc49"
+  },
+  "H5-t3-2@1": {
+    "paperId": "H5",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "6d7bd281c88e74013fde6a5a5c23bead008d38a5c52c2de5071ff6b122463adc"
+  },
+  "H5-t4-1@1": {
+    "paperId": "H5",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "65c4adbaba6b93228c236a0be92faca04cccbbbbb77e09c50ccbdb16bfdd5515"
+  },
+  "H6-t1-1@1": {
+    "paperId": "H6",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "dba43a622acea42d4c10d07546ea8abc677e86a818db2255d27a9f40497d858c"
+  },
+  "H6-t2-3@2": {
+    "paperId": "H6",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "1c94442a84d58aede2620f2b569d20c0ec94ebaf723aee7b86ab040d7c24b32e"
+  },
+  "H6-t3-1@1": {
+    "paperId": "H6",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "ec433ad748e96afd4be8913fcaba657eff87b8fa4c3575fe81fba924dd9fdec3"
+  },
+  "H7-t2-1@1": {
+    "paperId": "H7",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "d28cdbdf6e17a0b3178ce0ca64e9694cbc50e8f40da842526c3d5e3f128e58d4"
+  },
+  "H7-t3-1@1": {
+    "paperId": "H7",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "7607ddf344213260a6f4896db7f91eaa069207da7dd02607bb3f64367374bc8c"
+  },
+  "H7-t3-2@1": {
+    "paperId": "H7",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "f4854bc82ea245d29e019cf4bc7efbb6f62aecb69ca9f44624c84bc9c3e3797e"
+  },
+  "H7-t3-4@1": {
+    "paperId": "H7",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "971849a961cfe46c02a120d2d0ccfa90f38365a3cc4b81f00c83746476cbf542"
+  },
+  "H7-t4-1@1": {
+    "paperId": "H7",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "dada06332f4621876474ea864a8fffe608694e40167b2694e8c9e1fe732a1e34"
+  },
+  "H8-t2-1@2": {
+    "paperId": "H8",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "d77e2cc97d69a4dd2c5f2cbc8445b9122ff8a612d539b179f21f720dcd700546"
+  },
+  "H8-t3-2@1": {
+    "paperId": "H8",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "48d3a436aa60bb3d3d45a20d0bd8ce743f1ecf7962f87d1a16c36c58a3a345a7"
+  },
+  "H8-t5-3@2": {
+    "paperId": "H8",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "3eb1a9a21ad529f085bb581a8acf0caf46df4db833ef948effadd939eacdacc5"
+  },
+  "H9-t2-3@1": {
+    "paperId": "H9",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "0623183582cf6098fd52f42b26ccc41d295b3bccf66c7ba0a6fb3120c1bb8dab"
+  },
+  "H9-t2-4@1": {
+    "paperId": "H9",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "23bb0e91b5f8874e1c2b94ea5f67d6b4611ace50260dcdf850e1ae8089cb3dfb"
+  },
+  "H9-t3-3@1": {
+    "paperId": "H9",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "1e2ccd90985d79bc44571f8af0efc17379e5ab9318712e23e86b0870be0b0843"
+  },
+  "H9-t3-4@1": {
+    "paperId": "H9",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "ba33902e61f20debbd053a0f288ff15c12c28a685f1c495e73146056f9f6e258"
+  },
+  "I1-result-1@2": {
+    "paperId": "I1",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "b10e38e7e3f796992cba1da314b7c6aaab1021818ec998350ead7540263175de"
+  },
+  "I1-result-2@1": {
+    "paperId": "I1",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "8bcddde9d86aaa6aee80439bf4b2a8c2df1fe4a3d78f4f0fd7db450649f28ea3"
+  },
+  "I1-result-3@1": {
+    "paperId": "I1",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "b3d5e97669eaa6e4afc44d1da3e8cc095f4f6d67e6847d3b14ecba05db4cca0a"
+  },
+  "I1-result-4@1": {
+    "paperId": "I1",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "5665733793b1405b9744711a29b0cf3d458cfb687e8f0305a847afbe3683c4df"
+  },
+  "I1-result-5@1": {
+    "paperId": "I1",
+    "year": 2016,
+    "kind": "model",
+    "fingerprint": "0718c090dfc73c05a7f4c7fd2f7dc998e4cb0e5e493fab2478c4e798c0d75d14"
+  },
+  "I1-result-6@1": {
+    "paperId": "I1",
+    "year": 2016,
+    "kind": "model",
+    "fingerprint": "27e7deb0ef6e02a6ab3a85d1953896f73fbd360471ff8d4e9d0ce040fc46c488"
+  },
+  "I1-result-7@1": {
+    "paperId": "I1",
+    "year": 2016,
+    "kind": "model",
+    "fingerprint": "a15044dc473216e5a20488d90c4754fa25add7746efe6f8ca0802ad732ae9d4a"
+  },
+  "I3-t1-1@2": {
+    "paperId": "I3",
+    "year": 2020,
+    "kind": "full",
+    "fingerprint": "b7cfe2f54e6de880a316c15229bab79db94341efb4a5312eb725ed27880a04f5"
+  },
+  "I3-t1-2@1": {
+    "paperId": "I3",
+    "year": 2020,
+    "kind": "full",
+    "fingerprint": "f830581f9af93205ba6e03045b79bfc55f986700d3b505672f3e9ba5ece924e0"
+  },
+  "I3-t1-3@1": {
+    "paperId": "I3",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "7c06ff3e41edf726c5deeac1a21029c1a5e2b17dd3e955504a43a89c15327d3c"
+  },
+  "I4-t1@1": {
+    "paperId": "I4",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "205eb4456d52cf1b944a74d9b46bd6d95baa98f2376ee78099c6133fecb00f89"
+  },
+  "I4-t2@1": {
+    "paperId": "I4",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "06d53e382b94207c858d708d5925c829e786e8ab0565f076787a179817d60dcd"
+  },
+  "I4-t3@1": {
+    "paperId": "I4",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "c5ac801a77477bb11248ae0348d85978ccf1e40187ca2b9c17b62833d0a03455"
+  },
+  "I5-result-1@1": {
+    "paperId": "I5",
+    "year": 2014,
+    "kind": "model",
+    "fingerprint": "5640123d45e75702c1f6e49b7646b19558598266c5a059e8124d42cf2e6026a0"
+  },
+  "I5-result-2@1": {
+    "paperId": "I5",
+    "year": 2014,
+    "kind": "model",
+    "fingerprint": "0f88aa0f13c8613ffaf34c72d3373683b5e677fccb217fb4552e8d15bfd5cff0"
+  },
+  "I5-result-3@1": {
+    "paperId": "I5",
+    "year": 2014,
+    "kind": "model",
+    "fingerprint": "a5f49d15e1cbaac395fa49f2fd384ae684a77b09f1f6157f7ffac3d014cfc9dd"
+  },
+  "I5-result-4@1": {
+    "paperId": "I5",
+    "year": 2014,
+    "kind": "model",
+    "fingerprint": "f69d8733e3daa9f1758e07421847b33547ed27fe56b9e09724f30d8ff90f335a"
+  },
+  "I6-t2-2@1": {
+    "paperId": "I6",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "fe185d386d6be9e7c77f3c144e6e73e8c459a78125173de452146b3ca6fe2570"
+  },
+  "I6-t3-11@1": {
+    "paperId": "I6",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "29573b9ab2afd1da6658e922395ce8b494878dadaee4497d55c2826c9b870a71"
+  },
+  "I6-t3-12@1": {
+    "paperId": "I6",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "7a24e29c06d078b19c2be657d1ebe5cd72fad72fec904bf717433ec0d5e1bb77"
+  },
+  "I6-t3-4@1": {
+    "paperId": "I6",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "46bd7dea0e55328e8cfad3b77c3d4e521d6e103b61fa91f17b7427b01251445a"
+  },
+  "I6-t4-5@1": {
+    "paperId": "I6",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "863add5b3d0a763313187e7655ca744c08602cfba273d5f52a55ea1048cb7c32"
+  },
+  "I6-t5-10@1": {
+    "paperId": "I6",
+    "year": 2015,
+    "kind": "step",
+    "fingerprint": "39b232b4025707e5783074ae390fb8b099d9c9a458d7c21b4913b80a86a1209c"
+  },
+  "I6-t5-15@1": {
+    "paperId": "I6",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "f67b3de177cb95ccfe2733877d2e6861317b5efe029c5afcd035254cc46bd4c6"
+  },
+  "I6-t5-16@1": {
+    "paperId": "I6",
+    "year": 2015,
+    "kind": "step",
+    "fingerprint": "586e1fe509dfe4ffa1919136f186d0b298055f7ad031ad0de17e214d7a4226b0"
+  },
+  "I6-t5-3@1": {
+    "paperId": "I6",
+    "year": 2015,
+    "kind": "step",
+    "fingerprint": "d62e889c2b43dd33ea1bfef69caa1baa3e632503e4ad53a2b5a98c5ab149e3c9"
+  },
+  "I6-t5-8@1": {
+    "paperId": "I6",
+    "year": 2015,
+    "kind": "full",
+    "fingerprint": "0be028a35d9001e0a0928276b448a5e28e44f87b9ba7ec68bbdad5c05ee646bf"
+  },
+  "I7-result-1@2": {
+    "paperId": "I7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "18a1e5931fc93bba185f65caeaa0e7c73bd16607744a3aa472729b59697541d8"
+  },
+  "I7-result-2@1": {
+    "paperId": "I7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "4da24801536bf8fcccbb6dd8770bd4fac241c14b41b46a3cc700662d56de0c04"
+  },
+  "I7-result-3@2": {
+    "paperId": "I7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "8ace05b3e6cfda400806ece942071a0082228da853981b34d0d1cffd514743c0"
+  },
+  "I7-result-4@2": {
+    "paperId": "I7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "fa543d1d753178fc115e9aa26cdbd02130f0ee4193b6261f7c49d1ce8f2d01c4"
+  },
+  "I7-result-5@2": {
+    "paperId": "I7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "93b9f40865806b38fd4fda4478c4723f1d2d61c830839ff3d55a2b983cef5ee4"
+  },
+  "I7-result-6@1": {
+    "paperId": "I7",
+    "year": 2018,
+    "kind": "model",
+    "fingerprint": "943a15afb41944cda904524c69463c15771eea73808cc3c13b0ed3304aa55a76"
+  },
+  "I7-result-7@1": {
+    "paperId": "I7",
+    "year": 2018,
+    "kind": "model",
+    "fingerprint": "8dd630f0194f1dc35fbe50093bdd3a56ed4179723b9dffd05abf2e4682fff8bf"
+  },
+  "I8-result-1@2": {
+    "paperId": "I8",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "b0f318ca449aec3edaf1986a93eb60bdbfe748355bd78b90b17c2cf7ff206380"
+  },
+  "I8-result-2@2": {
+    "paperId": "I8",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "e38037deb81e161a35d75e80105a9307a3cbbea0f1dc22374d3c0866a93ec359"
+  },
+  "I8-result-3@1": {
+    "paperId": "I8",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "3a91f45196b3029aa3143dd528f0363f3c7f84b9c475f6dbee0b02c4de819dc8"
+  },
+  "I8-result-4@1": {
+    "paperId": "I8",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "7107cca9e233c1daac1793899e2884c4e285789ea4897badc5409d7ac3738989"
+  },
+  "I8-result-5@1": {
+    "paperId": "I8",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "5da678c31da47eb7907329b1afd560e2989d3e4344a2508d99406960e962979b"
+  },
+  "I8-result-6@1": {
+    "paperId": "I8",
+    "year": 2019,
+    "kind": "model",
+    "fingerprint": "0ca4217eb64a90f9da21d9ffafcf9bf131353444798e2a45aef0d37d5967b68e"
+  },
+  "I8-result-7@1": {
+    "paperId": "I8",
+    "year": 2019,
+    "kind": "model",
+    "fingerprint": "88619d3c671d9a30482d8ddbc12b84feaca220d190c7df7cac9d9cda81397309"
+  },
+  "L1-result-1@2": {
+    "paperId": "L1",
+    "year": 2020,
+    "kind": "full",
+    "fingerprint": "bd7bc7fbd207fead62817533975da9bf302d8097ef3944f4315fb378471207f5"
+  },
+  "L1-result-2@2": {
+    "paperId": "L1",
+    "year": 2020,
+    "kind": "full",
+    "fingerprint": "afd760712b94c874114cb5d7dfa1b53848578520bb9417e31344770c4193903a"
+  },
+  "L1-result-3@1": {
+    "paperId": "L1",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "f8fd4c4a0d59c8594da16f13b2bcb94d0f9c91104c617359be85d95bd42844b6"
+  },
+  "L1-result-4@1": {
+    "paperId": "L1",
+    "year": 2020,
+    "kind": "model",
+    "fingerprint": "6d19e786c193d09a57e68c3b5d7fc1f33ad018947315addea40e4c713119f1b7"
+  },
+  "L1-result-5@1": {
+    "paperId": "L1",
+    "year": 2020,
+    "kind": "model",
+    "fingerprint": "282e6c2516ad6e5ba90a6acbb5f6656fe8002384f7c482e040dd3d5fd7da49c5"
+  },
+  "L1-result-6@1": {
+    "paperId": "L1",
+    "year": 2020,
+    "kind": "model",
+    "fingerprint": "72af60fec11ef248808f005d578f1fceffb1956876f675fd3d9fdc1bab40ad10"
+  },
+  "L1-result-7@1": {
+    "paperId": "L1",
+    "year": 2020,
+    "kind": "model",
+    "fingerprint": "bbe00a70a45018185db9a586ff4a5d82b7a9e43d667cebffb275befa56cc9886"
+  },
+  "L12-t3-1@2": {
+    "paperId": "L12",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "f258156cd880b65abe0042135f4a758071846dd759411ef943f8dcc26160852c"
+  },
+  "L12-t3-3@2": {
+    "paperId": "L12",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "e96e53550b7313c6bf2f0f12d743ba7b73ba78e2ee93e2100238cf3896cee176"
+  },
+  "M1-result-1@1": {
+    "paperId": "M1",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "03d12ea2f7660807edc1d20b91254d2c83671892b852c2481caa64f26ade8223"
+  },
+  "M1-result-2@1": {
+    "paperId": "M1",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "b11d4db4f3b10e8931cc624ac54a524af3016b03757cd5370da79a0ef328ee63"
+  },
+  "M1-result-3@1": {
+    "paperId": "M1",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "68863285d12d60e4168d4dd821ad914f415f15b6fd3dc428704e995402841288"
+  },
+  "M1-result-4@2": {
+    "paperId": "M1",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "045d833cd8bc96ed6497a8c95efecb60203b34889e88257bd085435f23b661a1"
+  },
+  "M1-result-5@1": {
+    "paperId": "M1",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "88b5074b5849d36479e939cbf5e0e66335a59c4fabe8a0fc3bfdaa4137964982"
+  },
+  "M1-result-6@1": {
+    "paperId": "M1",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "b1a7a520a4dcd87f985d0742a81ea35694acc3fea9b7dd235930cf9c988432ad"
+  },
+  "M1-result-7@1": {
+    "paperId": "M1",
+    "year": 2018,
+    "kind": "model",
+    "fingerprint": "a8adc7ceaf7adf15c4ec0610a5e79e706245c83a138cfecd309689730b670c4d"
+  },
+  "M1-result-8@1": {
+    "paperId": "M1",
+    "year": 2018,
+    "kind": "model",
+    "fingerprint": "e3f67c6c97ed0296e69c8e2f948eed0ece372944b64ce710522d165e818430fa"
+  },
+  "M1-result-9@1": {
+    "paperId": "M1",
+    "year": 2018,
+    "kind": "model",
+    "fingerprint": "e399684193c1bc4b49a25a12b025ae000aae785301bf753d18c58b6b5421c861"
+  },
+  "M10-t2-1@1": {
+    "paperId": "M10",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "b6b2942ffeab55a4682cbf5c3d337644603c7135acfa449978d4c6581162c8a1"
+  },
+  "M10-t2-2@1": {
+    "paperId": "M10",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "17da929443951b2482c6e78e0d0a0f224f38542597ad3b01f14c5792d51a5256"
+  },
+  "M10-t2-3@1": {
+    "paperId": "M10",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "488cfaebc3d85a239e571985a9aaf6d303c1c2936c421d9914452b777a191a39"
+  },
+  "M10-t2-4@1": {
+    "paperId": "M10",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "a8282d378af53ebe6a910ff421d698d6319f9c5b476d0e50b50c3a1c23d4579f"
+  },
+  "M11-t3-1@1": {
+    "paperId": "M11",
+    "year": 2021,
+    "kind": "step",
+    "fingerprint": "871c26655ff5a748b064ecdfe40049e117aef3a628f731e5ecf54b66e4c01e82"
+  },
+  "M11-t3-2@1": {
+    "paperId": "M11",
+    "year": 2021,
+    "kind": "step",
+    "fingerprint": "2eb56654d1f9525256eb6606c8d738932652751ddba2dd0d0af7a064d9040857"
+  },
+  "M11-t3-3@1": {
+    "paperId": "M11",
+    "year": 2021,
+    "kind": "step",
+    "fingerprint": "f113f6d1dad3fb45a2d457ac8f23f7f8aabe428e3703ed44f832c7f2c746dd72"
+  },
+  "M5-t2-2@1": {
+    "paperId": "M5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "1039844336db54f17d5e5914135fe8fac7203d64fd3e3fef3e056c6a4ff7bf8b"
+  },
+  "M5-t2-5@2": {
+    "paperId": "M5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "610f920203d8b72478a2792d3113629e2323a1669e5e48d1b2680c10af92c039"
+  },
+  "M5-t3-1@2": {
+    "paperId": "M5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "31fa0e4d281a501ed8f78632b43ee70e6892a9917113a1a96e1148ef9b6bbe02"
+  },
+  "M5-t3-2@2": {
+    "paperId": "M5",
+    "year": 2009,
+    "kind": "full",
+    "fingerprint": "3b9496ebe23fa5b037097d7f40d4458550d55b0f1edc14ab29fedb7f7bb903d2"
+  },
+  "M7-result-1@2": {
+    "paperId": "M7",
+    "year": 2021,
+    "kind": "full",
+    "fingerprint": "9e35f7bb6e48381131af3355d9261cdaed6057b2d8174513d199945bc2780ceb"
+  },
+  "M7-result-2@1": {
+    "paperId": "M7",
+    "year": 2021,
+    "kind": "full",
+    "fingerprint": "2fb0b0c8df4a13ef59f9dc0ca5e5df9877db0aa805e588573de5bb7106c078a3"
+  },
+  "M7-result-3@1": {
+    "paperId": "M7",
+    "year": 2021,
+    "kind": "full",
+    "fingerprint": "adc13ff4ef714944a1d2505aff4cb1b62b763df83cfb2fb101c8f8082ffda905"
+  },
+  "M7-result-4@1": {
+    "paperId": "M7",
+    "year": 2021,
+    "kind": "full",
+    "fingerprint": "9ec4352100b6c33c85bba986fea4c6c2b2799c5fc5f41d92bd392a8fbfee125c"
+  },
+  "M7-result-5@1": {
+    "paperId": "M7",
+    "year": 2021,
+    "kind": "step",
+    "fingerprint": "62530e1700d3bb47c8ed87d07888bf0b8de441f2bc0ceb014b8a4596f54ea73e"
+  },
+  "M7-result-6@2": {
+    "paperId": "M7",
+    "year": 2021,
+    "kind": "full",
+    "fingerprint": "17470387f9b0a422d43071f2aba5c76a9e111a9e97ef71ee3cc459fe2658b90e"
+  },
+  "M7-result-7@1": {
+    "paperId": "M7",
+    "year": 2021,
+    "kind": "model",
+    "fingerprint": "554d86a74a8fc04fac7c241729d8e1ebd0d21cac61c290f5980dae467881a4dc"
+  },
+  "M7-result-8@1": {
+    "paperId": "M7",
+    "year": 2021,
+    "kind": "model",
+    "fingerprint": "aecf02fa36f40b2687e881cb8f2a538e7b68c60b829fe3ab08ea1dd3f5af5f86"
+  },
   "N10-result-1@1": {
     "paperId": "N10",
     "year": 2020,
@@ -346,6 +2284,222 @@
     "year": 2020,
     "kind": "model",
     "fingerprint": "758bbbe52f95d4bbcd33eab8b7d8588e6e5175f3f21d6af292f69c87f839a258"
+  },
+  "N11-t10@1": {
+    "paperId": "N11",
+    "year": 2017,
+    "kind": "step",
+    "fingerprint": "1eb684b15b2085521d23ef374e96f17dc86385a9a62daf7c19304e1d460a8f10"
+  },
+  "N11-t1@1": {
+    "paperId": "N11",
+    "year": 2017,
+    "kind": "model",
+    "fingerprint": "104088eeae65a9be227dbb595f1d955486d9772af5a85812b5bd874cc1ed76b0"
+  },
+  "N11-t5@1": {
+    "paperId": "N11",
+    "year": 2017,
+    "kind": "step",
+    "fingerprint": "a457d4c0e08c072a5f2413f4bfda72f1db19ec2ae0bb5b5c68b0e5ee73e21a4e"
+  },
+  "N11-t9@1": {
+    "paperId": "N11",
+    "year": 2017,
+    "kind": "model",
+    "fingerprint": "c47781c6746bb5a3d319baabcff455235f60595fc629d4897481d6ecf009d0a0"
+  },
+  "N12-result-1@2": {
+    "paperId": "N12",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "d5dd27b5f35704ec9981f0f2c2dae6051f7d5500038b386edc3b30ee632abb38"
+  },
+  "N12-result-2@2": {
+    "paperId": "N12",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "f4be6ca6b879e57926023bb58cca78913cc528e5765cbdd5a8a90e009c9a547a"
+  },
+  "N12-result-3@2": {
+    "paperId": "N12",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "50183c394c1c00da9d258ff0b9c412cf663ab8f0fc6bc7475f47e2e096121af8"
+  },
+  "N12-result-4@2": {
+    "paperId": "N12",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "77f1f6132af7d563a51e80b6314a6029fcc8e6bb1d2a934feef14efabe8eac7d"
+  },
+  "N12-result-5@1": {
+    "paperId": "N12",
+    "year": 2016,
+    "kind": "step",
+    "fingerprint": "e7ad15a4ae68527e2f60e6c6b50b785943f7cf78d5ff07038023499c9e6a8a45"
+  },
+  "N12-result-6@2": {
+    "paperId": "N12",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "ba24f5d26dc5e1292607166f15760c5b080eb9bd87a9f6dbb264210fe04e8399"
+  },
+  "N12-result-7@2": {
+    "paperId": "N12",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "75722b8cb4eb44848aef89ca90cb14125e71c426041a989a8e1a5a4b846bb57c"
+  },
+  "N14-t4-1@2": {
+    "paperId": "N14",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "8208dea145461e1f374f641ee2641e8b68e71fde36cc6c454f6b0c79575ca87d"
+  },
+  "N15-result-1@2": {
+    "paperId": "N15",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "c8ac0627e249acafb35f4d5bc0da3443429a8f94ed735ec4788d57fda9120b60"
+  },
+  "N15-result-2@2": {
+    "paperId": "N15",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "b6f593f7f49e45b72d717bdf32855114db2ba9f7c418c4cbb87238377a53ceaa"
+  },
+  "N15-result-3@2": {
+    "paperId": "N15",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "57434d800059864947a04a61ec8c9d4a8bb60c26a6d370dc85ea91174a93cafc"
+  },
+  "N15-result-4@2": {
+    "paperId": "N15",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "fe1f949cdf00d9a042ff03cfec345d60e9bf16f38dc6b8cb78600e848a6dc983"
+  },
+  "N15-result-5@1": {
+    "paperId": "N15",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "f37202aae46744bf228a273678e6abac3fb94ea7d3d4ba977ea142b3fd89844e"
+  },
+  "N15-result-6@1": {
+    "paperId": "N15",
+    "year": 2016,
+    "kind": "step",
+    "fingerprint": "2d85c813f7a2bbccc494c7e1c1e263c46df0f499412f695df011d087eda191db"
+  },
+  "N15-result-7@1": {
+    "paperId": "N15",
+    "year": 2016,
+    "kind": "step",
+    "fingerprint": "618d3b318b2bf419f49cbbc3d309932b340175346c8a99735ff1ad653c636ac5"
+  },
+  "N16-t2-2@1": {
+    "paperId": "N16",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "abea7138b50b307edb4d98e005552c394cafa2e455d92538ed8f6bdd45805e00"
+  },
+  "N16-t6-1@1": {
+    "paperId": "N16",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "1190b6ca202abdd59d8392d0b2631e49e1adfa11caa65ee5fd6276ff6fe319b7"
+  },
+  "N18-t2-1@1": {
+    "paperId": "N18",
+    "year": 2013,
+    "kind": "full",
+    "fingerprint": "050074f0e713e0292c0ce508c67c3e6c83900488988016b1fe642ebe5a6d8f3a"
+  },
+  "N18-t3-5@2": {
+    "paperId": "N18",
+    "year": 2013,
+    "kind": "full",
+    "fingerprint": "80bbd0db9787b8a5f32a03232b8bafb6e1ca5cafe417ab8a82123915e19991ee"
+  },
+  "N18-t4-3@2": {
+    "paperId": "N18",
+    "year": 2013,
+    "kind": "full",
+    "fingerprint": "620e7e8578c488f6fa048368f71f172e42287707c25cb2b3f7ab59235fe68508"
+  },
+  "N19-t2-6@1": {
+    "paperId": "N19",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "171f4ba45f2cb7483e8492f860a0286421d816406f4c9f4c5cc50c350d8210e0"
+  },
+  "N19-t2-7@2": {
+    "paperId": "N19",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "3b01bffc748d1aa11d5e53c26f259c440de5ee01b1e3b0f5a3895c21b14cf902"
+  },
+  "N19-t2-9@2": {
+    "paperId": "N19",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "78f6583396786baa4b6ad2c5fc3b97af11b13ee11343a3d1235dc748437882f1"
+  },
+  "N19-t3-5@1": {
+    "paperId": "N19",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "e3d97793ba01e798ade75fc1a9fc0fa564a3e184fe9549fbeade9e0c65cefdf2"
+  },
+  "N19-t4-1@1": {
+    "paperId": "N19",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "8a6c86b5e694cf39a67f3ebe39a0d38fd25130d2c5f1a4b400c340bc4024b9d5"
+  },
+  "N19-t4-6@2": {
+    "paperId": "N19",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "e34a1f52574330058f3c53cf6adfeb21b6e053adb0f3ab1b767d1d464829190b"
+  },
+  "N19-t4-7@2": {
+    "paperId": "N19",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "2e9589d1b0face384603f8859395f0dbf1e383451ee166166bff5afc2b6b16e7"
+  },
+  "N19-t4-8@2": {
+    "paperId": "N19",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "c37c799edcc987962aabd0d52c9d80bc2ea060efa6b47a245e5e1c18b22d2821"
+  },
+  "N19-t4-9@2": {
+    "paperId": "N19",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "bea718db9a3c4c82e6bcdd827002673168093c2b8cf1d94e06a78bdd3340b24d"
+  },
+  "N19-t5-1@2": {
+    "paperId": "N19",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "be1b6a40bcd9f338e0770641e2e8373e39e98fbee2f9d00321512bdec8173f6b"
+  },
+  "N19-t5-4@2": {
+    "paperId": "N19",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "6c4d8cbf21af7586089e969d39b76bf06d501eb87b9bb5ea38eb29ba9e9f62c2"
+  },
+  "N19-t7-1@2": {
+    "paperId": "N19",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "4acbf1a3b13a575a743937e8c7e9476a6f203e23d35f59fcbf8de94dabbc771e"
   },
   "N2-lemma-3-2@1": {
     "paperId": "N2",
@@ -425,6 +2579,30 @@
     "kind": "full",
     "fingerprint": "0b6ad853f71bec94fa806baf161a82e7d0b55e9dcbeed60736f2f2ee6c8a7a8a"
   },
+  "N20-t3-1@2": {
+    "paperId": "N20",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "59fb9afeca01c85278a4c2e6d0cc89b5a7c2bc7fb3549215a834d414baee7ff1"
+  },
+  "N20-t4-1@1": {
+    "paperId": "N20",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "1dd804d815866201d3d39d7bea52d313dc838631a06f6893a8176af51082a55d"
+  },
+  "N20-t5-3@2": {
+    "paperId": "N20",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "c7546e6d852f28e79deb63e180ddd315a1d6e9809b1448d66b8745392c67d3e7"
+  },
+  "N20-t6-3@2": {
+    "paperId": "N20",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "03c92ba7a10898dadc9d19242f74cf80dc51b7a63b76a7ea933495cc19269ed0"
+  },
   "N3-c3-6@1": {
     "paperId": "N3",
     "year": 2017,
@@ -503,6 +2681,48 @@
     "kind": "full",
     "fingerprint": "2eaedfdf4f73d1ecd3c0ee7d18e138a88e441f864bd1f634889c2839556768a5"
   },
+  "N4-result-1@2": {
+    "paperId": "N4",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "aebbad67b77fc0d760076c82d3c695cbfea85087015100dcc082da6120a30649"
+  },
+  "N4-result-2@1": {
+    "paperId": "N4",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "b67c1bfd06eaa7681ca98c5c13083a86cbdbc4bfa1983582543b254bf2961201"
+  },
+  "N4-result-3@1": {
+    "paperId": "N4",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "00b5545e0ed29510c867413eca1c4eeeb69ae7a1626f27eca4e23d92e179d260"
+  },
+  "N4-result-4@1": {
+    "paperId": "N4",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "a20bb6623f97cd257c00cdf58353b80518205a52517f748bca4c22b91d98a55a"
+  },
+  "N4-result-5@1": {
+    "paperId": "N4",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "15b86f52a69e1cdd04206b56d6b2149e16745aa253aca133e737b99a8deca894"
+  },
+  "N4-result-6@1": {
+    "paperId": "N4",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "88bbe55e79a797d3a2e21649330d0e4aaa71dcb115aac9d7bac2ef589c0fcd30"
+  },
+  "N4-result-7@1": {
+    "paperId": "N4",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "cd728f614ac4d734e7552026bc6fa50cca45b7638289d9ad7c72d19a04dd9cc3"
+  },
   "N7-result-1@2": {
     "paperId": "N7",
     "year": 2019,
@@ -545,6 +2765,48 @@
     "kind": "model",
     "fingerprint": "ce72d6d23c4c19046f6b2e5de76e02ef63e766d6a248b5f730acd3e18accccbf"
   },
+  "N9-result-1@2": {
+    "paperId": "N9",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "541613619632100e3626ebf5969b5d91a1d04ae838874b717cb5827d6afeb9fa"
+  },
+  "N9-result-2@1": {
+    "paperId": "N9",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "0697cc543c26149165ad0ebfb5fb55a68be9971e57951ffa7f45102f9e5e9f32"
+  },
+  "N9-result-3@1": {
+    "paperId": "N9",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "c808365cd44d22f936db5954d957b466d034592b1796c09d0c2faa1ce83aa139"
+  },
+  "N9-result-4@1": {
+    "paperId": "N9",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "c4b4367de0fcfdbc8bc4496f8aeca92661472443f1f72a999ee624ae7abafe88"
+  },
+  "N9-result-5@1": {
+    "paperId": "N9",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "59e06ce5d818cffcff3545f24c49ba6276476bf22537f1017701567252e4b7f9"
+  },
+  "N9-result-6@1": {
+    "paperId": "N9",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "e36cb9916de9fdeb02ee2fcf5bd173eae3db272bb1b0b04097f4b261a80473b5"
+  },
+  "N9-result-7@1": {
+    "paperId": "N9",
+    "year": 2019,
+    "kind": "step",
+    "fingerprint": "9fb4f73f81402e382ad3b44302e54c566c635aa0fca9f9d850d6fabd181f28e2"
+  },
   "P1-result-1@1": {
     "paperId": "P1",
     "year": 2000,
@@ -568,6 +2830,582 @@
     "year": 2000,
     "kind": "model",
     "fingerprint": "1cca9a07ac29c6371151d386e2592087b8cb661ce00da9d5a42b224e9160660f"
+  },
+  "P10-t1-1@1": {
+    "paperId": "P10",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "a80e8c3b7081952f944dfdadfda61f6d59f8f69ed677b536c343d4e6f4fca1cf"
+  },
+  "P10-t2-10@1": {
+    "paperId": "P10",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "f483801a051908029762f27ed485a56345f82cdde003470becb1603a8641d9f0"
+  },
+  "P10-t2-1@1": {
+    "paperId": "P10",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "97df8c33eba545f6bfacebe1d51330dad71363ba61c45c83ed1f71e24952a17d"
+  },
+  "P10-t2-2@1": {
+    "paperId": "P10",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "4f82ad694933a7b2fed5ea1c16a94c3b782be7979b228965d2a5f9ee9a02b862"
+  },
+  "P10-t3-1@1": {
+    "paperId": "P10",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "48ae482bb495231ee981dd8e8b2cf1b7d4962ff7f548794a9e3768c63b3d2f5e"
+  },
+  "P10-t3-3@1": {
+    "paperId": "P10",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "c46051e8faf73e9ebd72c3212f756084f6da506352b4f454a490fbbe7321d929"
+  },
+  "P10-t4-10@1": {
+    "paperId": "P10",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "d0393581ab4f5946ab1f224193d31a5ec01d1812fabb7e7e3b05496cb8085f85"
+  },
+  "P10-t4-3@1": {
+    "paperId": "P10",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "778f88c7c2d5a4017125c0f362a455c3e3b6956b33ca007f5c26c0278d6d6609"
+  },
+  "P10-t4-4@1": {
+    "paperId": "P10",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "2ed22c14653fbc7eb15eff49e4ee808078c16728d98f496d3d57c43f2e351f3a"
+  },
+  "P10-t4-6@1": {
+    "paperId": "P10",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "ca6e05b190bfb5607293d61bf0cfb0ca04e81b7f9663b5c6506eb12d3e5a255b"
+  },
+  "P10-t4-9@1": {
+    "paperId": "P10",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "e4bbdb7eabb8f2e061b38202f1cd575f66b4a7b9ff1aec3ecf66620505847264"
+  },
+  "P12-t1@2": {
+    "paperId": "P12",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "05a93b10b05b539c48c50e40ed608e10ffcc8e61503f24506323a2b41ecd386b"
+  },
+  "P12-t3@2": {
+    "paperId": "P12",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "21c89cca36a89f7eb3517a70e446ddd25cb4c10cf25b345c05d54f76c3b1436f"
+  },
+  "P12-t4@2": {
+    "paperId": "P12",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "3e56eeb1acda53765c726baaffe4e67a094e4350a56bea9325e38074d74a6248"
+  },
+  "P12-t5@2": {
+    "paperId": "P12",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "6c816724d7e2e056c05ac3c0e151d2c22b57c61e3dd1ba8cf732f463c8ecd6b0"
+  },
+  "P13-result-1@1": {
+    "paperId": "P13",
+    "year": 2005,
+    "kind": "model",
+    "fingerprint": "9228fb263b1d230ecea3466cd9ee48b54b0c417f15e725daf515464799e0a2fb"
+  },
+  "P13-result-2@1": {
+    "paperId": "P13",
+    "year": 2005,
+    "kind": "model",
+    "fingerprint": "49a005a387ed8d26ae2744b7780c142fd8ca96a326f2d06504c81e70d77d17e8"
+  },
+  "P13-result-3@1": {
+    "paperId": "P13",
+    "year": 2005,
+    "kind": "model",
+    "fingerprint": "8c907f44acdec30d4691c7eba81baa76f365fe7fa65cbd597938ad0e09340794"
+  },
+  "P13-result-4@1": {
+    "paperId": "P13",
+    "year": 2005,
+    "kind": "model",
+    "fingerprint": "c8ff51fb9307244a4e729b595044fdf0117bcc7f176db02f3e3276722145ea65"
+  },
+  "P18-t2-1@2": {
+    "paperId": "P18",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "9e910bef4863d6d9f1430bba07752af0962c2c04b7ac815205428163ce402220"
+  },
+  "P18-t2-2@1": {
+    "paperId": "P18",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "f9e99bb2d3d8684156a79fe81a84a93504822e94d8ffcd1b47040b9eefa54634"
+  },
+  "P18-t2-3@2": {
+    "paperId": "P18",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "e483549f93a0e8e9cda996321a8be52ac630ab83bc1205d552119a5afbe9b266"
+  },
+  "P18-t3-1@2": {
+    "paperId": "P18",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "636233a09043514d93c82693687f2e55d44e70c090573fa5388f6256855af991"
+  },
+  "P18-t3-2@2": {
+    "paperId": "P18",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "73c8996cfa61b3c52a0ae697ec437921958ce5bd6788efa47866fb18aaf5d4d4"
+  },
+  "P18-t3-3@1": {
+    "paperId": "P18",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "89b5549c7197fce926afff3bccccd2886e51fb7440c1fefd79be33c92e9c3e8e"
+  },
+  "P18-t3-4@1": {
+    "paperId": "P18",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "df1d6d0e8782f4ae34ded73b2edd2eedf34e48b7782cc73218285889a1cbd189"
+  },
+  "P18-t4-1@2": {
+    "paperId": "P18",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "2baf3bda18ce54b3df2bb8667a0f81ba4204224e414f26d1070bad95944834f7"
+  },
+  "P18-t4-2@2": {
+    "paperId": "P18",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "2ed88c5eeb880521dc812a38045c786e6a119423933bae643328bb7e1e622d11"
+  },
+  "P18-t4-3@2": {
+    "paperId": "P18",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "3409049d2a1b0162917b816f25e5129840065604eefd8cea594b2f5b92a14a0c"
+  },
+  "P18-t4-4@1": {
+    "paperId": "P18",
+    "year": 2014,
+    "kind": "full",
+    "fingerprint": "0bd9e17bf30f1945a6ae9b3bbfad04657dd697eddba5fb43094603529da2bf5a"
+  },
+  "P19-t2-1@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "31bd30883c2f3b9dcbdbb83e60b72d6d3cb74db0fdaac4a7165d9df1a4d61ace"
+  },
+  "P19-t2-2@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "a0dcf80da9828bdbaedd23844c5fd9d13fb8b2b1ddc3d6b6bdfc9323d8d008bd"
+  },
+  "P19-t2-3@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "dafa849ec46bd63afad2f39197f0b0a390e606501f3b90ce3cef3288c884c8f0"
+  },
+  "P19-t2-4@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "517870a4910ab3256046ff7aafa9766fa785f09a406dde09a4d135d2c9a398aa"
+  },
+  "P19-t4-1@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "d471d9630a68eb5bd4a61230174b28904df43484400664fd687f013a51bd2a7e"
+  },
+  "P19-t5-1@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "0fc87a65c38a692376dbe9fd0521c78c9fa23f2e2edfd2a270c48d64a4b45f47"
+  },
+  "P19-t5-2@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "33811fdfe3aaaf1eabc81badbe58f665ed5ef9b2dba2f1d1c2e68cdb01eed14f"
+  },
+  "P19-t5-3@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "627efe5852bc69abe541730d806cb7994930a34d6cd6c5ff711e43fa435da8bf"
+  },
+  "P19-t5-4@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "95fb8d708557d4d643f132adc2ae704527c23d5ad5a50bbc834ba0eea2d5d873"
+  },
+  "P19-t6-10@1": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "23a2c39328b07ac24661a7112c9e3f47d2e0bef83326926733c1835e9104cb79"
+  },
+  "P19-t6-11@1": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "427d02252ff0aad4c9758fc486bcc0dee286446284f4db734224d2530717165b"
+  },
+  "P19-t6-1@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "3bbc1353d86d3c2e0e8f4a4cc0ade21fa10168e408668ee8e17f521251bbf5e5"
+  },
+  "P19-t6-2@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "65c455e92b121041a05840f16afb2160eba0311998e6d04beff5d736ba54d551"
+  },
+  "P19-t6-3@1": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "90d8a1b8c93f29757b3d3e04d11fe452b132beba0c886ec14eb9df0eda20f403"
+  },
+  "P19-t6-4@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "daaa5f18157abed19362bfc78eb07a2a2b9d435be82981bdce7e801611c01204"
+  },
+  "P19-t6-5@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "e179405335021350f1bdcb322027d35b592d47c274809ce85a98dedcfb7b4d61"
+  },
+  "P19-t6-6@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "9646b2275785338be1ddb2896d2b6fae2706a9d638b4460c45b7a1fdf0275113"
+  },
+  "P19-t6-7@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "72318c11df3b37eb6d040b42927d640f2433d1d168ae082b86cb8214a2534409"
+  },
+  "P19-t6-8@1": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "aee86cadbf975a39ecb55218a20bae69b05f2e176b377f117aac4f1338029c3d"
+  },
+  "P19-t6-9@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "957407ad232c9e209b7bb58774ccf64373d8097b00f9240679f28819874c40a3"
+  },
+  "P19-t7-1@2": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "d86e7d0f8b4f80a567b7cc751991d34a427e72c688af9785e571ffe36d93dce5"
+  },
+  "P19-t7-2@1": {
+    "paperId": "P19",
+    "year": 2016,
+    "kind": "full",
+    "fingerprint": "5be3b2009df104e7422cc6271a9f63f4b74ba27bf076e58237b403a18c948af6"
+  },
+  "P2-result-1@1": {
+    "paperId": "P2",
+    "year": 2007,
+    "kind": "model",
+    "fingerprint": "e131fc87988fdd8c399c622c1e9259a96fd2702b9e1e059be8bfdd637d4a198a"
+  },
+  "P2-result-2@1": {
+    "paperId": "P2",
+    "year": 2007,
+    "kind": "step",
+    "fingerprint": "1cb44d97192c8591f321af8bd508ed0b2c8eb4917218fe52ce8d8eab2abc75cf"
+  },
+  "P2-result-3@1": {
+    "paperId": "P2",
+    "year": 2007,
+    "kind": "full",
+    "fingerprint": "66e05b1de54d3f02c1e2765114cd9a5112cc70f5efcf84399e812b8e4d6ee26e"
+  },
+  "P2-result-4@1": {
+    "paperId": "P2",
+    "year": 2007,
+    "kind": "step",
+    "fingerprint": "333ab5b26fa2bec116eaac125d955744aae445bf4e0a7074980de97283761cf8"
+  },
+  "P2-result-5@1": {
+    "paperId": "P2",
+    "year": 2007,
+    "kind": "full",
+    "fingerprint": "46b8624110ab21fa07790687810da06f87b7287d40afb0e717d64c25d2d252c9"
+  },
+  "P2-result-6@1": {
+    "paperId": "P2",
+    "year": 2007,
+    "kind": "full",
+    "fingerprint": "b4e6f45424cecee0c5dceaccbb59262357959550ae9663dbfd2ad374605d825c"
+  },
+  "P2-result-7@1": {
+    "paperId": "P2",
+    "year": 2007,
+    "kind": "full",
+    "fingerprint": "77128b5ff8dbd4c2da5133c7a3d5c20331cafed4657dab6b1ed7ad1c5a0a2d93"
+  },
+  "P20-t2@2": {
+    "paperId": "P20",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "c3c030360ab137ba4b59c09aa8a041f0539873affd155275c35a49479b6f7e47"
+  },
+  "P20-t3@1": {
+    "paperId": "P20",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "255e4b91666b403767a36f1f071848ed1446d71cfd31530e2fb5223bf2473ad1"
+  },
+  "P3-t2-14@1": {
+    "paperId": "P3",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "b4fe29694c067d3ed7128994838398561caca9e5e3f8e529edc0d881926be879"
+  },
+  "P3-t2-19@1": {
+    "paperId": "P3",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "a504cd233e9275f742429dc536893e58553d87c129677cc841fc5dba43ded6e7"
+  },
+  "P3-t2-22@1": {
+    "paperId": "P3",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "1943911df674b5841e3de339f2085f07c8313cb92c9b8488ae4409d768d70e42"
+  },
+  "P3-t2-24@2": {
+    "paperId": "P3",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "585aa60a5fddc55f7a45a080901d398bcf2a58aece68ab6b33f6d8f10da83dd0"
+  },
+  "P3-t2-25@1": {
+    "paperId": "P3",
+    "year": 2011,
+    "kind": "full",
+    "fingerprint": "eb627e2ea796c38bb6946bcc6f1ba1301877f83e78f79879bbc664b2d10e1842"
+  },
+  "P4-result-1@1": {
+    "paperId": "P4",
+    "year": 2013,
+    "kind": "model",
+    "fingerprint": "68ac70f5b5f8a9a20129e440e27a37d5ed52f469f72d2a326bcb6fd67199c962"
+  },
+  "P4-result-2@1": {
+    "paperId": "P4",
+    "year": 2013,
+    "kind": "model",
+    "fingerprint": "fb6bc0538dbf98f91b32c22a88761e7eb9003230b935e40b6a79e5e51da20596"
+  },
+  "P4-result-3@1": {
+    "paperId": "P4",
+    "year": 2013,
+    "kind": "full",
+    "fingerprint": "e95ab0c814491f0bf4f325bb3e39b252ab88ce5bdc35e38796e818e042f6a75b"
+  },
+  "P4-result-4@1": {
+    "paperId": "P4",
+    "year": 2013,
+    "kind": "full",
+    "fingerprint": "9f15ce1e2ed78c0fa0152762429a3a379012a2f741ead5120ff67078c6425075"
+  },
+  "P4-result-5@1": {
+    "paperId": "P4",
+    "year": 2013,
+    "kind": "full",
+    "fingerprint": "861b206f3fb3ca69bc4b2b055965f9d22ce460acd56215e3d69eb240fee11f91"
+  },
+  "P4-result-6@1": {
+    "paperId": "P4",
+    "year": 2013,
+    "kind": "full",
+    "fingerprint": "01b665092e229263201fd48e82db95f380d514e3e36d9b17d1e117771c63a129"
+  },
+  "P5-result-1@1": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "model",
+    "fingerprint": "12abebd091e49e9aa3aa04f231ba552abc071fb5876e327e6d6b6f53f0a2a22e"
+  },
+  "P5-result-2@1": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "model",
+    "fingerprint": "909183c2032e7f22bb3c45e8a98855d143336816f6c1f4609197d09e051b621a"
+  },
+  "P5-result-3@1": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "model",
+    "fingerprint": "808f291433ae2cc90987da63b2baee9f277c2721e134e064f040218c87dbf3ae"
+  },
+  "P5-result-4@1": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "model",
+    "fingerprint": "af0334c2746a731b20b480aa47068b7c8e8213b4f0d4870adb3f8c84ee3b4295"
+  },
+  "P5-result-5@1": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "model",
+    "fingerprint": "c47d02a8a05b793e2eeb89cb5b17f9277259e8c999177ba72442d1f11281d4fe"
+  },
+  "P5-result-6@1": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "model",
+    "fingerprint": "fd7e6c61626d70e402e215167f974dc26b70921dacc1cf0d0014d18d4aee908b"
+  },
+  "P5-result-7@1": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "model",
+    "fingerprint": "d5aec4c1a60b9756d1b70f805e3dbdd71580e44e57e23dad0bd4233cbebe8942"
+  },
+  "P6-result-1@2": {
+    "paperId": "P6",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "4792716707cf508eba04d91572219f2c3043cee17feebd4d62a0bd2b4a7a25a8"
+  },
+  "P6-result-2@1": {
+    "paperId": "P6",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "067d9e72f605ce14eab52a7e2d9cb5be1934c224ff8db91f0511953c5ef48685"
+  },
+  "P6-result-3@1": {
+    "paperId": "P6",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "b4b103506001d5db184ae1055d7effb25b62f5da2daff138a844abce4f8ec7fe"
+  },
+  "P6-result-4@1": {
+    "paperId": "P6",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "67cb6088541ccbdf180257228d152fd9605b8dd60f2540c3949fd18eb18c1d30"
+  },
+  "P6-result-5@1": {
+    "paperId": "P6",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "d2225451264d6c803392a8a976e246ba1eb6ae753bd57adb2a74d077ec8c5c7c"
+  },
+  "P6-result-6@2": {
+    "paperId": "P6",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "5865f26ada149ac4bdf9198b03183bb50b8728ee60efdb4a080bfee07f9fcfc9"
+  },
+  "P7-result-1@2": {
+    "paperId": "P7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "b73853938fbb836df46e8e060b5f70d0dceae0c1d253c1cd3aa9c338d9313b4f"
+  },
+  "P7-result-2@1": {
+    "paperId": "P7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "5719666a08788005df54fd09d9d2805ddbead0ecba75108f8783acf14e2c7381"
+  },
+  "P7-result-3@1": {
+    "paperId": "P7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "46d079b27482d124993cf8425308ab288dfa6d2c2554bdd94d9c30d1a5a90f94"
+  },
+  "P7-result-4@2": {
+    "paperId": "P7",
+    "year": 2018,
+    "kind": "full",
+    "fingerprint": "b419dcd2470ae453d33da7594c3d178dae4b7db99630859914067c81e56a7945"
+  },
+  "P7-result-5@1": {
+    "paperId": "P7",
+    "year": 2018,
+    "kind": "model",
+    "fingerprint": "30c930e95d29098fb3ecbc69d9ffd1a5a5e1000336fc13a0ad2315633238a07d"
+  },
+  "P7-result-6@1": {
+    "paperId": "P7",
+    "year": 2018,
+    "kind": "model",
+    "fingerprint": "79e948424b6d5c87591549f6d52ae9d850ebbca904130bd9a593768ed6717e9a"
+  },
+  "P7-result-7@1": {
+    "paperId": "P7",
+    "year": 2018,
+    "kind": "model",
+    "fingerprint": "5003ce899a64b8299e65f7ed95f22af7623dd11c75b7c0b3f231bca6a830d54f"
+  },
+  "P9-t2-2@2": {
+    "paperId": "P9",
+    "year": 2007,
+    "kind": "full",
+    "fingerprint": "36e18260487bd0d2ea32b6ebb54e615da557eda8ca7096761e0fc8bf0aaff342"
+  },
+  "P9-t2-4@2": {
+    "paperId": "P9",
+    "year": 2007,
+    "kind": "full",
+    "fingerprint": "d0099917a016c2cc04b9367df7b43d017a0478c0c8fb79b6d0e4dedf49ebd631"
+  },
+  "P9-t2-6@2": {
+    "paperId": "P9",
+    "year": 2007,
+    "kind": "full",
+    "fingerprint": "57e3070b0c272063c61d2d099294a03087dae30d4171093f27fce7faf988d4b2"
+  },
+  "P9-t3-2@1": {
+    "paperId": "P9",
+    "year": 2007,
+    "kind": "full",
+    "fingerprint": "5dd6d3f6a8b01c3b71ba87f86cf8b6d7362ed5a56699705e95b974dd1c31eb90"
   },
   "S01-result-1@1": {
     "paperId": "S01",
@@ -832,5 +3670,83 @@
     "year": 2019,
     "kind": "full",
     "fingerprint": "a714d310b70e8ee81cb70396003e19a846b8ca2c39a86627efb98950f0ab5da0"
+  },
+  "S15-result-1@2": {
+    "paperId": "S15",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "180762e26dc310cf00af1eb237ffe1de471f42f4b1a9759740c090b2f37c8c59"
+  },
+  "S15-result-2@2": {
+    "paperId": "S15",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "578f7d575a70ed5260344d1bd3966d3654e243e1beec0cb561405994deb66258"
+  },
+  "S15-result-3@1": {
+    "paperId": "S15",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "b8278d06639484daa650d337cc23f88cc91c3dad550ba99c75eb49a577ffe83e"
+  },
+  "S15-result-4@2": {
+    "paperId": "S15",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "666a5ad0f6987d565facd9e31e500fe252d8a93f5e3a0e7e989a18c3bd978a36"
+  },
+  "S15-result-5@2": {
+    "paperId": "S15",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "015479aa634cfc6025ef7711ff3a25016f693a97a5487e5f54857502f7a56480"
+  },
+  "S15-result-6@2": {
+    "paperId": "S15",
+    "year": 2019,
+    "kind": "full",
+    "fingerprint": "d862cb3aa6e16677274e9c6b47ed72143ba6686ccaa5de5395f9402aed9a2995"
+  },
+  "S15-result-7@1": {
+    "paperId": "S15",
+    "year": 2019,
+    "kind": "step",
+    "fingerprint": "2ea95b167a469786490e78b06ffa8c4091bc408ece3420ffb98b4608decb8419"
+  },
+  "T2-result-1@2": {
+    "paperId": "T2",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "99ac22212d380cbfa3d7bdd3dec5fbc375131dc93de04b9c93e106569199dc3d"
+  },
+  "T2-result-2@2": {
+    "paperId": "T2",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "33ce8cf3722a7ea067f7b6b176198a045042d2e0198d4cfc95103216e61c6030"
+  },
+  "T2-result-3@1": {
+    "paperId": "T2",
+    "year": 2017,
+    "kind": "step",
+    "fingerprint": "e7e308db20ae15ec98e09acf95db7fbb99b49afc207405d89c724198926fb660"
+  },
+  "T2-result-4@1": {
+    "paperId": "T2",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "b8d239085c8dab5a5149499bae86d588b6cad277b79c3de643dc8f8ded9933ac"
+  },
+  "T2-result-5@2": {
+    "paperId": "T2",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "f8ab1249ed2d0d35b2201a5212e294a8aff47923d07ce58b894fe3d97c6790e7"
+  },
+  "T2-result-6@2": {
+    "paperId": "T2",
+    "year": 2017,
+    "kind": "full",
+    "fingerprint": "2ad25deba8752654b11b45bfc273e610ff2bb554559fd46ab30b08699c4b6894"
   }
 }

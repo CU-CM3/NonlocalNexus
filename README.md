@@ -2,8 +2,18 @@
 
 Explore [Nonlocal Nexus](https://cu-cm3.github.io/NonlocalNexus/) in your browser.
 The default branch, `research`, contains the [paper records](records/nexus.json), [Lean proofs](lean/) and [numerical experiments](numerical/).
-The first release covers 20 papers and 139 results through 2021.
-It preserves the result IDs and versions from Nonlocal Atlas revision `174311e5f6b8b1e72c0708ecbcfe277132cdb282`.
+It covers **97 papers and 625 versioned results** through 2021. The 579 theoretical results
+include 473 complete Lean proofs, 81 checked steps and 25 related models. Of the complete
+proofs, 295 match the selected paper statements and 178 cover explicitly revised statements.
+The 46 numerical records include ten reproducible studies and a separate worked example.
+
+The [first Nexus release](https://github.com/CU-CM3/NonlocalNexus/tree/4e4acd949e5b7611d2e0a2e6ba9d0a0be265ec59)
+contributed 20 papers and 139 results. The [Atlas import](archive/README.md) preserves those
+IDs, versions and proof reviews and adds 77 papers and 486 results from the same source revision.
+Use [NonLocalLib.Core](lean/NonLocalLib/Core.lean) for reusable mathematics and
+[NonLocalLib.Application](lean/NonLocalLib/Application.lean) for paper-specific arguments.
+For each of the 23 [historical Lean 4.22.0-rc3 steps](lean-legacy/README.md#from-historical-steps-to-reviewed-theorems),
+the comparison table links to its separately reviewed Lean 4.37.1 theorem and identifies the statement version.
 
 ## Project architecture
 
@@ -37,12 +47,15 @@ See the [submission and review instructions on `main`](https://github.com/CU-CM3
 
 Use Node.js 22.12 or later. No package installation is required.
 
-1. Edit the sources and keep existing IDs stable. Check changed statements against [targets](lean/targets.json) and [editions](lean/editions.json).
-2. Run `npm run export` and `npm run check`. These commands check the Lean audit, replay four numerical cases and verify the exported files. For proof changes, [rebuild the Lean package](lean/README.md#check-the-package).
-3. Open a pull request against `research`. After merge, [GitHub Actions](.github/workflows/research.yml) publishes the [data files](data/) and updates the [manifest](manifest.json).
-4. Run `git pull --ff-only` and `npm run verify` to check the published snapshot.
+1. Start a topic branch from an up-to-date `research`. Keep existing IDs stable. Give a changed mathematical statement a new version. Check its exact edition, assumptions and source against [targets](lean/targets.json) and [editions](lean/editions.json).
+2. For proof changes, [rebuild and inspect the Lean package](lean/README.md#check-the-package) before packaging it. Recheck the correspondence between the paper and the compiled theorem before updating any review.
+3. Run `npm run export` and `npm run check`. They verify the stored audit, rerun the studies and check the exported files. If local tests are present, run `npm test` as well. The browser accepts only programs separately reviewed and pinned in [the reader](https://github.com/CU-CM3/NonlocalNexus/blob/main/src/replay-worker.js).
+4. Before publishing, fetch the current branch and confirm that the checked commit is a fast-forward. Maintainers with direct write access can push the verified source changes to `research` when repository rules allow it. Respect branch protection and stop if the branch has diverged. [GitHub Actions](.github/workflows/research.yml) publishes the [data files](data/) and updates the [manifest](manifest.json). The site and deployment workflow live on `main`.
+5. After publication, run `git pull --ff-only` on `research` and `npm run verify` to check the published snapshot.
 
 For a local release, commit the sources on `research` and run `npm run release`.
 Keep the commit named in the manifest. The reader uses it to load one consistent version.
+Local website tests read the committed manifest on the local `research` branch first,
+then `origin/research`. Use a separate clone for a trial release.
 
 [GPL v3](LICENSE)

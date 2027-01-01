@@ -1,0 +1,146 @@
+{
+  "toolchain": "leanprover/lean4:v4.22.0-rc3",
+  "mathlib": "68bc12adcc1f725a42c969d4cd2d46af1c71f7c8",
+  "modules": {
+    "C2": {
+      "sha256": "e90de794b3ead4cb106ed353db7670dd2ad20ad0afa305efa384300a82ddfbc8",
+      "declarations": {
+        "adjointPairing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "volumeFlux": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "N2": {
+      "sha256": "b7281320d5c21df99c560995372963dbde03f75bff20b321109db43bbbbf3265",
+      "declarations": {
+        "compactLimit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "cea": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fixedMesh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "jointLimit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "continuousP1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "energyOnFixedSpace": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "intersectionLimit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "cellRatio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "vectorP1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "S02": {
+      "sha256": "bf2e8ff669c30fcbc6219a7c297d4d9c6b925393b3c6960a6b6233803eb94649",
+      "declarations": {
+        "massBound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "secondOrder": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "N3": {
+      "sha256": "3260d61da5e892cf91f7faf78c9deb07a277f3130900c4fb915ee6dc62e3acc0",
+      "declarations": {
+        "inverseBound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "localLimit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "barrierBound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fluxCancellation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "S12": {
+      "sha256": "4ef0c2090bf14bfd974fa4b34d513141da8b5b6000f9f576a46b61470abca986",
+      "declarations": {
+        "lameLowerBound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "collocationStability": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fixedHorizon": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "localRate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "nonresonantSymbol": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "quadratureRate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

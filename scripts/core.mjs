@@ -29,8 +29,22 @@ const extra = [
     'Examples/Client/lean-toolchain',
 ];
 
+const packageNames = () => [ ...inputs(), ...extra ].sort();
+
+// Rebuild only the list of distributable files. A new receipt and reviewed
+// proof fingerprints must already match the sources and all selected claims.
+export function reviewedRelease( atlas ) {
+    syncEntries();
+    const receipt = JSON.parse( read( 'audit.json' ) );
+    verifyReport( receipt, JSON.parse( read( 'targets.json' ) ), atlas );
+    const files = Object.fromEntries( packageNames().map( ( name ) => [ name, hash( read( name ) ) ] ) );
+    const release = { schema: 1, digest: receipt.digest, files };
+    packageFiles( release );
+    return release;
+}
+
 export function packageFiles( release ) {
-    const names = [ ...inputs(), ...extra ].sort();
+    const names = packageNames();
     assert.equal( release.schema, 1 );
     assert.deepEqual( Object.keys( release.files ).sort(), names, 'Core release file list changed' );
     const files = new Map();

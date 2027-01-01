@@ -1,7 +1,7 @@
 // Independent numerical checks for fixed Nexus results. No server or third-party code.
 // All reference rows are computed from the stated inputs in IEEE 754 double precision.
 // The columns headed "Paper" contain transcribed comparison values only.
-const { abs, exp, log2, max, min, sqrt } = Math;
+const { abs, cos, exp, log2, max, min, PI, sin, sqrt } = Math;
 
 function requireValue( test, message ) {
     if ( !test ) throw new Error( message );
@@ -344,6 +344,383 @@ function meshComparison( example, alternate ) {
     };
 }
 
+// Gauss–Legendre nodes and weights on [0,1].
+function legendre( n ) {
+    const nodes = [];
+    for ( let i = 0; i < n; ++i ) {
+        let x = cos( ( PI * ( i + 0.75 ) ) / ( n + 0.5 ) );
+        let d;
+        for ( let k = 0; k < 20; ++k ) {
+            let a = 1,
+                b = x;
+            for ( let j = 2; j <= n; ++j ) {
+                const c = ( ( 2 * j - 1 ) * x * b - ( j - 1 ) * a ) / j;
+                a = b;
+                b = c;
+            }
+            d = ( n * ( a - x * b ) ) / ( 1 - x * x );
+            if ( abs( b / d ) < 2e-16 ) break;
+            x -= b / d;
+        }
+        nodes.push( [ ( 1 - x ) / 2, 1 / ( ( 1 - x * x ) * d ** 2 ) ] );
+    }
+    return nodes;
+}
+
+// N9, equation (3.9). r = z^10 cancels the fractional radial powers
+// for all six exponents in Fig. 3.1, including beta = -1.2.
+const symbols = [
+    [ 2, -2 ],
+    [ 2, -1.5 ],
+    [ 2, -1.2 ],
+    [ 3, -2.5 ],
+    [ 3, -2 ],
+    [ 3, -1.5 ],
+];
+function multipliers( n ) {
+    const circle = legendre( n / 2 ).map( ( [ x, w ] ) => {
+        const t = cos( ( PI * x ) / 2 );
+        return [ t, 2 * PI * w * t ];
+    } );
+    const radial = legendre( n ).map( ( [ z, w ] ) => [
+        z ** 10,
+        symbols.map( ( [ , beta ] ) => 10 * w * z ** ( -10 * beta - 1 ) ),
+    ] );
+    function sphere( t ) {
+        if ( t < 0.01 ) return 4 * PI * t * ( 1 / 3 - t ** 2 / 30 + t ** 4 / 840 );
+        return ( 4 * PI * ( sin( t ) - t * cos( t ) ) ) / ( t * t );
+    }
+    return ( frequency ) => {
+        const values = [ 0, 0, 0, 0, 0, 0 ];
+        for ( const [ r, weights ] of radial ) {
+            let two = 0;
+            const t = frequency * r;
+            for ( const [ point, weight ] of circle ) two += weight * sin( t * point );
+            const three = sphere( t );
+            for ( let i = 0; i < 6; ++i ) values[ i ] += weights[ i ] * ( i < 3 ? two : three );
+        }
+        return values;
+    };
+}
+
+function gradientTest( alternate ) {
+    const steps = alternate ? 600 : 300;
+    const coarse = multipliers( alternate ? 96 : 64 ),
+        fine = multipliers( alternate ? 128 : 96 );
+    let distance = 0;
+    const points = [];
+    for ( let i = 0; i <= steps; ++i ) {
+        const t = ( 30 * i ) / steps;
+        const x = coarse( t ),
+            y = fine( t );
+        for ( let j = 0; j < 6; ++j ) distance = max( distance, abs( x[ j ] - y[ j ] ) );
+        points.push( [ t, ...y ] );
+    }
+    requireValue( distance < 1e-8, 'Unstable radial quadrature' );
+    const rows = symbols.map( ( [ d, beta ], j ) => {
+        const values = points.map( ( p ) => p[ j + 1 ] );
+        const next = values.findIndex( ( b ) => b < 0 );
+        const lowest = min( ...values.slice( 1 ) );
+        requireValue( next > 1 === ( j === 0 || j === 3 ), 'Symbol sign disagreement' );
+        if ( next < 0 ) return [ d, beta, lowest, null, null, null ];
+        const left = points[ next - 1 ][ 0 ],
+            right = points[ next ][ 0 ];
+        let lo = left,
+            hi = right;
+        requireValue( values[ next - 1 ] > 0 && values[ next ] < 0, 'Invalid bracket' );
+        for ( let k = 0; k < 32; ++k ) {
+            const mid = ( lo + hi ) / 2;
+            if ( fine( mid )[ j ] > 0 ) lo = mid;
+            else hi = mid;
+        }
+        return [ d, beta, lowest, left, right, ( lo + hi ) / 2 ];
+    } );
+    return {
+        inputs: 'δ = 1 · ' + ( steps + 1 ) + ' frequencies per curve · 0 ≤ |ξ| ≤ 30',
+        headline:
+            'Sign changes near ' +
+            rows[ 0 ][ 5 ].toFixed( 4 ) +
+            ' in 2D and ' +
+            rows[ 3 ][ 5 ].toFixed( 4 ) +
+            ' in 3D',
+        method:
+            'Evaluate (3.9) by Gauss–Legendre quadrature with r = z¹⁰, then bisect the first observed sign change. The two quadrature orders differ by at most ' +
+            distance.toExponential( 2 ) +
+            ' on the grid. A dash means no crossing was sampled. Behavior between samples remains open.',
+        columns: [ 'Dimension', 'β', 'Min, |ξ| > 0', 'Left', 'Right', 'Zero ≈' ],
+        rows,
+        plot: { x: '|ξ|', y: 'b₁', labels: symbols.map( ( [ d, beta ] ) => d + 'D · ' + beta ), points },
+    };
+}
+
+// S15, Fig. 2. With t = x - π the sign function has odd sine modes
+// 4/(πk). Its discontinuous contribution to u is exactly sign(t)/C.
+function jumpStudy( alternate ) {
+    const horizon = 0.5;
+    const mass = 6 / horizon ** 2;
+    const cutoff = alternate ? 127 : 63;
+    const reference = 8191;
+    const tail = 4 / ( PI * mass * ( horizon - 1 / ( reference + 1 ) ) * reference );
+    const modes = [];
+    for ( let k = 1; k <= reference; k += 2 ) {
+        const lambda = mass * ( 1 - sin( k * horizon ) / ( k * horizon ) );
+        const source = 4 / ( PI * k );
+        modes.push( [ k, source / lambda, source * ( 1 / lambda - 1 / mass ) ] );
+    }
+    const points = [],
+        rows = [];
+    let raw = 0,
+        split = 0,
+        overshoot = 0;
+    for ( let i = -100; i <= 100; ++i ) {
+        const t = ( i * PI ) / ( 25 * ( cutoff + 1 ) );
+        let direct = 0,
+            corrected = Math.sign( t ) / mass,
+            target = corrected;
+        for ( const [ k, a, b ] of modes ) {
+            const value = sin( k * t );
+            if ( k <= cutoff ) {
+                direct += a * value;
+                corrected += b * value;
+            }
+            target += b * value;
+        }
+        points.push( [ t, direct, corrected, target ] );
+        if ( i > 0 ) {
+            raw = max( raw, abs( direct - target ) );
+            split = max( split, abs( corrected - target ) );
+            overshoot = max( overshoot, direct - target );
+            if ( [ 1, 5, 10, 25, 40, 50, 75, 100 ].includes( i ) )
+                rows.push( [ t, direct, corrected, target, direct - target, corrected - target ] );
+        }
+    }
+    requireValue(
+        overshoot > 0.1 / mass + tail && raw - tail > 100 * ( split + tail ),
+        'Jump comparison',
+    );
+    return {
+        inputs: 'δ = 0.5 · |k| ≤ ' + cutoff + ' · periodic sign forcing · reference cutoff 8191',
+        headline:
+            'Peak sampled error falls from ' +
+            raw.toExponential( 2 ) +
+            ' to ' +
+            split.toExponential( 2 ),
+        method:
+            'Keep the jump sign(x − π)/C exactly, then sum the smoother sine series with C = 6/δ². Compare both truncations with a much longer split sum. Its omitted tail is bounded by ' +
+            ( tail * 1.001 ).toPrecision( 4 ) +
+            ' using the sum of k⁻². The table shows the right side. The solution is odd about π.',
+        columns: [ 'x − π', 'Direct', 'Split', 'Reference', 'Direct − ref.', 'Split − ref.' ],
+        rows,
+        plot: { x: 'x − π', y: 'u', labels: [ 'Direct', 'Split', 'Reference' ], jump: true, points },
+    };
+}
+
+// N12, (41), (42), (46)–(49) and (58), h = 1. The disk is tiled by the
+// center square and four copies each of the axial and diagonal intersections.
+function intersectionStudy( alternate ) {
+    const n = alternate ? 3200 : 800;
+    const points = [],
+        rows = new Array( 4 );
+    for ( let i = 1; i <= n; i++ ) {
+        const r = 1 / sqrt( 2 ) + ( ( 1.5 - 1 / sqrt( 2 ) ) * i ) / n;
+        const axial = ( sqrt( 4 * r * r - 1 ) - 2 ) / 4 + r * r * Math.asin( 0.5 / r );
+        const diag = ( PI * r * r - 1 ) / 4 - axial;
+        const cut = sqrt( r * r - 0.25 ) - 0.5;
+        const chord = sqrt( 2 ) * cut;
+        const segment =
+            r * r * Math.asin( chord / ( 2 * r ) ) - ( chord / 2 ) * sqrt( r * r - chord ** 2 / 4 );
+        requireValue( abs( diag - cut ** 2 / 2 - segment ) < 2e-14, 'Area identity' );
+        const point = [ r ];
+        for ( let alpha = 0; alpha < 4; ++alpha ) {
+            const m = ( 2 * PI * r ** ( 4 - alpha ) ) / ( 4 - alpha );
+            const l = ( 4 * axial ) / m;
+            const d = ( 8 * diag ) / ( sqrt( 2 ) ** alpha * m );
+            const sum = l + d;
+            const residuals = [ sum - 1, 2 * d - 1, 2 * l - sum ** 2, 2 * d - sum ** 2 ];
+            const distance = max( ...residuals.map( abs ) );
+            if ( !rows[ alpha ] || distance < rows[ alpha ][ 2 ] )
+                rows[ alpha ] = [ alpha, r, distance, ...residuals ];
+            // Keep the unrounded residual for the minimizer and all checks.
+            // Chart samples omit platform-dependent last bits of the area calculation.
+            point.push( Number( distance.toPrecision( 12 ) ) );
+        }
+        points.push( point );
+    }
+    const minimum = min( ...rows.map( ( r ) => r[ 2 ] ) );
+    requireValue( minimum > 1e-5, 'Possible simultaneous match' );
+    return {
+        inputs: 'h = 1 · ' + n + ' ratios per exponent · 1/√2 < δ/h ≤ 1.5',
+        headline: 'Smallest sampled maximum residual · ' + minimum.toPrecision( 4 ),
+        method: 'Use the disk intersection areas and analytical weighted volume. For each exponent, keep the ratio minimizing the largest absolute residual of (46)–(49). The last four columns are signed residuals there. Only the plotted residuals are rounded to 12 significant digits. The grid alone cannot exclude intermediate ratios.',
+        columns: [ 'α', 'δ/h', 'Max |error|', '(46)', '(47)', '(48)', '(49)' ],
+        rows,
+        plot: {
+            x: 'δ/h',
+            y: 'Max |error|',
+            labels: [ 'α = 0', 'α = 1', 'α = 2', 'α = 3' ],
+            points,
+            logY: true,
+        },
+    };
+}
+
+// T2, (3.2)–(3.7). Compare several horizons at one time step. Periodic data
+// make the flux balance measurable without a boundary truncation term.
+function fluxStudy( alternate ) {
+    const n = 64,
+        h = 1 / n,
+        dt = 0.25 * h;
+    const u = Array.from( { length: n }, ( _, i ) => 0.5 + 0.4 * sin( ( 2 * PI * i ) / n ) );
+    const flux = ( a, b ) => 1.25 * a - 0.25 * b;
+    const mass = ( values ) => h * values.reduce( ( a, b ) => a + b, 0 );
+    const rows = [],
+        points = [];
+    for ( const ratio of [ 0.25, 0.5, 0.9, 1, 1.75, 2, 2.5, 4.25, 8 ] ) {
+        const hops = max( 1, Math.floor( ratio ) );
+        const primitive = ( x ) => ( alternate ? x * ( 2 - x ) : x );
+        const weights = Array.from(
+            { length: hops },
+            ( _, j ) =>
+                ( primitive( j + 1 === hops ? 1 : ( j + 1 ) / ratio ) - primitive( j / ratio ) ) /
+                ( ( j + 1 ) * h ),
+        );
+        const moment = weights.reduce( ( s, w, j ) => s + h * ( j + 1 ) * w, 0 );
+        let difference = 0;
+        const next = u.map( ( v, i ) => {
+            const local = v - ( dt / h ) * ( flux( v, u[ ( i + 1 ) % n ] ) - flux( u[ ( i + n - 1 ) % n ], v ) );
+            const value = weights.reduce(
+                ( acc, w, j ) =>
+                    acc - dt * w * ( flux( v, u[ ( i + j + 1 ) % n ] ) - flux( u[ ( i + n - j - 1 ) % n ], v ) ),
+                v,
+            );
+            difference = max( difference, abs( local - value ) );
+            return value;
+        } );
+        const drift = abs( mass( next ) - mass( u ) );
+        requireValue(
+            abs( moment - 1 ) < 1e-14 &&
+                drift < 1e-14 &&
+                ( hops === 1 ? difference < 1e-14 : difference > 0 ),
+            'Flux check',
+        );
+        points.push( [ ratio, difference ] );
+        rows.push( [ ratio, hops, moment, drift, difference ] );
+    }
+    return {
+        inputs:
+            '64 periodic cells · Δt = Δx/4 · ' + ( alternate ? 'tapered' : 'constant' ) + ' kernel',
+        headline: 'All nine runs conserve mass to roundoff',
+        method: 'Integrate a unit-mass kernel in each offset cell and fold the last remainder into the outer weight. Use the monotone flux 1.25a − 0.25b. Compare a single step with the nearest-neighbor update on sine data. Only one offset remains below two spacings.',
+        columns: [ 'δ/Δx', 'Offsets', 'Moment', '|Mass drift|', 'Max |difference|' ],
+        rows,
+        plot: {
+            x: 'δ/Δx',
+            y: 'Max |difference|',
+            labels: [ 'Difference from local update' ],
+            points,
+        },
+    };
+}
+
+// N15, (5.1). For s > 1/2 a constant multiple of the energy inner product
+// is the pairing of u' and v' against |x-y|^(1-2s) on (-1,1)². This follows
+// by integrating the form of zero extensions by parts. The constant cancels
+// in the relative error. Derivatives of zero-trace P1 functions are precisely
+// the piecewise constants of integral zero on this uniform partition.
+function fractionalError( s, n, quadrature ) {
+    const a = 2 - 2 * s,
+        h = 2 / n;
+    const entries = [];
+    for ( let j = 0; j < n; ++j ) {
+        const b = 1 + a;
+        entries.push( ( h ** b * ( ( j + 1 ) ** b - 2 * j ** b + abs( j - 1 ) ** b ) ) / ( a * b ) );
+    }
+    const gram = matrix( n );
+    for ( let i = 0; i < n; ++i ) for ( let j = 0; j < n; ++j ) gram[ i ][ j ] = entries[ abs( i - j ) ];
+    const primitives = [];
+    for ( let j = 0; j <= n; ++j ) {
+        const y = -1 + j * h;
+        let sum = 0;
+        // Integrate the two signed powers centered at y separately,
+        // with distance from y proportional to z^5.
+        for ( const [ z, w ] of quadrature ) {
+            const right = ( 1 - y ) ** ( 1 + a ) * cos( PI * ( y + ( 1 - y ) * z ** 5 ) );
+            const left = ( 1 + y ) ** ( 1 + a ) * cos( PI * ( y - ( 1 + y ) * z ** 5 ) );
+            sum += w * z ** ( 5 * a + 4 ) * ( right - left );
+        }
+        primitives.push( ( 5 * PI * sum ) / a );
+    }
+    const rhs = Array.from( { length: n }, ( _, i ) => primitives[ i ] - primitives[ i + 1 ] );
+    const v = solve( gram, rhs ),
+        correction = solve(
+            gram,
+            rhs.map( () => 1 ),
+        );
+    const total = ( x ) => x.reduce( ( a, b ) => a + b, 0 );
+    const lambda = total( v ) / total( correction );
+    const slope = v.map( ( value, i ) => value - lambda * correction[ i ] );
+    requireValue( abs( h * total( slope ) ) < 1e-11, 'Zero trace constraint' );
+    const projection = rhs.reduce( ( sum, val, i ) => sum + val * slope[ i ], 0 );
+    // Correlate π cos(πx) and its translate, then set r = 2 z^5.
+    let energy = 0;
+    for ( const [ z, w ] of quadrature ) {
+        const r = 2 * z ** 5;
+        energy +=
+            5 *
+            2 ** a *
+            PI ** 2 *
+            w *
+            z ** ( 5 * a - 1 ) *
+            ( ( 2 - r ) * cos( PI * r ) - sin( PI * r ) / PI );
+    }
+    requireValue( projection > 0 && energy > projection, 'Energy orthogonality' );
+    return sqrt( ( energy - projection ) / energy );
+}
+
+function sineStudy( alternate ) {
+    const levels = alternate ? [ 16, 32, 64, 128, 256 ] : [ 8, 16, 32, 64, 128 ];
+    const high = legendre( 64 ),
+        low = legendre( 40 );
+    const orders = [ 0.6, 0.7, 0.8, 0.9 ];
+    const paper = [ 1.4028, 1.2993, 1.2002, 1.1002 ];
+    const points = levels.map( ( n ) => [ n ] );
+    const rows = orders.map( ( s, j ) => {
+        const errors = levels.map( ( n, i ) => {
+            const e = fractionalError( s, n, high );
+            const check = fractionalError( s, n, low );
+            requireValue( abs( e - check ) < e * 2e-6, 'Quadrature sensitivity' );
+            points[ i ].push( e );
+            return e;
+        } );
+        const rate = log2( errors[ 3 ] / errors[ 4 ] );
+        requireValue(
+            abs( rate - ( 2 - s ) ) < 0.015 && abs( rate - paper[ j ] ) < 0.015,
+            'Energy rate comparison',
+        );
+        return [ s, rate, 2 - s, paper[ j ], errors[ 3 ], errors[ 4 ] ];
+    } );
+    return {
+        inputs:
+            'P1 on (−1, 1) · sin(πx) with zero exterior · ' +
+            levels[ 0 ] +
+            ' to ' +
+            levels[ 4 ] +
+            ' cells',
+        headline: 'All four observed orders are within 0.015 of Table 2',
+        method: 'Project the exact derivative onto cell constants with zero mean in the |x−y|¹⁻²ˢ inner product. Integrate cell pairs analytically. Compare 40- and 64-point quadrature for the sine data. The final two meshes give the displayed order. The original mesh sequence is unspecified.',
+        columns: [ 's', 'Order', '2 − s', 'Paper', 'Error · ' + levels[ 3 ], 'Error · ' + levels[ 4 ] ],
+        rows,
+        plot: {
+            x: 'Cells',
+            y: 'Relative energy error',
+            labels: orders.map( ( s ) => 's = ' + s ),
+            logX: true,
+            logY: true,
+            points,
+        },
+    };
+}
+
 // Tao, Tian and Du, §5.4, Figure 1. The first-cell value fixes the
 // Neumann constant. It is inferred from the drawing. A second run
 // matches the mean of the target polynomial instead.
@@ -413,12 +790,188 @@ function fixedRatio( alternate ) {
     };
 }
 
+// M1, §5.1. Translate both axes by a quarter period of sin(πx).
+// In the shifted grid the input is cosine-cosine. All iterates are
+// even in each axis, so a weighted cosine transform represents the full
+// periodic grid, including its Nyquist modes. Cubes are evaluated on the grid.
+function* temporalTrial( n, epsilon2, ratio ) {
+    const m = n / 2 + 1;
+    const size = m * m;
+    const h = 2 / n;
+    const delta2 = epsilon2 * ratio;
+    const buf = () => new Float64Array( size );
+    const basis = buf(),
+        scratch = buf(),
+        initial = buf(),
+        symbol = buf(),
+        wave = buf();
+    const gm = new Float64Array( m );
+    const multiplicity = ( j ) => ( j === 0 || j === m - 1 ? 1 : 2 );
+    for ( let k = 0; k < m; k++ ) {
+        for ( let i = 0; i < m; i++ ) {
+            const phase = cos( ( 2 * PI * k * i ) / n );
+            basis[ k * m + i ] = ( phase * multiplicity( i ) ) / sqrt( n );
+            gm[ k ] += h * multiplicity( i ) * exp( -( ( h * i ) ** 2 ) / delta2 ) * phase;
+        }
+    }
+    for ( let k = 0; k < m; k++ ) {
+        for ( let l = 0; l < m; l++ ) {
+            const p = k * m + l;
+            wave[ p ] = PI * PI * ( k * k + l * l );
+            symbol[ p ] = ( ( 4 * epsilon2 ) / ( PI * delta2 ** 2 ) ) * ( gm[ 0 ] ** 2 - gm[ k ] * gm[ l ] );
+            initial[ p ] = 0.1 + 0.5 * cos( ( 2 * PI * k ) / n ) * cos( ( 2 * PI * l ) / n );
+        }
+    }
+    function pass( src, dst ) {
+        for ( let i = 0; i < m; i++ ) {
+            for ( let j = 0; j < m; j++ ) {
+                let sum = 0;
+                for ( let k = 0; k < m; k++ ) sum += src[ i * m + k ] * basis[ j * m + k ];
+                dst[ j * m + i ] = sum;
+            }
+        }
+    }
+    function both( a ) {
+        pass( a, scratch );
+        pass( scratch, a );
+    }
+    both( initial );
+    const seed = initial.slice();
+    both( seed );
+    for ( let i = 0; i < m; i++ )
+        for ( let j = 0; j < m; j++ ) {
+            const x = 0.1 + 0.5 * cos( ( 2 * PI * i ) / n ) * cos( ( 2 * PI * j ) / n );
+            requireValue( abs( seed[ i * m + j ] - x ) < 1e-12, 'Cosine transform round trip' );
+        }
+    let massError = 0;
+    function* solution( count, second ) {
+        const dt = 0.05 / count;
+        const value = initial.slice(),
+            old = buf(),
+            nonlinear = buf(),
+            previous = buf();
+        const v = buf(),
+            b = buf(),
+            g = buf(),
+            d = buf();
+        for ( let i = 0; i < size; i++ ) {
+            const tau = dt * wave[ i ];
+            const c = symbol[ i ] + ( second ? 3 : 2 );
+            const den = 1 + tau * c * ( second ? 0.75 : 1 );
+            v[ i ] = 1 / den;
+            b[ i ] = -tau / den;
+            g[ i ] = ( -0.25 * tau * c ) / den;
+            d[ i ] = 1 / ( 1 + tau * ( symbol[ i ] + 2 ) );
+        }
+        for ( let t = 0; t < count; t++ ) {
+            if ( t % 64 === 0 ) yield;
+            nonlinear.set( value );
+            both( nonlinear );
+            for ( let i = 0; i < size; i++ )
+                nonlinear[ i ] = nonlinear[ i ] * nonlinear[ i ] * nonlinear[ i ];
+            both( nonlinear );
+            for ( let i = 0; i < size; i++ ) {
+                const current = value[ i ];
+                const rhs = nonlinear[ i ] - ( second ? 4 : 3 ) * current;
+                if ( second && t === 0 ) {
+                    value[ i ] = d[ i ] * ( current - dt * wave[ i ] * ( nonlinear[ i ] - 3 * current ) );
+                } else {
+                    value[ i ] =
+                        v[ i ] * current + b[ i ] * ( second ? 1.5 * rhs - 0.5 * previous[ i ] : rhs );
+                    if ( second ) value[ i ] += g[ i ] * old[ i ];
+                }
+                old[ i ] = current;
+                previous[ i ] = rhs;
+            }
+        }
+        massError = max( massError, abs( value[ 0 ] / n - 0.1 ) );
+        both( value );
+        return value;
+    }
+    const benchmark = yield* solution( 12800, true );
+    function error( approximation ) {
+        let square = 0;
+        for ( let i = 0; i < m; i++ )
+            for ( let j = 0; j < m; j++ ) {
+                const p = i * m + j;
+                square +=
+                    multiplicity( i ) * multiplicity( j ) * ( approximation[ p ] - benchmark[ p ] ) ** 2;
+            }
+        return h * sqrt( square );
+    }
+    const series = [];
+    for ( let k = 0; k <= 8; k++ ) {
+        const count = 10 * 2 ** k;
+        const first = yield* solution( count, false );
+        const second = yield* solution( count, true );
+        series.push( [ error( first ), error( second ) ] );
+    }
+    requireValue(
+        series.every( ( row ) => row.every( ( x ) => Number.isFinite( x ) && x > 0 ) ) && massError < 1e-12,
+        'Temporal errors or mass conservation',
+    );
+    function order( column ) {
+        // Regression on the five finest levels. The centered sum of
+        // squares of the level indices is 10.
+        const slope = series
+            .slice( 4 )
+            .reduce( ( sum, row, j ) => sum - ( ( j - 2 ) * log2( row[ column ] ) ) / 10, 0 );
+        return Number( slope.toFixed( 5 ) );
+    }
+    return {
+        series,
+        row: [ epsilon2, ratio, series[ 8 ][ 0 ], order( 0 ), series[ 8 ][ 1 ], order( 1 ), massError ],
+    };
+}
+
+function* temporalStudy( alternate ) {
+    const n = alternate ? 16 : 24;
+    const trials = [];
+    for ( const e of [ 0.1, 0.01 ] )
+        for ( const r of [ 1, 2, 4 ] ) trials.push( yield* temporalTrial( n, e, r ) );
+    const rows = trials.map( ( t ) => t.row );
+    requireValue(
+        rows.every( ( r ) => r[ 3 ] > 0.8 && r[ 3 ] < 1.1 && r[ 5 ] > 1.9 && r[ 5 ] < 2.1 ),
+        'Observed temporal orders',
+    );
+    const points = Array.from( { length: 9 }, ( _, i ) => {
+        const out = [ 0.005 / 2 ** ( 8 - i ) ];
+        for ( const col of [ 0, 1 ] ) {
+            const terms = trials.map( ( t ) => t.series[ 8 - i ][ col ] );
+            out.push( min( ...terms ), max( ...terms ) );
+        }
+        return out;
+    } );
+    return {
+        inputs: 'N = ' + n + ' per axis · T = 0.05 · 6 parameter pairs · 9 time steps',
+        headline:
+            'SSI1 and SSI2 approach first and second order on a reduced ' + n + ' × ' + n + ' grid',
+        method: 'Use (3.3) with the Gaussian (5.1), the spectral Laplacian from §3.1 and a quarter-period shift of the sinusoidal data. SSI1 uses A = 2, including the first step of SSI2. Subsequent SSI2 steps use A = 3. Compare each grid solution to 12,800 SSI2 steps. The curves bound the errors across all six cases. The table gives errors at 2,560 steps and log–log slopes fitted over 160 to 2,560 steps. Slopes are rounded to five decimal places.',
+        columns: [ 'ε²', 'δ²/ε²', 'SSI1 L²', 'SSI1 slope', 'SSI2 L²', 'SSI2 slope', 'Mean drift' ],
+        rows,
+        plot: {
+            x: 'Time step',
+            y: 'Discrete L² error',
+            labels: [ 'SSI1 min', 'SSI1 max', 'SSI2 min', 'SSI2 max' ],
+            logX: true,
+            logY: true,
+            points,
+        },
+    };
+}
+
 // The browser uses the same pure implementation as the downloadable file.
 const cases = {
     'N3-figure-1@1': fixedRatio,
     'N7-result-5@1': tableOne,
     'N7-result-6@1': ( a ) => meshComparison( 2, a ),
     'N7-result-7@1': ( a ) => meshComparison( 3, a ),
+    'N9-result-7@1': gradientTest,
+    'S15-result-7@1': jumpStudy,
+    'N12-result-5@1': intersectionStudy,
+    'T2-result-3@1': fluxStudy,
+    'N15-result-7@1': sineStudy,
+    'M1-result-7@1': temporalStudy,
 };
 export function* studySteps( claimId, alternate = false ) {
     requireValue(
@@ -426,7 +979,7 @@ export function* studySteps( claimId, alternate = false ) {
         'Unknown numerical case',
     );
     const solveCase = cases[ claimId ];
-    const study = solveCase( alternate );
+    const study = solveCase === temporalStudy ? yield* solveCase( alternate ) : solveCase( alternate );
     requireValue(
         study.rows.every(
             ( row ) =>
