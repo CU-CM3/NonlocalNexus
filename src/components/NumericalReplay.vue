@@ -403,6 +403,9 @@ function pick( event ) {
             <pre tabindex="0" aria-label="Numerical source"><code>{{ data.source }}</code></pre>
         </details>
     </details>
+    <div v-if="record && grade" v-show="!active.alternate">
+        <slot />
+    </div>
 </template>
 
 <style scoped>

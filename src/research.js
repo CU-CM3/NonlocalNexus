@@ -4,6 +4,17 @@ export const rawRoot = 'https://raw.githubusercontent.com/' + project + '/';
 const leanRoot = 'https://github.com/' + project + '/blob/';
 let snapshot;
 
+export function researchRevision() {
+    return snapshot?.revision;
+}
+
+export function researchSource( revision, file = '' ) {
+    if ( !/^[0-9a-f]{40}$/.test( revision ) ) return '';
+    return file
+        ? leanRoot + revision + '/' + file
+        : 'https://github.com/' + project + '/tree/' + revision;
+}
+
 export async function matchesDigest( bytes, digest ) {
     if ( !globalThis.crypto?.subtle || !digest ) return false;
     const value = await crypto.subtle.digest( 'SHA-256', bytes );

@@ -19,6 +19,7 @@ import {
     searchHref,
 } from './search-location.js';
 import { countResultsByPaper, findResults, indexResults, resultRowsKey } from './result-search.js';
+import { reviewTargets, reviewTargetsKey } from './reviews.js';
 import { matchesAddress } from './catalog.js';
 import { createPacketSelection, packetKey } from './packet-selection.js';
 import { NexusPage, ResearchMap, ResearchPacket, WorkflowPanel } from './async-views.js';
@@ -57,6 +58,10 @@ function searchAddress( destination ) {
 }
 const rows = computed( () => indexResults( data, index ) );
 provide( resultRowsKey, rows );
+provide(
+    reviewTargetsKey,
+    computed( () => reviewTargets( rows.value ) ),
+);
 const matches = computed( () => findResults( rows.value, searches.results ) );
 const matchCounts = computed( () => countResultsByPaper( matches.value ) );
 const network = ref( null );

@@ -141,7 +141,7 @@ async function checkCitations() {
             </label>
         </form>
 
-        <CommunityPapers :catalog="catalog" :claims="data.claims" />
+        <CommunityPapers :library="data" />
 
         <details class="catalog-audit">
             <summary>Check map citations</summary>
