@@ -5,9 +5,10 @@
   "engines": { "node": ">=22.12.0" },
   "scripts": {
     "export": "node scripts/export.mjs",
-    "test": "node scripts/export.mjs --check && node --test \"tests/*.test.mjs\"",
-    "release": "npm run export && npm test && node scripts/release.mjs",
-    "verify": "npm test && node scripts/release.mjs --check",
+    "check": "node scripts/export.mjs --check",
+    "test": "npm run check && node --test \"tests/*.test.mjs\"",
+    "release": "npm run export && npm run check && node scripts/release.mjs",
+    "verify": "npm run check && node scripts/release.mjs --check",
     "update:checks": "node scripts/external-checks.mjs"
   }
 }

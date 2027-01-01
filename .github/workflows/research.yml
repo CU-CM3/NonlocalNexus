@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - run: npm run export && npm test
+      - run: npm run export && npm run check
 
   publish:
     needs: validate

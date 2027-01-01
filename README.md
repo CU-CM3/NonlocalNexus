@@ -9,7 +9,7 @@ It preserves the result IDs and versions from Nonlocal Atlas revision `174311e5f
 Use Node.js 22.12 or later. No package installation is required.
 
 1. Edit the sources and keep existing IDs stable. Check changed statements against [targets](lean/targets.json) and [editions](lean/editions.json).
-2. Run `npm run export` and `npm test`. These commands check the Lean audit and rerun four numerical cases. For proof changes, [rebuild the Lean package](lean/README.md#check-the-package).
+2. Run `npm run export` and `npm run check`. These commands check the Lean audit, replay four numerical cases and verify the exported files. For proof changes, [rebuild the Lean package](lean/README.md#check-the-package).
 3. Open a pull request against `research`. After merge, [GitHub Actions](.github/workflows/research.yml) publishes the [data files](data/) and updates the [manifest](manifest.json).
 4. Run `git pull --ff-only` and `npm run verify` to check the published snapshot.
 
