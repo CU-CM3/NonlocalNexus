@@ -32,6 +32,7 @@ export function groupReading( links, notes, papers ) {
     const to = papers.get( example.to );
     const citation = example.type === 'citation';
     return {
+        noteId: note?.id,
         title:
             note?.title ??
             ( citation

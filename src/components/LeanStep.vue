@@ -6,12 +6,12 @@ import { marks } from '../verification.js';
 import CoreProof from './CoreProof.vue';
 import NumericalReplay from './NumericalReplay.vue';
 import { interiorId, studies } from '../numerical.js';
-import { reviewTargetsKey } from '../reviews.js';
-import CommunityPapers from './CommunityPapers.vue';
+import CommunityActions from './CommunityActions.vue';
 
 const { claim, section } = defineProps( {
     claim: { type: Object, required: true },
     section: String,
+    actionsAbove: Boolean,
 } );
 const interiorAvailable = inject( 'interiorAvailable', false );
 const numerical = computed( () => ( section ?? claim.section ) === 'numerical' );
@@ -37,8 +37,13 @@ const selected = ref(
     ) || '',
 );
 const shownKind = computed( () => declarationKind( proof.value, selected.value ) );
-const targets = inject( reviewTargetsKey, null );
-const review = computed( () => targets?.value.get( claim.id ) );
+const replay = ref( null );
+const panel = ref( null );
+const canReview = computed( () =>
+    numerical.value
+        ? !!replay.value?.recorded
+        : shownKind.value === 'full' && !!panel.value?.atRoot,
+);
 if ( matrixDeclaration ) matrixDeclaration.value = selected.value;
 // A result selection is already the reader's request to see its code.
 const expanded = ref( true );
@@ -49,14 +54,13 @@ function choose( name ) {
     if ( matrixDeclaration ) matrixDeclaration.value = name;
     bookmark?.( { id: claim.id, section }, name );
 }
-const panel = ref( null );
 function bookmarkOpenProof() {
     if ( !proof.value ) return;
     panel.value?.showRoot();
     const names = proof.value.names;
     choose( names.includes( selected.value ) ? selected.value : names[ 0 ] );
 }
-defineExpose( { bookmarkOpenProof, selected } );
+defineExpose( { bookmarkOpenProof, selected, canReview } );
 
 async function toggleProof( event ) {
     // The browser emits an initial toggle for an open details element.
@@ -75,9 +79,13 @@ async function toggleProof( event ) {
 </script>
 
 <template>
-    <NumericalReplay v-if="hasStudy" :key="'study-' + claim.id" :claim="claim">
-        <CommunityPapers v-if="review?.kind === 'numerical_reproduction'" :fixed="review" />
-    </NumericalReplay>
+    <CommunityActions
+        v-if="!actionsAbove"
+        :claim="claim"
+        :section="section"
+        :allow-review="canReview"
+    />
+    <NumericalReplay v-if="hasStudy" ref="replay" :key="'study-' + claim.id" :claim="claim" />
     <p v-if="claim.id === interiorId && !interiorAvailable" class="no-lean" role="status">
         The interior experiment file is unavailable or out of date. Reload to check this result.
     </p>
@@ -129,10 +137,11 @@ async function toggleProof( event ) {
         <p>No checked proof or draft is linked to this result version.</p>
         <a :href="coreHref( claim.id )">View statement and coverage ↗</a>
     </div>
-    <CommunityPapers
-        v-if="!numerical && review?.kind === 'lean_fidelity' && shownKind === 'full'"
-        :key="claim.id"
-        :fixed="review"
+    <CommunityActions
+        v-if="canReview && ( numerical ? replay?.open : expanded )"
+        :claim="claim"
+        :section="section"
+        review-only
     />
 </template>
 

@@ -243,7 +243,7 @@ function showRoot() {
     if ( path.value.length ) select( choice.value || choices.value[ 0 ] );
 }
 
-defineExpose( { restore, remember, showRoot } );
+defineExpose( { restore, remember, showRoot, atRoot: computed( () => !path.value.length ) } );
 </script>
 
 <template>

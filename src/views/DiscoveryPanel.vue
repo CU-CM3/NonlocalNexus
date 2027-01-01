@@ -1,9 +1,11 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
+import { communityKey } from '../participation.js';
 import SearchLink from '../components/SearchLink.vue';
 import { emptyFilters, searchHref } from '../search-location.js';
 import ExternalChecks from '../components/ExternalChecks.vue';
 import CommunityPapers from '../components/CommunityPapers.vue';
+import CommunityActions from '../components/CommunityActions.vue';
 import { downloadJson } from '../download.js';
 import { searchCatalog } from '../catalog.js';
 import { paperHref } from '../router/index.js';
@@ -12,6 +14,7 @@ import { safeExternalUrl } from '../reading.js';
 import '../assets/catalog.css';
 
 const { data, index } = defineProps( { data: Object, index: Object } );
+const community = inject( communityKey, null );
 const emit = defineEmits( [ 'open-paper' ] );
 const input = ref( null );
 const resultsHeading = ref( null );
@@ -141,7 +144,7 @@ async function checkCitations() {
             </label>
         </form>
 
-        <CommunityPapers :library="data" />
+        <CommunityPapers v-if="community" />
 
         <details class="catalog-audit">
             <summary>Check map citations</summary>
@@ -231,6 +234,7 @@ async function checkCitations() {
                         </h3>
                         <p>{{ paper.authors.join( ', ' ) }}</p>
                         <p>{{ paper.journal }}</p>
+                        <CommunityActions :paper="paper" label="Improve this paper" compact />
                         <a
                             v-if="safeExternalUrl( paper.url )"
                             :href="safeExternalUrl( paper.url )"

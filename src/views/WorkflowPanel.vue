@@ -1,4 +1,5 @@
 <script setup>
+import CommunityActions from '../components/CommunityActions.vue';
 import { computed, nextTick, ref } from 'vue';
 import { rich, isInteriorExperiment, safeExternalUrl } from '../reading.js';
 import { auditCards, edgeTitle } from '../item-inspector.js';
@@ -78,16 +79,29 @@ async function goToStep( index ) {
                     <h2>Discover papers</h2>
                     <p>{{ data.scope.discoveryNote || data.scope.topic }}</p>
                     <button data-open-agent @click="emit( 'search' )">Open paper search</button>
+                    <CommunityActions kind="paper" label="Suggest a paper" />
                 </template>
                 <template v-else-if="step === 1">
                     <h2>{{ core.length }} core {{ core.length === 1 ? 'paper' : 'papers' }}</h2>
                     <p v-if="data.scope.selectionNote">{{ data.scope.selectionNote }}</p>
+                    <CommunityActions
+                        v-if="data.scope.selectionNote"
+                        source="scope:selectionNote"
+                        label="Update summary"
+                        compact
+                    />
                 </template>
                 <template v-else-if="step === 2">
                     <h2>
                         {{ related.length }} related {{ related.length === 1 ? 'paper' : 'papers' }}
                     </h2>
                     <p v-if="data.scope.relatedNote">{{ data.scope.relatedNote }}</p>
+                    <CommunityActions
+                        v-if="data.scope.relatedNote"
+                        source="scope:relatedNote"
+                        label="Update summary"
+                        compact
+                    />
                 </template>
                 <template v-else-if="step === 3">
                     <h2>{{ citations.length }} citations in primary sources</h2>

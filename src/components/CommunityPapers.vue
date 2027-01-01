@@ -1,48 +1,67 @@
 <script setup>
-import { computed, inject, onBeforeUnmount, ref, shallowRef, useId, watch } from 'vue';
-import {
-    communityClient,
-    contributionKinds,
-    doiHref,
-    submission,
-    submissionInterval,
-} from '../community.js';
+import { computed, inject, nextTick, onMounted, ref, shallowRef, useId, watch } from 'vue';
+import { contributionKinds, doiHref, submission, submissionInterval } from '../community.js';
 import { paperHref } from '../router/index.js';
-import { reviewKinds, reviewTargetsKey } from '../reviews.js';
+import { reviewKinds } from '../reviews.js';
+import { communityKey } from '../participation.js';
+import CommunityIcon from './CommunityIcon.vue';
 import { researchRevision, researchSource } from '../research.js';
 import { proposalFields, summarySources } from '../proposals.js';
 import ProposalFields from './ProposalFields.vue';
 import ReviewFields from './ReviewFields.vue';
 
-const { library, fixed } = defineProps( {
-    library: Object,
+const { context, fixed } = defineProps( {
+    context: Object,
     fixed: Object,
 } );
-const { papers: catalog = [], claims = [] } = library || {};
-const reviews = inject( reviewTargetsKey );
+const {
+    client: community,
+    targets: reviews,
+    library,
+    remaining,
+    startCountdown,
+    loadCounts,
+    navigate,
+} = inject( communityKey );
+const { papers: catalog, claims } = library;
 const limitId = useId();
-const community = communityClient(
-    import.meta.env.VITE_SUPABASE_URL,
-    import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-);
 const busy = ref( false );
 const accepting = ref( null );
 const error = ref( '' );
 const notice = ref( '' );
-const remaining = ref( 0 );
-let timer;
-onBeforeUnmount( () => clearInterval( timer ) );
+const feedback = ref( null );
+const typeField = ref( null );
+const categories = [
+    [ 'Add research', [ 'paper', 'theorem', 'numerical' ] ],
+    [ 'Improve the catalog', [ 'correction', 'improvement', 'comment' ] ],
+    [ 'Share a perspective', [ 'direction', 'summary', 'summary_update' ] ],
+];
+const kinds = context
+    ? Object.fromEntries( Object.entries( contributionKinds ).filter( ( [ key ] ) => !reviewKinds[ key ] ) )
+    : contributionKinds;
+async function choose( kind ) {
+    draft.value.kind = kind;
+    await nextTick();
+    typeField.value?.focus();
+}
+const targetId = context?.claim?.id || context?.paperId || '';
 const emptyDraft = () => ( {
-    kind: fixed?.kind || 'paper',
+    kind: fixed?.kind ?? context?.kind ?? 'paper',
     title: '',
     doi: '',
     notes: '',
     verdict: '',
-    scope: 'project',
-    field: '',
-    papers: [],
-    source: '',
-    target_id: fixed?.claim.id || '',
+    scope: context?.claim
+        ? 'result'
+        : context?.paperId
+          ? 'papers'
+          : context?.field
+            ? 'field'
+            : 'project',
+    field: context?.field || '',
+    papers: context?.paperId ? [ context.paperId ] : [],
+    source: context?.source ? context.source + '@' + researchRevision() : '',
+    target_id: fixed?.claim.id || targetId,
 } );
 const draft = ref( emptyDraft() );
 const isPaper = computed( () => draft.value.kind === 'paper' );
@@ -57,9 +76,9 @@ const notesLabel = computed( () => {
 watch(
     () => draft.value.kind,
     ( kind ) => {
-        if ( !fixed ) draft.value.target_id = '';
+        if ( !fixed ) draft.value.target_id = reviewing.value ? '' : targetId;
         if ( kind === 'summary' && ![ 'field', 'papers' ].includes( draft.value.scope ) )
-            draft.value.scope = 'field';
+            draft.value.scope = context?.paperId ? 'papers' : 'field';
         error.value = '';
     },
 );
@@ -81,23 +100,25 @@ const targets = computed( () => {
     return [ ...byPaper.values() ].filter( ( group ) => !reviewing.value || group.results.length );
 } );
 // Links always come from the loaded research release. Keep older IDs readable after a revision.
+const readerBase = navigate ? '' : './';
 const sourceLinks = computed(
     () =>
         new Map( [
-            ...catalog.map( ( paper ) => [ paper.id, paperHref( paper.id ) ] ),
-            ...claims.map( ( claim ) => [ claim.id, paperHref( claim.paperId, claim.id, claim.section ) ] ),
+            ...catalog.map( ( paper ) => [ paper.id, readerBase + paperHref( paper.id ) ] ),
+            ...claims.map( ( claim ) => [
+                claim.id,
+                readerBase + paperHref( claim.paperId, claim.id, claim.section ),
+            ] ),
         ] ),
 );
 
-// Recalculate from a deadline so a background tab does not extend the wait.
-function startCountdown( seconds ) {
-    clearInterval( timer );
-    const deadline = Date.now() + seconds * 1000;
-    remaining.value = seconds;
-    timer = setInterval( () => {
-        remaining.value = Math.max( 0, Math.ceil( ( deadline - Date.now() ) / 1000 ) );
-        if ( !remaining.value ) clearInterval( timer );
-    }, 1000 );
+onMounted( () => {
+    if ( context ) load();
+} );
+
+function refresh() {
+    load();
+    if ( reviewing.value ) loadCounts( true );
 }
 
 async function load( offset = 0 ) {
@@ -143,137 +164,93 @@ async function submit() {
         else error.value = 'Could not confirm submission. Your draft is still here.';
     } finally {
         busy.value = false;
+        await nextTick();
+        feedback.value?.scrollIntoView( { block: 'nearest' } );
     }
 }
 </script>
 
 <template>
-    <details
-        v-if="community"
+    <component
+        :is="context ? 'div' : 'details'"
         class="community"
         :class="{ 'result-reviews': fixed }"
-        @toggle="$event.target.open && load()"
+        :data-community="reviewing ? 'review' : 'contribute'"
+        @toggle.self="$event.target.open && load()"
     >
-        <summary>{{ fixed ? reviewKinds[ fixed.kind ] + 's' : 'Community contributions' }}</summary>
+        <summary v-if="!context" class="community-action" data-community="contribute">
+            <CommunityIcon />
+            Community contributions
+            <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="2"
+            >
+                <path d="m3 6 5 5 5-5" />
+            </svg>
+        </summary>
         <div class="community-grid">
             <section>
-                <div class="actions">
-                    <h2>{{ fixed ? 'Reader assessments' : 'Community feed' }}</h2>
-                    <button type="button" :disabled="busy" @click="load()">Refresh</button>
-                </div>
-                <p v-if="fixed">
-                    These anonymous reviews cover this version only. They do not change the
-                    verification badge.
+                <h2>
+                    {{
+                        fixed
+                            ? 'Add your review'
+                            : !draft.kind
+                              ? 'What would you like to share?'
+                              : context
+                                ? 'Your contribution'
+                                : 'Contribute'
+                    }}
+                </h2>
+                <p
+                    v-if="
+                        context?.claim &&
+                        draft.target_id === context.claim.id &&
+                        !isPaper &&
+                        !proposal
+                    "
+                    class="context-title"
+                >
+                    {{ context.claim.id }} · {{ context.claim.number }}
                 </p>
-                <p v-else>
-                    Maintainers approved these suggestions for display. The research catalog and its
-                    verification records stay separate.
-                </p>
-                <p v-if="entries?.length === 0">
-                    {{ fixed ? 'No published reviews yet.' : 'No approved suggestions yet.' }}
-                </p>
-                <article v-for="entry in entries" :key="entry.id">
-                    <span>
-                        {{ entry.revision ? 'Reader review' : contributionKinds[ entry.kind ] }}
-                    </span>
-                    <h3>{{ entry.title }}</h3>
-                    <a
-                        v-if="entry.doi"
-                        :href="doiHref( entry.doi )"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        {{ entry.doi }}
-                    </a>
-                    <div v-if="entry.scope">
-                        <template v-if="entry.scope === 'project'">Whole project</template>
-                        <template v-else-if="entry.field">{{ entry.field }}</template>
-                        <template v-for="( id, i ) in entry.ids" :key="id">
-                            {{ i ? ' · ' : '' }}
-                            <a v-if="sourceLinks.has( id )" :href="sourceLinks.get( id )">{{ id }}</a>
-                            <template v-else>{{ id }}</template>
-                        </template>
-                    </div>
-                    <template v-else-if="entry.source">
-                        <details v-if="sources.has( entry.source )">
-                            <summary>
-                                Original · {{ sources.get( entry.source ).group }} ·
-                                {{ sources.get( entry.source ).label }}
-                            </summary>
-                            <p>{{ sources.get( entry.source ).text }}</p>
-                        </details>
-                        <p v-else-if="entry.source.startsWith( 'post:' )">
-                            Community summary · {{ entry.source.slice( 5, 13 ) }}
-                        </p>
-                        <a
-                            v-else
-                            :href="researchSource( entry.source.slice( -40 ) )"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Earlier version · {{ entry.source.split( '@' )[ 0 ] }}
-                        </a>
-                    </template>
-                    <div v-else-if="entry.target_id && !fixed">
-                        <a
-                            v-if="
-                                sourceLinks.has( entry.target_id ) &&
-                                ( !entry.revision || entry.revision === researchRevision() )
-                            "
-                            :href="sourceLinks.get( entry.target_id )"
-                        >
-                            {{ entry.target_id }}
-                        </a>
-                        <template v-else>{{ entry.target_id }}</template>
-                        <template v-if="entry.revision">
-                            · {{ reviewKinds[ entry.kind ] }} ·
-                            <a
-                                :href="researchSource( entry.revision )"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                {{
-                                    entry.revision === researchRevision()
-                                        ? 'Current snapshot'
-                                        : 'Other snapshot'
-                                }}
-                                {{ entry.revision.slice( 0, 12 ) }}
-                            </a>
-                        </template>
-                    </div>
-                    <p v-if="entry.notes">{{ entry.notes }}</p>
-                </article>
-                <button v-if="next" type="button" :disabled="busy" @click="load( next )">
-                    Load more
-                </button>
-            </section>
-            <section>
-                <h2>{{ fixed ? 'Add your review' : 'Contribute' }}</h2>
                 <p v-if="accepting === false">
                     Submissions are closed. You can still read approved contributions.
                 </p>
-                <p v-else-if="accepting === null">
-                    <template v-if="!busy && !error">
+                <p v-else-if="accepting === null && !busy">
+                    <template v-if="!error">
                         Could not check submission status. Select Refresh to try again.
                     </template>
                 </p>
+                <div v-else-if="!draft.kind" class="contribution-options">
+                    <p class="privacy">Choose a type to start. No account needed.</p>
+                    <div v-for="[ heading, options ] in categories" :key="heading">
+                        <h3>{{ heading }}</h3>
+                        <button
+                            v-for="option in options"
+                            :key="option"
+                            type="button"
+                            :disabled="busy"
+                            @click="choose( option )"
+                        >
+                            {{ contributionKinds[ option ] }}
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                </div>
                 <form v-else @submit.prevent="submit">
-                    <p>
-                        Anyone can submit without an account. Maintainers review each contribution
-                        before publication. Keep personal information out of your submission.
-                    </p>
-                    <p :id="limitId">
-                        We allow one submission per IP address every
-                        {{ submissionInterval }} seconds. All contribution types share this limit.
+                    <p :id="limitId" class="privacy">
+                        No account needed. Keep personal details private. Maintainers check each
+                        submission before publication. One submission per IP address every
+                        {{ submissionInterval }} seconds.
                     </p>
                     <label v-if="!fixed">
                         Contribution type
-                        <select v-model="draft.kind" :disabled="busy">
-                            <option
-                                v-for="( label, kind ) in contributionKinds"
-                                :key="kind"
-                                :value="kind"
-                            >
+                        <select ref="typeField" v-model="draft.kind" :disabled="busy">
+                            <option v-for="( label, kind ) in kinds" :key="kind" :value="kind">
                                 {{ label }}
                             </option>
                         </select>
@@ -374,52 +351,215 @@ async function submit() {
                     </label>
                     <button
                         type="submit"
-                        class="primary"
+                        class="community-action"
+                        :data-community="reviewing ? 'review' : 'contribute'"
                         :disabled="busy || remaining > 0"
                         :aria-describedby="limitId"
                     >
+                        <CommunityIcon :review="reviewing" />
                         {{ remaining ? 'Submit again in ' + remaining + 's' : 'Submit for review' }}
                     </button>
                 </form>
-                <p role="status">{{ busy ? 'Please wait…' : notice }}</p>
-                <p v-if="error" role="alert">{{ error }}</p>
+                <div ref="feedback">
+                    <p role="status" :class="{ notice: notice && !busy }">
+                        {{ busy ? 'Please wait…' : notice }}
+                    </p>
+                    <p v-if="error" role="alert">{{ error }}</p>
+                </div>
+            </section>
+            <section>
+                <div class="actions">
+                    <h2>{{ fixed ? 'Reader assessments' : 'Community feed' }}</h2>
+                    <button type="button" :disabled="busy" @click="refresh">Refresh</button>
+                </div>
+                <p v-if="fixed">
+                    These anonymous reviews cover this version only. They do not change the
+                    verification badge.
+                </p>
+                <p v-else>
+                    Maintainers approved these suggestions for display. The research catalog and its
+                    verification records stay separate.
+                </p>
+                <p v-if="entries?.length === 0">
+                    {{ fixed ? 'No published reviews yet.' : 'No approved suggestions yet.' }}
+                </p>
+                <article v-for="entry in entries" :key="entry.id">
+                    <span>
+                        {{ entry.revision ? 'Reader review' : contributionKinds[ entry.kind ] }}
+                    </span>
+                    <h3>{{ entry.title }}</h3>
+                    <a
+                        v-if="entry.doi"
+                        :href="doiHref( entry.doi )"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {{ entry.doi }}
+                    </a>
+                    <div v-if="entry.scope">
+                        <template v-if="entry.scope === 'project'">Whole project</template>
+                        <template v-else-if="entry.field">{{ entry.field }}</template>
+                        <template v-for="( id, i ) in entry.ids" :key="id">
+                            {{ i ? ' · ' : '' }}
+                            <a v-if="sourceLinks.has( id )" :href="sourceLinks.get( id )">{{ id }}</a>
+                            <template v-else>{{ id }}</template>
+                        </template>
+                    </div>
+                    <template v-else-if="entry.source">
+                        <details v-if="sources.has( entry.source )">
+                            <summary>
+                                Original · {{ sources.get( entry.source ).group }} ·
+                                {{ sources.get( entry.source ).label }}
+                            </summary>
+                            <p>{{ sources.get( entry.source ).text }}</p>
+                        </details>
+                        <p v-else-if="entry.source.startsWith( 'post:' )">
+                            Community summary · {{ entry.source.slice( 5, 13 ) }}
+                        </p>
+                        <a
+                            v-else
+                            :href="researchSource( entry.source.slice( -40 ) )"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Earlier version · {{ entry.source.split( '@' )[ 0 ] }}
+                        </a>
+                    </template>
+                    <div v-else-if="entry.target_id && !fixed">
+                        <a
+                            v-if="
+                                sourceLinks.has( entry.target_id ) &&
+                                ( !entry.revision || entry.revision === researchRevision() )
+                            "
+                            :href="sourceLinks.get( entry.target_id )"
+                        >
+                            {{ entry.target_id }}
+                        </a>
+                        <template v-else>{{ entry.target_id }}</template>
+                        <template v-if="entry.revision">
+                            · {{ reviewKinds[ entry.kind ] }} ·
+                            <a
+                                :href="researchSource( entry.revision )"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                {{
+                                    entry.revision === researchRevision()
+                                        ? 'Current snapshot'
+                                        : 'Other snapshot'
+                                }}
+                                {{ entry.revision.slice( 0, 12 ) }}
+                            </a>
+                        </template>
+                    </div>
+                    <p v-if="entry.notes">{{ entry.notes }}</p>
+                    <button
+                        v-if="
+                            entry.kind === 'summary' && sources.has( 'post:' + entry.id ) && accepting
+                        "
+                        type="button"
+                        class="community-action"
+                        data-community="contribute"
+                        :disabled="busy"
+                        @click="
+                            draft.source = 'post:' + entry.id;
+                            choose( 'summary_update' );
+                        "
+                    >
+                        <CommunityIcon />
+                        Update summary
+                    </button>
+                </article>
+                <button v-if="next" type="button" :disabled="busy" @click="load( next )">
+                    Load more
+                </button>
             </section>
         </div>
-    </details>
+    </component>
 </template>
 
 <style scoped>
 .community {
-    margin-block: 14px;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
-    color: var(--atlas-muted);
+    color: var(--atlas-ink);
     overflow-wrap: anywhere;
+    text-align: left;
 }
-summary {
+details.community {
+    margin-block: 18px;
+}
+.community > summary {
+    list-style: none;
     width: fit-content;
-    font-weight: 600;
-    cursor: pointer;
-    padding-block: 6px;
+}
+.community > summary::-webkit-details-marker {
+    display: none;
+}
+.community[open] > summary svg:last-child {
+    transform: rotate(180deg);
 }
 .community-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
     gap: var(--section-gap);
-    background: #f5faf8;
-    border: 1px solid #bad1ca;
-    border-radius: 10px;
     padding: var(--panel-inset);
+    background: white;
     color: var(--atlas-ink);
+}
+details .community-grid {
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
 }
 .community-grid > section {
     min-width: 0;
 }
-.result-reviews .community-grid > section:last-child {
-    grid-row: 1;
+.community-grid > section:last-child {
+    align-self: start;
+    background: var(--soft);
+    border-radius: 10px;
+    padding: 15px;
 }
-.paper-galaxy .result-reviews > summary {
-    color: var(--star-accent);
+label {
+    display: block;
+    font-weight: 600;
+}
+.privacy {
+    font-size: 14px;
+    color: var(--atlas-muted);
+}
+.notice {
+    padding: 9px;
+    border-left: 4px solid var(--action-edge);
+    background: color-mix(in srgb, var(--action-fill) 12%, white);
+    font-weight: 600;
+}
+.context-title {
+    color: var(--action-edge);
+    font-weight: 600;
+}
+.contribution-options h3 {
+    margin: 16px 0 4px;
+    color: var(--atlas-muted);
+    font:
+        600 14px/1.5 system-ui,
+        sans-serif;
+}
+.contribution-options button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    min-height: 42px;
+    margin-top: 5px;
+    color: var(--contribute-fill);
+    border-color: color-mix(in srgb, var(--contribute-fill) 40%, white);
+    font-weight: 600;
+}
+.contribution-options button:hover {
+    background: color-mix(in srgb, var(--contribute-fill) 9%, white);
 }
 h2,
 h3 {
@@ -440,7 +580,7 @@ p {
     flex-wrap: wrap;
     align-items: center;
     gap: var(--control-gap);
-    margin-block: 0.5rem;
+    margin-bottom: 0.5rem;
 }
 .actions > :first-child {
     margin-right: auto;
@@ -468,7 +608,9 @@ textarea {
     padding: 9px 11px;
     border: 1px solid #bdcdc3;
     border-radius: 6px;
-    margin-block: 4px 10px;
+    margin-block: 5px 13px;
+    max-width: 100%;
+    background-color: white;
 }
 textarea {
     resize: vertical;

@@ -1,6 +1,7 @@
 <script setup>
 import ConnectionList from './ConnectionList.vue';
 import ResearchTools from './ResearchTools.vue';
+import CommunityActions from './CommunityActions.vue';
 import { downloadBibliography } from '../download.js';
 import { safeExternalUrl } from '../reading.js';
 import { locateHref } from '../router/index.js';
@@ -43,6 +44,7 @@ const totalsSource = safeExternalUrl( bibliography.url );
                 Open paper edition
                 <span aria-hidden="true">↗</span>
             </a>
+            <CommunityActions :paper="paper" compact label="Improve this paper" />
         </section>
         <ResearchTools :page="page" :index="index" :external="external" :selection="selection" />
         <section id="citations">

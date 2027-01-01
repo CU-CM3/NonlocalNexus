@@ -19,8 +19,6 @@ export const reviewOptions = {
     },
 };
 
-export const reviewTargetsKey = Symbol( 'Community review targets' );
-
 // Use the same evidence as the result reader. A related model or a derived demo
 // cannot support a claim about the original theorem or numerical experiment.
 export function reviewTargets( rows ) {
@@ -58,6 +56,13 @@ export function reviewTargets( rows ) {
         }
     }
     return targets;
+}
+
+// A mixed result can appear in both sections of a paper.
+export function reviewFor( targets, claim, section = claim.section ) {
+    const item = targets.get( claim.id );
+    const kind = section === 'numerical' ? 'numerical_reproduction' : 'lean_fidelity';
+    return item?.kind === kind ? item : undefined;
 }
 
 // Reviews are moderated comments. The fixed title keeps the judgement and exact

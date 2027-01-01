@@ -26,6 +26,7 @@ import {
 import { galaxyHome, isGalaxy, isPathReader } from '../router/index.js';
 import { readSearchLocation } from '../search-location.js';
 import TheoremMatrixLink from '../components/TheoremMatrixLink.vue';
+import CommunityActions from '../components/CommunityActions.vue';
 import { savedCamera } from './camera.js';
 import { savedView } from './saved.js';
 import { compactSystemName } from './annotations.js';
@@ -898,18 +899,25 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
             >
                 <MapIcon name="guide" />
             </button>
-            <div class="galaxy-views" role="group" aria-label="Map view">
-                <button aria-label="2D view" type="button" @click="emit( 'exit', false )">2D</button>
-                <button aria-label="3D view" type="button" @click="emit( 'exit', true )">3D</button>
-                <button
-                    type="button"
-                    aria-label="Galaxy view"
-                    aria-pressed="true"
-                    @click="visit( galaxyHome )"
-                >
-                    <MapIcon name="galaxy" />
-                    <span>Galaxy</span>
-                </button>
+            <div class="view-actions">
+                <CommunityActions />
+                <div class="galaxy-views" role="group" aria-label="Map view">
+                    <button aria-label="2D view" type="button" @click="emit( 'exit', false )">
+                        2D
+                    </button>
+                    <button aria-label="3D view" type="button" @click="emit( 'exit', true )">
+                        3D
+                    </button>
+                    <button
+                        type="button"
+                        aria-label="Galaxy view"
+                        aria-pressed="true"
+                        @click="visit( galaxyHome )"
+                    >
+                        <MapIcon name="galaxy" />
+                        <span>Galaxy</span>
+                    </button>
+                </div>
             </div>
         </header>
 

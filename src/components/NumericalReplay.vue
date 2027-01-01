@@ -21,6 +21,8 @@ const grade = computed( () => {
 } );
 const active = shallowRef( saved?.active || record?.run );
 const open = ref( saved?.open ?? true );
+const recorded = computed( () => !!record && !!grade.value && !active.value.alternate );
+defineExpose( { recorded, open } );
 const busy = ref( false );
 const notice = ref( saved?.notice || '' );
 const valueAt = ref( saved?.valueAt ?? 0 );
@@ -403,9 +405,6 @@ function pick( event ) {
             <pre tabindex="0" aria-label="Numerical source"><code>{{ data.source }}</code></pre>
         </details>
     </details>
-    <div v-if="record && grade" v-show="!active.alternate">
-        <slot />
-    </div>
 </template>
 
 <style scoped>

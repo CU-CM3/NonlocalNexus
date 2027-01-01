@@ -18,6 +18,7 @@ import MarkedPassage from '../galaxy/MarkedPassage.vue';
 import { hasInteriorExperiment } from '../galaxy/interior.js';
 import InteriorExperiment from '../galaxy/InteriorExperiment.vue';
 import PathCheck from './PathCheck.vue';
+import CommunityActions from './CommunityActions.vue';
 
 const { path, alternatives } = defineProps( {
     path: Object,
@@ -104,6 +105,7 @@ defineExpose( { inspect, readStep } );
                         {{ planet.paper.shortTitle }} · {{ planet.paper.year }}
                     </a>
                     <PathCheck :site="site" />
+                    <CommunityActions :claim="site.claim" :section="site.section" compact />
                     <details
                         v-if="hasInteriorExperiment( site )"
                         class="path-experiment"

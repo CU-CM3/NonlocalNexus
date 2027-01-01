@@ -19,10 +19,10 @@ Before running changed numerical code in the browser, review it and update the [
 
 ## From submission to publication
 
-Open **Find papers → Community contributions** to submit without an account.
+Select **Contribute** to submit without an account.
 Suggest content improvements or research directions. Write a high-level summary of a field or selected papers.
 For a summary update, select the original, explain the change and propose a replacement.
-On a result page, review the Lean statement or the numerical experiment against the paper.
+Select **[Review](https://cu-cm3.github.io/NonlocalNexus/#reviews)** to find a result and compare its Lean statement or recorded experiment with the paper.
 Reviews apply to one snapshot and leave verification badges unchanged.
 All contribution types share a limit of one successful submission per IP address every 60 seconds.
 

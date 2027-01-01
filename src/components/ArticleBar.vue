@@ -1,4 +1,5 @@
 <script setup>
+import CommunityActions from './CommunityActions.vue';
 defineProps( { origin: String, previous: String, title: String } );
 const emit = defineEmits( [ 'return' ] );
 const originLabels = {
@@ -37,6 +38,7 @@ function goBack() {
                 </span>
             </button>
             <slot />
+            <CommunityActions />
             <span class="atlas-name">
                 <img src="/favicon.svg" width="26" height="26" alt="" />
                 {{ title }}

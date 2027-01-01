@@ -15,6 +15,8 @@ import './assets/interactive.css';
 import './assets/reading.css';
 import './assets/network.css';
 import './assets/article.css';
+import './assets/community-highlights.css';
+import './assets/community-actions.css';
 
 async function start() {
     const isLibrary = new URLSearchParams( location.search ).has( 'lean' );

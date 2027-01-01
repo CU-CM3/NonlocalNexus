@@ -128,16 +128,77 @@ export function communityClient( url, key, send = fetch ) {
         return response;
     }
 
+    // A slow first render can time out a read, even after the headers arrive.
+    // Retry that read once. A submission might already have reached the database.
+    async function read( path ) {
+        const get = async () => {
+            const response = await request( path );
+            return response.json();
+        };
+        try {
+            return await get();
+        } catch ( error ) {
+            if ( error.name !== 'TimeoutError' && error.name !== 'AbortError' ) throw error;
+            return get();
+        }
+    }
+
     return {
         async submissionsOpen() {
-            const response = await request( '/rest/v1/rpc/community_submissions_open' );
-            const open = await response.json();
+            const open = await read( '/rest/v1/rpc/community_submissions_open' );
             if ( typeof open !== 'boolean' ) throw new Error( 'Invalid submission status.' );
             return open;
         },
         // The server derives the visitor's IP and enforces the shared limit for every kind.
         submit: ( { kind, title, doi, notes, target_id } ) =>
             request( '/rest/v1/rpc/submit_community', { kind, title, doi, notes, target_id } ),
+        // One request per page of published reviews, shared by all visible results.
+        // The directory never needs the review text or posts from other releases.
+        async reviewCounts( targets ) {
+            const counts = new Map();
+            if ( !targets.size ) return counts;
+            const { revision } = targets.values().next().value;
+            const titles = Object.entries( reviewOptions ).flatMap( ( [ kind, options ] ) =>
+                Object.keys( options ).map(
+                    ( verdict ) => '"' + reviewTitle( kind, verdict, revision ) + '"',
+                ),
+            );
+            const limit = 500;
+            const query = new URLSearchParams( {
+                select: 'id,kind,title,target_id,doi,status',
+                kind: 'eq.comment',
+                status: 'eq.approved',
+                doi: 'is.null',
+                title: 'in.(' + titles.join( ',' ) + ')',
+                order: 'id.asc',
+                limit,
+            } );
+            let cursor = '';
+            for ( ;; ) {
+                const rows = await read( table + '?' + query );
+                if ( !Array.isArray( rows ) ) throw new Error( 'Invalid review counts.' );
+                for ( const row of rows ) {
+                    if ( row?.status !== 'approved' || typeof row.title !== 'string' )
+                        throw new Error( 'Invalid published review.' );
+                    const review = readReview( row );
+                    const target = targets.get( row.target_id );
+                    if (
+                        !target ||
+                        !review ||
+                        review.revision !== target.revision ||
+                        review.kind !== target.kind
+                    )
+                        continue;
+                    counts.set( row.target_id, ( counts.get( row.target_id ) || 0 ) + 1 );
+                }
+                if ( rows.length < limit ) return counts;
+                const last = rows.at( -1 ).id;
+                if ( typeof last !== 'string' || last <= cursor )
+                    throw new Error( 'Invalid review page.' );
+                cursor = last;
+                query.set( 'id', 'gt.' + cursor );
+            }
+        },
         async list( offset = 0, review ) {
             const query = new URLSearchParams( {
                 select: 'id,kind,title,doi,notes,target_id,status',
@@ -155,8 +216,7 @@ export function communityClient( url, key, send = fetch ) {
                 query.set( 'target_id', 'eq.' + claim.id );
                 query.set( 'title', 'in.(' + titles.join( ',' ) + ')' );
             }
-            const response = await request( table + '?' + query );
-            const rows = await response.json();
+            const rows = await read( table + '?' + query );
             if ( !Array.isArray( rows ) || !rows.every( validEntry ) )
                 throw new Error( 'Invalid submission list.' );
             const items = rows.slice( 0, pageSize ).map( ( row ) => {

@@ -19,7 +19,9 @@ import {
     searchHref,
 } from './search-location.js';
 import { countResultsByPaper, findResults, indexResults, resultRowsKey } from './result-search.js';
-import { reviewTargets, reviewTargetsKey } from './reviews.js';
+import { provideCommunity } from './participation.js';
+import CommunityActions from './components/CommunityActions.vue';
+import CommunityDialog from './components/CommunityDialog.vue';
 import { matchesAddress } from './catalog.js';
 import { createPacketSelection, packetKey } from './packet-selection.js';
 import { NexusPage, ResearchMap, ResearchPacket, WorkflowPanel } from './async-views.js';
@@ -58,10 +60,7 @@ function searchAddress( destination ) {
 }
 const rows = computed( () => indexResults( data, index ) );
 provide( resultRowsKey, rows );
-provide(
-    reviewTargetsKey,
-    computed( () => reviewTargets( rows.value ) ),
-);
+const community = provideCommunity( data, rows, openPage );
 const matches = computed( () => findResults( rows.value, searches.results ) );
 const matchCounts = computed( () => countResultsByPaper( matches.value ) );
 const network = ref( null );
@@ -441,6 +440,7 @@ function openPage( href, trigger = document.activeElement ) {
 
 async function followLocation( { openSearch = false } = {} ) {
     visits.cancel();
+    if ( community ) community.request.value = null;
     if ( packetDialog.value?.open ) packetDialog.value.close();
     const galaxy = isGalaxy( location.hash );
     const base = galaxy ? history.state?.baseMap || '' : location.hash;
@@ -448,7 +448,12 @@ async function followLocation( { openSearch = false } = {} ) {
     const resultMap = search?.mode === 'resultMap';
     const located = readLocatedPaper( base, items );
     const origin = !galaxy && history.state?.planetOrigin;
-    const record = galaxy || search || located ? null : index.resolve( location.hash );
+    const record =
+        community && location.hash === '#reviews'
+            ? { kind: 'reviews', title: 'Review results' }
+            : galaxy || search || located
+              ? null
+              : index.resolve( location.hash );
     const returning = !!page.value;
     if (
         !galaxy &&
@@ -576,6 +581,7 @@ onBeforeUnmount( () => {
 </script>
 
 <template>
+    <CommunityDialog v-if="community" />
     <KeepAlive :max="12">
         <NexusPage
             v-if="page"
@@ -723,6 +729,7 @@ onBeforeUnmount( () => {
         >
             ?
         </button>
+        <div class="view-actions"><CommunityActions /></div>
     </header>
 
     <dialog
@@ -773,6 +780,17 @@ onBeforeUnmount( () => {
             </form>
         </header>
         <div class="help-body">
+            <section v-if="community && !browsing">
+                <h3>Reader contributions</h3>
+                <p>
+                    Select
+                    <strong>Review</strong>
+                    to compare a Lean statement or a recorded experiment with the paper. Select
+                    <strong>Contribute</strong>
+                    to suggest a change, propose a research direction or share a summary.
+                    Maintainers check submissions before publication.
+                </p>
+            </section>
             <p v-if="mappedResults" class="map-filters">
                 {{ describeResultFilters( searches.results ) }}
             </p>

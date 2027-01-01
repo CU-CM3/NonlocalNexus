@@ -1,4 +1,5 @@
 <script setup>
+import CommunityActions from '../components/CommunityActions.vue';
 import { computed, nextTick, ref, watch } from 'vue';
 import { confidenceLabels } from '../contributions.js';
 import { rich } from '../reading.js';
@@ -213,6 +214,7 @@ defineExpose( { reset: () => scene.value?.reset(), remember, restore } );
                         <span class="version">Version {{ site.claim.version }}</span>
                         <h3 v-html="rich( site.claim.title )"></h3>
                     </ResultStatus>
+                    <CommunityActions :claim="site.claim" :section="site.section" compact />
                 </div>
                 <div v-else>
                     <div class="district-counts">

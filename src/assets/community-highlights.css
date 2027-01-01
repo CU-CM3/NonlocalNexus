@@ -1,0 +1,12 @@
+/* Change both community highlights here. Verification badges have their own palette.
+   Use dark text on amber and white text on indigo. Keep the two icons and labels. */
+:root {
+    --review-fill: #ffc529;
+    --review-ink: #1f2024;
+    --review-border: #805100;
+    --review-dark-border: var(--review-fill);
+    --contribute-fill: #3926a6;
+    --contribute-ink: #fff;
+    --contribute-border: var(--contribute-fill);
+    --contribute-dark-border: #e4dfff;
+}

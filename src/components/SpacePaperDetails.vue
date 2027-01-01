@@ -1,4 +1,5 @@
 <script setup>
+import CommunityActions from './CommunityActions.vue';
 import { computed, ref, watch } from 'vue';
 import SpacePaperSummary from './SpacePaperSummary.vue';
 import { paperGroupName } from '../paper-groups.js';
@@ -126,6 +127,7 @@ defineExpose( { focus, tracedRow, pinnedLink } );
         </header>
         <h2 id="space-paper-title">{{ paper.title }}</h2>
         <SpacePaperSummary :paper="paper" />
+        <CommunityActions :paper="paper" compact label="Improve this paper" />
         <div class="paper-actions">
             <a
                 ref="openLink"

@@ -1,9 +1,11 @@
 <script setup>
 import { onActivated, ref } from 'vue';
 import ArticleBar from '../components/ArticleBar.vue';
+import CommunityActions from '../components/CommunityActions.vue';
 import PaperReader from './PaperReader.vue';
 import PaperArticle from './PaperArticle.vue';
 import ResultComparison from './ResultComparison.vue';
+import ReviewDirectory from './ReviewDirectory.vue';
 import PathReader from './PathReader.vue';
 import { resultCaption } from '../result-numbers.js';
 import ConnectionList from '../components/ConnectionList.vue';
@@ -146,6 +148,7 @@ onActivated( () => {
                 :class="{ 'with-contents': page.paper, 'with-path': page.kind === 'paths' }"
             >
                 <PaperArticle v-if="page.paper" :page="page" :index="index" />
+                <ReviewDirectory v-else-if="page.kind === 'reviews'" />
                 <PathReader
                     v-else-if="page.kind === 'paths'"
                     ref="paths"
@@ -250,6 +253,17 @@ onActivated( () => {
                         </span>
                     </div>
                     <p class="group-intro" v-html="rich( page.summary )"></p>
+                    <CommunityActions
+                        v-if="page.noteId"
+                        :source="'group:' + page.noteId"
+                        label="Update summary"
+                    />
+                    <CommunityActions
+                        v-else
+                        kind="summary"
+                        :field="page.first + ' and ' + page.second"
+                        label="Write a summary"
+                    />
                     <h2>Supporting links</h2>
                     <ConnectionList :links="page.examples" :items="items" />
                     <template v-if="page.others.length">

@@ -1,4 +1,5 @@
 <script setup>
+import CommunityActions from '../components/CommunityActions.vue';
 import { computed, inject, nextTick, ref, watch } from 'vue';
 import { paperHref, pathReaderHref } from '../router/index.js';
 import { resultRowsKey } from '../result-search.js';
@@ -505,6 +506,12 @@ defineExpose( {
                 <h2 v-if="!selection?.origin">{{ title }}</h2>
                 <template v-if="isPlanet && !view.neighbors">
                     <p v-if="!view.site" class="paper-name">{{ view.planet.paper.title }}</p>
+                    <CommunityActions
+                        v-if="!view.site"
+                        :paper="view.planet.paper"
+                        compact
+                        label="Improve this paper"
+                    />
                     <PaperAuthors
                         v-if="!view.site"
                         :atlas="atlas"
@@ -553,6 +560,13 @@ defineExpose( {
                     Earlier papers have smaller orbits. Larger planets have more results. A ring
                     marks a core paper.
                 </p>
+                <CommunityActions
+                    v-if="isSystem"
+                    :field="view.system.name"
+                    kind="summary"
+                    compact
+                    label="Write a field summary"
+                />
                 <div v-if="isSystem" class="planet-actions system-actions">
                     <button
                         class="paper-action"

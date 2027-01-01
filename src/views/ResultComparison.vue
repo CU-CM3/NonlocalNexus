@@ -1,6 +1,7 @@
 <script setup>
 import { inject } from 'vue';
 import LeanReference from '../components/LeanReference.vue';
+import CommunityActions from '../components/CommunityActions.vue';
 import BriefActions from '../components/BriefActions.vue';
 import ConnectionList from '../components/ConnectionList.vue';
 import ExternalChecks from '../components/ExternalChecks.vue';
@@ -73,6 +74,7 @@ function reference( { paper, claim, section, code, numbering } ) {
                         <a :href="resultHref( row )" v-html="rich( row.claim.title )"></a>
                     </h2>
                     <p>{{ row.paper.shortTitle }} · {{ row.paper.year }}</p>
+                    <CommunityActions :claim="row.claim" :section="row.section" compact />
                     <span class="confidence" :data-status="row.status">
                         {{ confidenceLabels[ row.status ] }}
                     </span>

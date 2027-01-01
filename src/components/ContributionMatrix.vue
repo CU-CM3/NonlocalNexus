@@ -21,6 +21,7 @@ import { pathFrom, readingGraph } from '../path-reader.js';
 import { mountExperiment } from '../experiment.js';
 import { galaxyHref } from '../router/index.js';
 import SaveResult from './SaveResult.vue';
+import CommunityActions from './CommunityActions.vue';
 import LeanStep from './LeanStep.vue';
 import { proofScopes, targetProof } from '../core.js';
 import VerificationKey from './VerificationKey.vue';
@@ -33,6 +34,7 @@ import {
 } from '../verification.js';
 
 const { section, results, initialId, prefix } = defineProps( {
+    paper: Object,
     section: String,
     results: Array,
     initialId: String,
@@ -241,6 +243,11 @@ function mountDemo( element ) {
                         </span>
                         <strong v-html="rich( selected.claim.title )"></strong>
                     </p>
+                    <CommunityActions
+                        :claim="selected.claim"
+                        :section="section"
+                        :allow-review="!!step?.canReview"
+                    />
                     <div class="result-actions">
                         <SaveResult :row="{ claim: selected.claim, section }" />
                         <a
@@ -280,6 +287,7 @@ function mountDemo( element ) {
                     </p>
                     <LeanStep
                         v-if="section === 'theory' && !selected.lean?.kind"
+                        actions-above
                         ref="step"
                         :key="'gap-' + selected.claim.id"
                         :claim="selected.claim"
@@ -305,6 +313,7 @@ function mountDemo( element ) {
                     </details>
                     <LeanStep
                         v-if="section === 'numerical' || selected.lean?.kind"
+                        actions-above
                         ref="step"
                         :key="selected.claim.id"
                         :claim="selected.claim"
@@ -391,5 +400,11 @@ function mountDemo( element ) {
                 </template>
             </div>
         </template>
+        <CommunityActions
+            compact
+            :paper="paper"
+            :kind="section === 'theory' ? 'theorem' : 'numerical'"
+            :label="section === 'theory' ? 'Suggest a theorem' : 'Suggest a numerical result'"
+        />
     </section>
 </template>

@@ -1,4 +1,5 @@
 <script setup>
+import CommunityActions from '../components/CommunityActions.vue';
 import { computed, onMounted, onBeforeUnmount, shallowReactive, watch } from 'vue';
 import '../vendor/autoform/project-map-layout.js';
 import '../vendor/autoform/project-map-local.js';
@@ -530,6 +531,12 @@ onBeforeUnmount( () => {
     <aside class="outline" aria-labelledby="topic">
         <header class="outline-heading">
             <h1 id="topic">{{ data.scope.topic }}</h1>
+            <CommunityActions
+                v-if="data.scope.topic"
+                source="scope:topic"
+                compact
+                label="Suggest a revision"
+            />
         </header>
         <label class="search-label" for="search">Filter tasks and claims</label>
         <div class="search-wrap">
@@ -695,7 +702,15 @@ onBeforeUnmount( () => {
             </footer>
             <div class="scope-note">
                 <span>Current scope</span>
-                <p id="scope-note">{{ data.scope.note }}</p>
+                <div>
+                    <p id="scope-note">{{ data.scope.note }}</p>
+                    <CommunityActions
+                        v-if="data.scope.note"
+                        source="scope:note"
+                        compact
+                        label="Update scope"
+                    />
+                </div>
             </div>
         </section>
     </div>

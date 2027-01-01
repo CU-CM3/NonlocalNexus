@@ -1,4 +1,5 @@
 <script setup>
+import CommunityActions from '../components/CommunityActions.vue';
 import { computed, inject, nextTick, ref, shallowRef, watch } from 'vue';
 import { ResultMatrix } from '../async-views.js';
 import {
@@ -516,6 +517,12 @@ function open( event ) {
                         {{ selected( row ) ? 'Remove' : 'Compare' }}
                     </button>
                     <SaveResult :row="row" compact />
+                    <CommunityActions
+                        :claim="row.claim"
+                        :section="row.section"
+                        :allow-review="row.section === 'numerical' || matchedKind( row ) === 'full'"
+                        compact
+                    />
                     <a
                         v-if="row.hasPath"
                         class="match-path"

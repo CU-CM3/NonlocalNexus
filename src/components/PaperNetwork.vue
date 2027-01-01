@@ -1,4 +1,5 @@
 <script setup>
+import CommunityActions from './CommunityActions.vue';
 import {
     computed,
     nextTick,
@@ -851,7 +852,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                 </details>
             </div>
         </Teleport>
-        <Teleport v-if="!galaxyHash" to=".masthead">
+        <Teleport v-if="!galaxyHash" to=".masthead .view-actions">
             <div class="map-dimensions" role="group" aria-label="Map view">
                 <button
                     type="button"
@@ -1367,6 +1368,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                 <template v-if="matchCounts">· {{ matchLabel( touchPreview.paper.id ) }}</template>
             </p>
             <h2 id="dot-preview-title">{{ touchPreview.paper.title }}</h2>
+            <CommunityActions :paper="touchPreview.paper" compact label="Improve this paper" />
             <div>
                 <button ref="openPreviewButton" type="button" @click="openPreview">
                     Open paper

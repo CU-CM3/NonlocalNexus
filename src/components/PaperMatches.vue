@@ -5,6 +5,7 @@ import { rich } from '../reading.js';
 import { resultHref } from '../result-search.js';
 import MatchEvidence from './MatchEvidence.vue';
 import SaveResult from './SaveResult.vue';
+import CommunityActions from './CommunityActions.vue';
 
 const { rows, filters } = defineProps( { rows: Array, filters: String } );
 const limit = ref( 3 );
@@ -37,6 +38,7 @@ async function showAll() {
                 <a :href="resultHref( row )" v-html="rich( row.claim.title )"></a>
                 <MatchEvidence :row="row" />
                 <SaveResult :row="row" />
+                <CommunityActions :claim="row.claim" :section="row.section" compact />
             </li>
         </ol>
         <button v-if="rows.length > limit" type="button" @click="showAll">

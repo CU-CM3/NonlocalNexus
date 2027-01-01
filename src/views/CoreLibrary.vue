@@ -1,6 +1,9 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import CoreProof from '../components/CoreProof.vue';
+import CommunityActions from '../components/CommunityActions.vue';
+import CommunityDialog from '../components/CommunityDialog.vue';
+import { provideCommunity } from '../participation.js';
 import { rich, safeExternalUrl, textTitle } from '../reading.js';
 import { paperHref } from '../router/index.js';
 import { confidenceLabels, confidenceReason, contributions } from '../contributions.js';
@@ -22,6 +25,11 @@ import {
 } from '../core.js';
 
 const { data } = defineProps( { data: Object } );
+// This entry point loads Lean evidence only. Numerical records are checked in the reader.
+const community = provideCommunity(
+    data,
+    computed( () => data.papers.flatMap( ( paper ) => contributions( data, paper.id ).theory ) ),
+);
 const core = data.core;
 const papers = new Map( data.papers.map( ( p ) => [ p.id, p ] ) );
 const catalog = shallowRef( null );
@@ -277,6 +285,7 @@ function changeFilter() {
 }
 
 function readAddress() {
+    if ( community ) community.request.value = null;
     const params = new URLSearchParams( location.search );
     const name = params.get( 'declaration' );
     const id = params.get( 'lean' );
@@ -353,6 +362,7 @@ onBeforeUnmount( () => {
 </script>
 
 <template>
+    <CommunityDialog v-if="community" />
     <div class="proof-library">
         <a class="skip-link" href="#declaration" @click.prevent="showDetails">Skip to proof</a>
         <header class="library-bar">
@@ -361,6 +371,7 @@ onBeforeUnmount( () => {
                 Nonlocal Nexus
             </a>
             <span>Lean library</span>
+            <CommunityActions />
             <button
                 type="button"
                 class="get-project"
@@ -549,6 +560,15 @@ onBeforeUnmount( () => {
                                 <span v-else class="pending">No Lean verification</span>
                             </div>
                             <h2 ref="heading" tabindex="-1" v-html="rich( current.claim.title )"></h2>
+                            <CommunityActions
+                                :claim="current.claim"
+                                section="theory"
+                                :allow-review="
+                                    !trail.length &&
+                                    activeKind === 'full' &&
+                                    current.claim.section !== 'numerical'
+                                "
+                            />
                             <a
                                 class="paper"
                                 :href="
@@ -621,6 +641,12 @@ onBeforeUnmount( () => {
                             <h2 ref="heading" tabindex="-1">
                                 {{ current.d.name.split( '.' ).at( -1 ) }}
                             </h2>
+                            <CommunityActions
+                                v-if="currentClaimForDeclaration"
+                                :claim="currentClaimForDeclaration"
+                                section="theory"
+                                :allow-review="!trail.length && current.d.scope === 'full'"
+                            />
                             <p
                                 v-if="current.d.claim"
                                 class="scope-note"

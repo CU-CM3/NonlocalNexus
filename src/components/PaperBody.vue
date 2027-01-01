@@ -1,6 +1,7 @@
 <script setup>
 import ContributionMatrix from './ContributionMatrix.vue';
 import PaperMatches from './PaperMatches.vue';
+import CommunityActions from './CommunityActions.vue';
 import { paperGroupName } from '../paper-groups.js';
 import { galaxyHref, paperHref } from '../router/index.js';
 import { paperText } from '../paper-relations.js';
@@ -35,10 +36,24 @@ const selectedSection =
         <div class="paper-conclusion">
             <strong>{{ paper.conclusion ? 'Main conclusion' : 'Overview' }}</strong>
             <p v-html="rich( paper.conclusion || paper.summary )"></p>
+            <CommunityActions
+                v-if="paper.conclusion || paper.summary"
+                compact
+                :paper="paper"
+                :source="( paper.conclusion ? 'conclusion:' : 'paper:' ) + paper.id"
+                :label="paper.conclusion ? 'Suggest a revision' : 'Update summary'"
+            />
         </div>
         <details class="article-disclosure">
             <summary>Reading guide and source details</summary>
             <p v-if="paper.conclusion" v-html="rich( paper.summary )"></p>
+            <CommunityActions
+                v-if="paper.conclusion && paper.summary"
+                compact
+                :paper="paper"
+                :source="'paper:' + paper.id"
+                label="Update summary"
+            />
             <ul v-if="paper.priorities?.length">
                 <li
                     v-for="priority in paper.priorities"
@@ -62,6 +77,7 @@ const selectedSection =
             </p>
         </details>
         <ContributionMatrix
+            :paper="paper"
             :prefix="prefix"
             @select="emit( 'select', $event, 'theory' )"
             section="theory"
@@ -69,6 +85,7 @@ const selectedSection =
             :initial-id="selectedSection === 'theory' ? claimId : undefined"
         />
         <ContributionMatrix
+            :paper="paper"
             :prefix="prefix"
             @select="emit( 'select', $event, 'numerical' )"
             section="numerical"
