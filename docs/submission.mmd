@@ -1,0 +1,32 @@
+flowchart LR
+    accTitle: From a guest submission to a catalog entry
+    accDescr: Moderators publish approved submissions in the community feed. Curators can propose their inclusion in the research catalog. After publication, the moderator removes the post from the feed.
+
+    subgraph Review["1 · Community review"]
+        direction TB
+        Submit([Visitor submits a post]) --> Pending["pending<br/>Private in Supabase"]
+        Pending --> Check{"Moderator<br/>approves?"}
+        Check -->|No| Rejected["rejected<br/>Stays private"]
+        Check -->|Yes| Approved["approved<br/>Public in the feed"]
+    end
+
+    subgraph Publish["2 · Optional catalog update"]
+        direction TB
+        PR["Curator opens a PR<br/>against research"]
+        PR -->|Review and export<br/>checks pass| Merge["Curator merges the PR"]
+        Merge --> Release["GitHub Actions publishes<br/>the updated catalog"]
+        Release -->|Moderator records<br/>the catalog ID| Integrated["integrated<br/>Leaves the feed"]
+    end
+
+    Review -.->|Selected<br/>approved posts| Publish
+
+    classDef status fill:#fff5e5,stroke:#a57424,color:#694511
+    classDef source fill:#eaf2f8,stroke:#446881,color:#1d4059
+    classDef publicState fill:#285b49,stroke:#285b49,color:#fff
+    classDef plain fill:#f7f8f9,stroke:#87939c,color:#272c30
+    class Submit,Rejected plain
+    class Pending,Check status
+    class PR,Merge,Release source
+    class Approved,Integrated publicState
+    style Review fill:transparent,stroke:#87939c
+    style Publish fill:transparent,stroke:#87939c
