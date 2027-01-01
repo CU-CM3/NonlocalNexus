@@ -2,14 +2,17 @@ import { matchesDigest } from './core.js';
 
 // Review the complete downloadable program before changing this pin. A checksum
 // supplied by the archive alone cannot authorize a new program to run.
-const trustedSource = 'f6ea406976e5d017faec3294f4f293448589c703b88e4c583e8807210f9b85c4';
+const trustedSources = new Set( [
+    'f6ea406976e5d017faec3294f4f293448589c703b88e4c583e8807210f9b85c4', // Four cases
+    'e92f32592c7b592c8830bb1738ccc5ad439d3c713ec694613d47eb914374d232', // Ten cases
+] );
 const cliStart = '\nconst [ id, option ] = process.argv.slice( 2 );\n';
 
 export async function prepareReplay( { source, sourceSha256 } ) {
     if (
         typeof source !== 'string' ||
-        sourceSha256 !== trustedSource ||
-        !( await matchesDigest( new TextEncoder().encode( source ), trustedSource ) )
+        !trustedSources.has( sourceSha256 ) ||
+        !( await matchesDigest( new TextEncoder().encode( source ), sourceSha256 ) )
     )
         return null;
 

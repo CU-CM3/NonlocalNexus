@@ -6,13 +6,33 @@ export const studyFile = 'data/replications.json';
 export const studyUrl = './' + studyFile;
 export let studies = Object.create( null );
 
+// The Figure 4 study was checked against the July 12 manuscript. Only the
+// July 25 theory manuscript has a PDF digest. Never transfer it to this study.
+const figure4 = {
+    id: 'N12-result-5@1',
+    fingerprint: 'e7ad15a4ae68527e2f60e6c6b50b785943f7cf78d5ff07038023499c9e6a8a45',
+    edition: 'Accepted manuscript, 12 July 2016',
+    url: 'https://www.sciencedirect.com/science/article/am/pii/S0045782516308210?via%3Dihub=',
+    locator: '§4.1, Figure 4, manuscript pp. 17–18',
+};
+
+const isDigest = ( value ) => typeof value === 'string' && /^[0-9a-f]{64}$/.test( value );
+
+function validPaper( id, entry ) {
+    if ( id !== figure4.id ) return isDigest( entry.paperSha256 );
+    return (
+        entry.grade === 'some' &&
+        entry.paperSha256 === null &&
+        entry.fingerprint === figure4.fingerprint
+    );
+}
+
 export function registerStudies( registry ) {
-    for ( const entry of Object.values( registry ) ) {
+    for ( const [ id, entry ] of Object.entries( registry ) ) {
         if (
             ![ 'run', 'some' ].includes( entry?.grade ) ||
-            ![ entry.fingerprint, entry.paperSha256 ].every( ( value ) =>
-                /^[0-9a-f]{64}$/.test( value ),
-            ) ||
+            !isDigest( entry.fingerprint ) ||
+            !validPaper( id, entry ) ||
             ![ entry.summary, entry.scope, entry.alternative ].every(
                 ( value ) => typeof value === 'string' && value.trim(),
             )
@@ -134,6 +154,10 @@ export async function readStudies( atlas, matchesDigest ) {
             r.scope !== s.scope ||
             r.fingerprint !== s.fingerprint ||
             r.paperSha256 !== s.paperSha256 ||
+            ( e.claimId === figure4.id &&
+                ( r.edition !== figure4.edition ||
+                    r.url !== figure4.url ||
+                    r.locator !== figure4.locator ) ) ||
             c?.section !== 'numerical' ||
             c.sourceVersion !== r.edition ||
             c.sourceUrl !== r.url ||
