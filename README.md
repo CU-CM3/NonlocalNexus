@@ -2,9 +2,10 @@
 
 Explore [Nonlocal Nexus](https://cu-cm3.github.io/NonlocalNexus/) in your browser.
 The default branch, `research`, contains the [paper records](records/nexus.json), [Lean proofs](lean/) and [numerical experiments](numerical/).
-It covers **97 papers and 625 versioned results** through 2021. The 579 theoretical results
-include 473 complete Lean proofs, 81 checked steps and 25 related models. Of the complete
+It covers **97 papers and 651 versioned results** through 2021. The 605 theory records
+include 473 complete Lean proofs, 107 checked steps and 25 related models. Of the complete
 proofs, 295 match the selected paper statements and 178 cover explicitly revised statements.
+The catalog keeps all 625 earlier records alongside 26 revisions under separate IDs.
 The 46 numerical records include ten reproducible studies and a separate worked example.
 
 The [first Nexus release](https://github.com/CU-CM3/NonlocalNexus/tree/4e4acd949e5b7611d2e0a2e6ba9d0a0be265ec59)
