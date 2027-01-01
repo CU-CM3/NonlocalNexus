@@ -1,10 +1,10 @@
 <script setup>
 import CommunityActions from './CommunityActions.vue';
+import GalaxyIcon from './GalaxyIcon.vue';
 defineProps( { origin: String, previous: String, title: String } );
 const emit = defineEmits( [ 'return' ] );
 const originLabels = {
     reading: 'Paper map',
-    galaxy: 'Galaxy',
     map: 'Research map',
     discovery: 'Paper search',
     results: 'Find results',
@@ -19,11 +19,17 @@ function goBack() {
 <template>
     <header class="article-bar">
         <nav aria-label="Reading history">
-            <button type="button" @click="emit( 'return' )">
+            <button
+                type="button"
+                :aria-label="origin === 'galaxy' ? 'Back to Galaxy' : undefined"
+                :title="origin === 'galaxy' ? 'Back to Galaxy' : undefined"
+                @click="emit( 'return' )"
+            >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M20 12H4m7-7-7 7 7 7" />
                 </svg>
-                {{ originLabels[ origin ] }}
+                <GalaxyIcon v-if="origin === 'galaxy'" />
+                <template v-else>{{ originLabels[ origin ] }}</template>
             </button>
             <button
                 v-if="previous"

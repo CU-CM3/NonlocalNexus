@@ -1,22 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="favicon-title favicon-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="favicon-title favicon-desc">
   <title id="favicon-title">Nonlocal Nexus</title>
-  <desc id="favicon-desc">Two white letter N shapes share the spine of an open blue book.</desc>
-  <defs>
-    <filter id="recess" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
-      <feOffset dy="6" result="depth"/>
-      <feComposite in="SourceAlpha" in2="depth" operator="out" result="shade"/>
-      <feFlood flood-color="#032360" flood-opacity=".52"/>
-      <feComposite in2="shade" operator="in"/>
-      <feComposite in2="SourceGraphic" operator="atop"/>
-    </filter>
-  </defs>
+  <desc id="favicon-desc">Two dots at the ends of an N represent two points that interact across a distance.</desc>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      path { fill: #f1f7ff; }
+      circle { fill: #93defc; }
+    }
+  </style>
 
-  <path fill="#043a94" d="M24 96Q24 68 52 64Q156 48 256 116V464Q156 396 52 412Q24 416 24 388Z"/>
-  <path fill="#1f7ecd" d="M256 116Q356 48 460 64Q488 68 488 96V388Q488 416 460 412Q356 396 256 464Z"/>
-
-  <g filter="url(#recess)" fill="none" stroke-width="52" stroke-linejoin="round">
-    <path stroke="#d9eeff" d="M96 356V142L256 372V166"/>
-    <path stroke="#fff" d="M256 382V166L416 346V120"/>
-  </g>
+  <path fill="#043a94" d="M16 152V60C16 32 32 16 60 16C116 16 144 132 176 144V104H240V196C240 224 224 240 196 240C140 240 112 124 80 112V152Z"/>
+  <circle fill="#1f7ecd" cx="48" cy="208" r="32"/>
+  <circle fill="#1f7ecd" cx="208" cy="48" r="32"/>
 </svg>

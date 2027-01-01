@@ -154,10 +154,6 @@
     margin-left: 14px;
 }
 @media (max-width: 1439px) {
-    .masthead.on-canvas:has(.community-actions) .nexus-brand {
-        font-size: 0;
-        gap: 0;
-    }
     .star-head:has(.community-actions) {
         gap: 6px;
     }
@@ -166,7 +162,6 @@
     }
 }
 @media (max-width: 1319px) {
-    .masthead.on-canvas:has(.community-actions) .nexus-brand,
     .star-head:has(.community-actions) .star-compare span,
     .star-head:has(.community-actions) .star-path span {
         display: none;
@@ -180,8 +175,7 @@
     .masthead.on-canvas:has(.community-actions)
         :is(.find-paper, .find-results, .read-all-papers, .browse-groups, .lean-library-link)
         svg,
-    .star-head:has(.community-actions) .star-search span,
-    .star-head:has(.community-actions) .star-brand .brand-full {
+    .star-head:has(.community-actions) .star-search span {
         display: none;
     }
     .star-head:has(.community-actions) .star-search {
@@ -219,11 +213,6 @@
         svg {
         display: block;
     }
-    .masthead.on-canvas:has(.community-actions) .nexus-brand {
-        display: inline-flex;
-        font-size: 16px;
-        gap: 6px;
-    }
     .star-head:has(.community-actions) .theorem-matrix > span,
     .article-bar .community-actions + .atlas-name,
     .library-bar:has(.community-actions) > span {
@@ -235,20 +224,11 @@
     }
 }
 @media (max-width: 880px) {
-    .masthead.on-canvas:has(.community-actions) .nexus-brand {
-        display: none;
-    }
     .star-head:has(.community-actions) .view-actions {
         display: flex;
         flex-basis: 100%;
         justify-content: space-between;
         align-items: center;
-    }
-    .star-head:has(.community-actions) .star-brand .brand-full {
-        display: inline;
-    }
-    .star-head:has(.community-actions) .star-brand > span {
-        display: inline;
     }
     .library-bar:has(.community-actions) {
         flex-wrap: wrap;
@@ -325,25 +305,9 @@
     }
 }
 @media (max-width: 420px) {
-    .star-head:has(.community-actions) .star-brand .brand-full {
-        display: none;
-    }
-    .masthead.on-canvas:has(.community-actions) .galaxy-button {
-        font-size: 0;
-        gap: 0;
-    }
-    .masthead.on-canvas:has(.community-actions) .galaxy-button svg {
-        display: block;
-    }
     .paper-galaxy .star-head:has(.community-actions) .galaxy-views button {
         min-width: 31px;
         padding-inline: 3px;
-    }
-    .paper-galaxy .star-head:has(.community-actions) .galaxy-views button span {
-        display: none;
-    }
-    .paper-galaxy .star-head:has(.community-actions) .galaxy-views .map-icon {
-        display: block;
     }
     .masthead.on-canvas .community-actions.global,
     .star-head .community-actions.global {

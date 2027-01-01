@@ -2,6 +2,7 @@
 import { inject } from 'vue';
 import LeanReference from '../components/LeanReference.vue';
 import CommunityActions from '../components/CommunityActions.vue';
+import GalaxyLink from '../components/GalaxyLink.vue';
 import BriefActions from '../components/BriefActions.vue';
 import ConnectionList from '../components/ConnectionList.vue';
 import ExternalChecks from '../components/ExternalChecks.vue';
@@ -49,15 +50,17 @@ function reference( { paper, claim, section, code, numbering } ) {
 <template>
     <article class="comparison">
         <header>
-            <div>
+            <div class="comparison-title">
                 <h1 tabindex="-1">{{ page.title }}</h1>
-                <a v-if="galaxy" class="comparison-map" :href="galaxy">
-                    {{
-                        local ? 'View both buildings on ' + results[ 0 ].paper.id : 'Compare planets'
-                    }}
-                    in Galaxy
-                    <span aria-hidden="true">→</span>
-                </a>
+                <GalaxyLink
+                    v-if="galaxy"
+                    :href="galaxy"
+                    :label="
+                        local
+                            ? 'View both buildings on ' + results[ 0 ].paper.id + ' in Galaxy'
+                            : 'Compare planets in Galaxy'
+                    "
+                />
             </div>
             <BriefActions v-if="brief" :brief="brief" comparison />
         </header>
@@ -227,12 +230,10 @@ function reference( { paper, claim, section, code, numbering } ) {
 .comparison h1 {
     margin: 0;
 }
-.comparison-map {
-    display: inline-block;
-    margin-top: 5px;
-    padding-block: 5px;
-    font-size: 14px;
-    font-weight: 600;
+.comparison-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 .result-connection {
     display: flex;

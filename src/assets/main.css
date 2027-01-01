@@ -192,26 +192,21 @@ button:focus-visible {
 .nexus-brand {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    justify-content: center;
+    flex: none;
+    min-width: 40px;
     min-height: 44px;
-    color: #153c36;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    text-decoration: none;
-    white-space: nowrap;
+}
+
+.nexus-brand img,
+.atlas-name img {
+    color-scheme: light;
 }
 
 @media (max-width: 1320px) {
     .masthead.on-canvas {
         gap: 7px;
         padding-inline: 12px;
-    }
-}
-
-@media (max-width: 1230px) {
-    .nexus-brand {
-        display: none;
     }
 }
 
@@ -418,6 +413,12 @@ button:focus-visible {
     accent-color: var(--green);
 }
 
+@media (max-width: 1279px) {
+    .masthead .map-dimensions button {
+        padding-inline: 8px;
+    }
+}
+
 @media (max-width: 1080px) {
     .masthead.on-canvas {
         gap: 6px;
@@ -427,10 +428,6 @@ button:focus-visible {
     .masthead.on-canvas
         :is(.find-paper, .find-results, .theorem-matrix, .browse-groups, .read-all-papers) {
         gap: 6px;
-        padding-inline: 8px;
-    }
-
-    .masthead .map-dimensions button {
         padding-inline: 8px;
     }
 }
@@ -467,6 +464,11 @@ button:focus-visible {
         padding-inline: 6px;
     }
 
+    .nexus-brand {
+        min-width: 32px;
+        min-height: 36px;
+    }
+
     .masthead :is(.find-paper, .find-results:has(svg)),
     .masthead.on-canvas #help-trigger {
         width: 36px;
@@ -488,8 +490,7 @@ button:focus-visible {
     }
 
     .masthead .map-result-count,
-    .masthead .browse-groups svg,
-    .masthead .galaxy-button svg {
+    .masthead .browse-groups svg {
         display: none;
     }
 

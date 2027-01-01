@@ -467,8 +467,8 @@ const panelKey = computed( () => {
 const dialogTitle = computed(
     () =>
         ( {
-            directory: 'Search this galaxy',
-            guide: 'Galaxy guide',
+            directory: 'Search papers',
+            guide: 'Star map guide',
             path: 'Find a path',
             compare: 'Compare papers',
             experiment: 'Interior experiment',
@@ -844,13 +844,10 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
                 type="button"
                 class="star-brand"
                 aria-label="Nonlocal Nexus galaxy overview"
+                title="Nonlocal Nexus galaxy overview"
                 @click="visit( galaxyHome )"
             >
-                <MapIcon name="galaxy" />
-                <span>
-                    <span class="brand-full">Nonlocal</span>
-                    Nexus
-                </span>
+                <img src="/favicon.svg" width="32" height="32" alt="" />
             </button>
             <button
                 type="button"
@@ -911,11 +908,11 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
                     <button
                         type="button"
                         aria-label="Galaxy view"
+                        title="Galaxy view"
                         aria-pressed="true"
                         @click="visit( galaxyHome )"
                     >
                         <MapIcon name="galaxy" />
-                        <span>Galaxy</span>
                     </button>
                 </div>
             </div>
@@ -1007,7 +1004,14 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
                 >
                     <MapIcon name="back" />
                 </button>
-                <button type="button" @click="visit( galaxyHome )">Galaxy</button>
+                <button
+                    type="button"
+                    aria-label="Galaxy overview"
+                    title="Galaxy overview"
+                    @click="visit( galaxyHome )"
+                >
+                    <MapIcon name="galaxy" />
+                </button>
                 <template v-if="voyage">
                     <MapIcon name="next" />
                     <button type="button" @click="visit( flightPath )">

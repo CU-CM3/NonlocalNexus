@@ -1,5 +1,6 @@
 <script setup>
 import ContributionMatrix from './ContributionMatrix.vue';
+import GalaxyLink from './GalaxyLink.vue';
 import PaperMatches from './PaperMatches.vue';
 import CommunityActions from './CommunityActions.vue';
 import { paperGroupName } from '../paper-groups.js';
@@ -26,7 +27,11 @@ const selectedSection =
             <span>{{ paper.id }} · {{ group }}</span>
             {{ paper.year }} · {{ paper.tier === 'core' ? 'Core paper' : 'Related paper' }}
             <a v-if="prefix" :href="paperHref( paper.id )">Open paper</a>
-            <a v-else :href="galaxyHref( 'paper', paper.id )">View planet in Galaxy</a>
+            <GalaxyLink
+                v-else
+                :href="galaxyHref( 'paper', paper.id )"
+                label="View planet in Galaxy"
+            />
         </div>
         <h1 :id="prefix ? prefix + 'title' : undefined" tabindex="-1">{{ paper.title }}</h1>
         <p class="byline">{{ paper.authors.join( ' · ' ) }}</p>

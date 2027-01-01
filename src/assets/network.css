@@ -183,11 +183,9 @@
 
 .map-dimensions .galaxy-button {
     display: flex;
-    gap: 5px;
     align-items: center;
     justify-content: center;
     color: #214f73;
-    font-weight: 600;
 }
 
 .map-dimensions .galaxy-button:hover {

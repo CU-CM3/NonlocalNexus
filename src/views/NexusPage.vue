@@ -1,6 +1,7 @@
 <script setup>
 import { onActivated, ref } from 'vue';
 import ArticleBar from '../components/ArticleBar.vue';
+import GalaxyLink from '../components/GalaxyLink.vue';
 import CommunityActions from '../components/CommunityActions.vue';
 import PaperReader from './PaperReader.vue';
 import PaperArticle from './PaperArticle.vue';
@@ -164,10 +165,16 @@ onActivated( () => {
                     <div class="article-kicker">
                         <span :style="{ '--area-accent': type.color }">{{ type.label }}</span>
                         {{ importanceText( link ) }}
-                        <a :href="galaxyHref( 'link', link.id )">View link in Galaxy</a>
-                        <a :href="galaxyHref( 'pin', link.from, link.to )">
-                            Pin {{ link.from }} and {{ link.to }} in Galaxy
-                        </a>
+                        <GalaxyLink
+                            :href="galaxyHref( 'link', link.id )"
+                            label="View link in Galaxy"
+                        />
+                        <GalaxyLink
+                            :href="galaxyHref( 'pin', link.from, link.to )"
+                            :label="'Pin ' + link.from + ' and ' + link.to + ' in Galaxy'"
+                        >
+                            Pin {{ link.from }} and {{ link.to }}
+                        </GalaxyLink>
                     </div>
                     <h1 tabindex="-1">{{ page.title }}</h1>
                     <p v-if="!type.directed" class="link-explanation">{{ type.description }}</p>

@@ -14,6 +14,7 @@ import { comparisonHref, galaxyResultHref } from '../router/index.js';
 import { textTitle } from '../reading.js';
 import { downloadJson } from '../download.js';
 import SearchLink from '../components/SearchLink.vue';
+import GalaxyLink from '../components/GalaxyLink.vue';
 import PathDiagram from '../components/PathDiagram.vue';
 import PathSteps from '../components/PathSteps.vue';
 
@@ -166,7 +167,7 @@ function closeActions() {
         <header class="heading" @keydown.esc="closeActions">
             <h1 tabindex="-1">Result paths</h1>
             <template v-if="path">
-                <a
+                <GalaxyLink
                     class="galaxy-path"
                     :href="
                         galaxyResultHref(
@@ -177,18 +178,12 @@ function closeActions() {
                             path.stop,
                         )
                     "
-                    :aria-label="
+                    :label="
                         path.stop === undefined
                             ? 'View this path in Galaxy'
                             : 'View ' + path.nodes[ path.stop ].key + ' in Galaxy orbit'
                     "
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="7" />
-                        <ellipse cx="12" cy="12" rx="13" ry="3" transform="rotate(-36 12 12)" />
-                    </svg>
-                    Galaxy
-                </a>
+                />
                 <button
                     type="button"
                     class="toggle-actions"
@@ -387,7 +382,6 @@ function closeActions() {
     scroll-margin-block: calc(var(--bar-height) + 12px) 12px;
 }
 .heading,
-.galaxy-path,
 .path-actions,
 .path-actions a,
 .route-summary,
@@ -436,6 +430,8 @@ function closeActions() {
     background: #eef6f1;
 }
 .galaxy-path {
+    width: 42px;
+    padding: 0;
     background: var(--green);
     color: white;
     border-color: var(--green);
@@ -649,10 +645,6 @@ svg {
 @media (max-width: 370px) {
     .path-reader h1 {
         font-size: 25px;
-    }
-    .galaxy-path {
-        gap: 4px;
-        padding-inline: 7px;
     }
     .choices {
         gap: 5px;

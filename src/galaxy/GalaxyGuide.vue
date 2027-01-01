@@ -27,6 +27,7 @@ import {
 import BuildingIcon from './BuildingIcon.vue';
 import BuildingTypes from './BuildingTypes.vue';
 import MapIcon from './MapIcon.vue';
+import GalaxyIcon from '../components/GalaxyIcon.vue';
 
 const { atlas } = defineProps( { atlas: Object } );
 const emit = defineEmits( [ 'visit' ] );
@@ -597,7 +598,9 @@ function reveal( event ) {
                 <p>
                     Select Compare. Choose two papers, then select a building on each. You can
                     rotate the planets separately. Select Compare results to read both versions and
-                    their evidence. Select Galaxy in the reader to return.
+                    their evidence. Select
+                    <GalaxyIcon label="Galaxy" />
+                    in the reader to return.
                 </p>
                 <p>
                     Select Links to see the records that connect the papers. A record lists both
@@ -712,8 +715,8 @@ function reveal( event ) {
                 </summary>
                 <p>
                     Track the same papers on three maps. Select Play or move the slider. In 2D, each
-                    group shows a research area. In 3D, height shows the publication year. In
-                    Galaxy, earlier papers have inner orbits in each system. Select a planet to
+                    group shows a research area. In 3D, height shows the publication year. On the
+                    star map, earlier papers have inner orbits in each system. Select a planet to
                     change the focus paper. Select its label to open the surface.
                 </p>
                 <p>
@@ -734,8 +737,10 @@ function reveal( event ) {
                 </button>
                 <p>
                     At the bottom of a planet's surface panel, select 2D to center the paper on the
-                    map. Select 3D to inspect the paper by year. Select Galaxy to return to the same
-                    result. These buttons appear for papers in your map selection.
+                    map. Select 3D to inspect the paper by year. Select
+                    <GalaxyIcon label="Galaxy" />
+                    to return to the same result. These buttons appear for papers in your map
+                    selection.
                 </p>
                 <button
                     v-if="examples.center"

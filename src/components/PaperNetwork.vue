@@ -1,5 +1,6 @@
 <script setup>
 import CommunityActions from './CommunityActions.vue';
+import GalaxyIcon from './GalaxyIcon.vue';
 import {
     computed,
     nextTick,
@@ -728,8 +729,10 @@ onBeforeUnmount( () => canvas?.dispose() );
                     result in the matrix. Enter #T4 to see that code across the papers on this map.
                 </p>
                 <p>
-                    Select Galaxy for a 3D star map. Each star represents a research area. Select a
-                    planet to inspect a paper and its results.
+                    Select
+                    <GalaxyIcon label="Galaxy" />
+                    for a 3D star map. Each star represents a research area. Select a planet to
+                    inspect a paper and its results.
                 </p>
                 <p>
                     Nonlocal Nexus includes {{ data.papers.length }}
@@ -881,34 +884,11 @@ onBeforeUnmount( () => canvas?.dispose() );
                     :title="
                         returnTrip
                             ? 'Return to ' + returnTrip.id + ' in Galaxy'
-                            : 'Explore papers as planets in 3D'
+                            : 'Galaxy view · Explore papers as planets in 3D'
                     "
                     @click="emit( 'visit-galaxy', returnTrip?.href || galaxyHome )"
                 >
-                    <svg
-                        viewBox="0 0 24 24"
-                        width="20"
-                        height="20"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.6"
-                        aria-hidden="true"
-                    >
-                        <ellipse cx="12" cy="12" rx="11.5" ry="4.5" transform="rotate(-36 12 12)" />
-                        <path
-                            v-if="returnTrip"
-                            d="M2 4v6h6M2 10a10 10 0 0 1 18-2"
-                            stroke-width="2"
-                        />
-                        <path
-                            v-else
-                            d="m12 5 1.6 5.3L19 12l-5.4 1.7L12 19l-1.6-5.3L5 12l5.4-1.7Z"
-                            fill="currentColor"
-                            stroke="none"
-                        />
-                        <circle cx="6" cy="5" r="1" fill="currentColor" />
-                    </svg>
-                    <span>Galaxy</span>
+                    <GalaxyIcon :returning="!!returnTrip" />
                 </button>
             </div>
         </Teleport>

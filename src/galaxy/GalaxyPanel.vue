@@ -18,6 +18,7 @@ import {
 } from './location.js';
 import { alternateStop, resultGraph } from './resultPaths.js';
 import MapIcon from './MapIcon.vue';
+import GalaxyIcon from '../components/GalaxyIcon.vue';
 import SurfaceDetails from './SurfaceDetails.vue';
 import BuildingLocations from './BuildingLocations.vue';
 import RouteList from './RouteList.vue';
@@ -791,7 +792,11 @@ defineExpose( {
                             {{ space ? 'By year' : 'Paper map' }}
                         </button>
                     </div>
-                    <p class="subtle">Select Galaxy to return here.</p>
+                    <p class="subtle">
+                        Select
+                        <GalaxyIcon label="Galaxy" />
+                        to return here.
+                    </p>
                     <button
                         class="action secondary compare-maps"
                         type="button"

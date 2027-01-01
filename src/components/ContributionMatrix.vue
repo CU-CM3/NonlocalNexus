@@ -22,6 +22,7 @@ import { mountExperiment } from '../experiment.js';
 import { galaxyHref } from '../router/index.js';
 import SaveResult from './SaveResult.vue';
 import CommunityActions from './CommunityActions.vue';
+import GalaxyLink from './GalaxyLink.vue';
 import LeanStep from './LeanStep.vue';
 import { proofScopes, targetProof } from '../core.js';
 import VerificationKey from './VerificationKey.vue';
@@ -250,30 +251,31 @@ function mountDemo( element ) {
                     />
                     <div class="result-actions">
                         <SaveResult :row="{ claim: selected.claim, section }" />
-                        <a
-                            :href="
-                                matrixHref(
-                                    { claim: selected.claim, section },
-                                    undefined,
-                                    step?.selected,
-                                )
-                            "
-                        >
-                            Result matrix
-                        </a>
-                        <a v-if="paths" :href="paths.href">Result paths ({{ paths.count }})</a>
-                        <a
-                            :href="
-                                galaxyHref(
-                                    'paper',
-                                    selected.claim.paperId,
-                                    section,
-                                    selected.claim.id,
-                                )
-                            "
-                        >
-                            Galaxy
-                        </a>
+                        <div class="result-destinations">
+                            <a
+                                :href="
+                                    matrixHref(
+                                        { claim: selected.claim, section },
+                                        undefined,
+                                        step?.selected,
+                                    )
+                                "
+                            >
+                                Result matrix
+                            </a>
+                            <a v-if="paths" :href="paths.href">Result paths ({{ paths.count }})</a>
+                            <GalaxyLink
+                                label="View result in Galaxy"
+                                :href="
+                                    galaxyHref(
+                                        'paper',
+                                        selected.claim.paperId,
+                                        section,
+                                        selected.claim.id,
+                                    )
+                                "
+                            />
+                        </div>
                     </div>
                     <p class="confidence-reason" :data-status="selected.status">
                         <strong>{{ labels[ selected.status ] }}</strong>

@@ -1,4 +1,5 @@
 <script setup>
+import GalaxyIcon from '../components/GalaxyIcon.vue';
 defineProps( { name: String } );
 const icons = {
     measure:
@@ -44,7 +45,9 @@ const icons = {
 </script>
 
 <template>
+    <GalaxyIcon v-if="name === 'galaxy'" class="map-icon" />
     <svg
+        v-else
         class="map-icon"
         viewBox="0 0 24 24"
         width="19"
@@ -56,12 +59,6 @@ const icons = {
         stroke-linejoin="round"
         aria-hidden="true"
     >
-        <template v-if="name === 'galaxy'">
-            <ellipse cx="12" cy="12" rx="12" ry="4.2" transform="rotate(-37 12 12)" />
-            <path :d="icons.star" transform="translate(4 4) scale(.667)" fill="currentColor" />
-            <circle cx="5.1" cy="4.9" r="1.3" stroke="none" fill="currentColor" />
-            <circle cx="18.9" cy="19.1" r="1.3" stroke="none" fill="currentColor" />
-        </template>
-        <path v-else :d="icons[ name ]" />
+        <path :d="icons[ name ]" />
     </svg>
 </template>

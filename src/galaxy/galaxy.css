@@ -188,18 +188,8 @@
 }
 .star-head .star-brand {
     margin-right: auto;
-    padding-left: 0;
-    gap: 10px;
-    font:
-        600 19px/1.3 system-ui,
-        sans-serif;
-    letter-spacing: -0.03em;
-}
-.star-brand .map-icon {
-    width: 35px;
-    height: 35px;
-    color: var(--star-accent);
-    stroke-width: 1.2px;
+    min-width: 40px;
+    padding: 0;
 }
 .star-head .star-path,
 .star-head .theorem-matrix,
@@ -551,6 +541,8 @@
 }
 .galaxy-trail button:nth-child(2) {
     flex: none;
+    display: inline-flex;
+    min-width: 34px;
 }
 .galaxy-trail button:not(.icon-button):last-child {
     min-width: 34px;
@@ -925,9 +917,6 @@
     .star-path span {
         display: none;
     }
-    .star-head .star-brand {
-        font-size: 17px;
-    }
     .galaxy-views button {
         padding-inline: 9px;
     }
@@ -976,15 +965,6 @@
     }
     .star-heading {
         min-height: 42px;
-    }
-    .star-head .star-brand {
-        gap: 6px;
-        font-size: 15px;
-        padding-right: 0;
-    }
-    .star-brand .map-icon {
-        width: 27px;
-        height: 27px;
     }
     .galaxy-views button,
     .star-tools button {
@@ -1058,9 +1038,6 @@
         gap: 0;
         padding-inline: 10px;
     }
-    .star-head .star-brand {
-        font-size: 14px;
-    }
 }
 @media (max-width: 680px) {
     .star-tools.with-timeline {
@@ -1081,20 +1058,7 @@
         display: none;
     }
 }
-@media (max-width: 560px) {
-    .star-brand .brand-full {
-        display: none;
-    }
-}
-@media (max-width: 430px) {
-    .star-head .star-brand > span {
-        display: none;
-    }
-}
 @media (max-width: 380px) {
-    .galaxy-views .map-icon {
-        display: none;
-    }
     .galaxy-views button {
         min-width: 32px;
         padding-inline: 4px;
@@ -1106,12 +1070,6 @@
 @media (max-width: 355px) {
     .star-head :is(.star-search, .theorem-matrix, .star-path, .star-compare, .icon-button) {
         width: 32px;
-    }
-    .galaxy-views button span {
-        display: none;
-    }
-    .galaxy-views .map-icon {
-        display: block;
     }
 }
 @media (max-height: 530px) {
@@ -1152,10 +1110,6 @@
 @media (max-height: 356px) {
     .star-head {
         padding-block: max(1px, env(safe-area-inset-top)) 1px;
-    }
-    .star-brand .map-icon {
-        width: 26px;
-        height: 26px;
     }
     .star-heading .icon-button,
     .star-head .icon-button,

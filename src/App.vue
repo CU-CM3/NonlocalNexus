@@ -21,6 +21,7 @@ import {
 import { countResultsByPaper, findResults, indexResults, resultRowsKey } from './result-search.js';
 import { provideCommunity } from './participation.js';
 import CommunityActions from './components/CommunityActions.vue';
+import GalaxyIcon from './components/GalaxyIcon.vue';
 import CommunityDialog from './components/CommunityDialog.vue';
 import { matchesAddress } from './catalog.js';
 import { createPacketSelection, packetKey } from './packet-selection.js';
@@ -55,6 +56,9 @@ const mode = ref( 'reading' );
 const searches = reactive( { results: { ...emptyFilters }, discovery: { ...emptyFilters } } );
 const matrix = shallowRef( null );
 const resultOrigin = ref( '' );
+const searchOrigin = computed( () =>
+    mode.value === 'results' && resultOrigin.value ? resultOrigin.value : 'Paper map',
+);
 function searchAddress( destination ) {
     return searchHref( destination, searches[ destination ], matrix.value );
 }
@@ -605,9 +609,14 @@ onBeforeUnmount( () => {
         class="masthead"
         :class="{ 'on-canvas': mode === 'reading' }"
     >
-        <a v-if="mode === 'reading'" class="nexus-brand" href="./" aria-label="Nonlocal Nexus home">
+        <a
+            v-if="mode === 'reading'"
+            class="nexus-brand"
+            href="./"
+            aria-label="Nonlocal Nexus home"
+            title="Nonlocal Nexus home"
+        >
             <img src="/favicon.svg" width="32" height="32" alt="" />
-            {{ data.title }}
         </a>
         <button
             v-if="mode === 'reading' && !mappedResults && data.papers.length"
@@ -714,9 +723,13 @@ onBeforeUnmount( () => {
             id="back-to-map"
             data-mode="reading"
             :hidden="mode === 'reading'"
+            :aria-label="searchOrigin === 'Galaxy' ? 'Back to Galaxy' : undefined"
+            :title="searchOrigin === 'Galaxy' ? 'Back to Galaxy' : undefined"
             @click="leaveSearch"
         >
-            ← {{ mode === 'results' && resultOrigin ? resultOrigin : 'Paper map' }}
+            ←
+            <GalaxyIcon v-if="searchOrigin === 'Galaxy'" />
+            <template v-else>{{ searchOrigin }}</template>
         </button>
         <button
             type="button"
@@ -809,9 +822,9 @@ onBeforeUnmount( () => {
                     quotes to search the text. Expand a match to see each term in context.
                 </p>
                 <p>
-                    Theorem matrix opens all theory results directly from 2D, 3D or Galaxy. The
-                    matrix groups results by area and paper. T means theory. N means numerical work.
-                    Use the arrow keys to select a result. Show on map highlights matching papers.
+                    Theorem matrix opens all theory results from any map view. The matrix groups
+                    results by area and paper. T means theory. N means numerical work. Use the arrow
+                    keys to select a result. Show on map highlights matching papers.
                 </p>
                 <h3>Follow connections</h3>
                 <p>
@@ -821,8 +834,10 @@ onBeforeUnmount( () => {
                 </p>
                 <p>
                     Open Result paths to find the shortest routes across the full collection. Read
-                    the source for each step or select Galaxy to see the planets. Each assessment
-                    applies to one result version. External checks apply to the paper.
+                    the source for each step or select
+                    <GalaxyIcon label="Galaxy" />
+                    to see the planets. Each assessment applies to one result version. External
+                    checks apply to the paper.
                 </p>
                 <h3>Compare and save</h3>
                 <p>

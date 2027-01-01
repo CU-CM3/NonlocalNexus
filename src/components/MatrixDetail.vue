@@ -16,6 +16,7 @@ import { paperGroupName } from '../paper-groups.js';
 import { rich, textTitle } from '../reading.js';
 import ResultNotes from '../galaxy/ResultNotes.vue';
 import MatchEvidence from './MatchEvidence.vue';
+import GalaxyLink from './GalaxyLink.vue';
 import SaveResult from './SaveResult.vue';
 import LeanStep from './LeanStep.vue';
 import { marks, numericalDetailMark } from '../verification.js';
@@ -107,16 +108,11 @@ for ( const { key, links } of row.related || [] ) {
             >
                 Read result
             </a>
-            <a
+            <GalaxyLink
+                label="View result in Galaxy"
                 :href="galaxyHref( 'paper', paper.id, section, claim.id )"
                 @click="emit( 'open', $event )"
-            >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="7" />
-                    <ellipse cx="12" cy="12" rx="13" ry="3" transform="rotate(-36 12 12)" />
-                </svg>
-                Galaxy
-            </a>
+            />
             <button type="button" :aria-pressed="!!selected" @click="emit( 'compare', row, $event )">
                 {{ selected ? 'Remove' : 'Compare' }}
             </button>
@@ -194,14 +190,14 @@ for ( const { key, links } of row.related || [] ) {
                 </a>
             </p>
             <div v-for="[ id, targets ] in groups" :key="id" class="named-group">
-                <a
+                <GalaxyLink
                     class="pair"
+                    :label="'Pin ' + paper.id + ' and ' + id + ' in Galaxy'"
                     :href="galaxyHref( 'pin', paper.id, id )"
                     @click="emit( 'open', $event )"
                 >
-                    Pin {{ paper.id }} and {{ id }} in Galaxy
-                    <span aria-hidden="true">→</span>
-                </a>
+                    Pin {{ paper.id }} and {{ id }}
+                </GalaxyLink>
                 <div v-for="{ key, other, links } in targets" :key="key" class="named-result">
                     <button
                         v-if="visible.has( key )"
@@ -217,13 +213,11 @@ for ( const { key, links } of row.related || [] ) {
                         <small>Filtered out</small>
                     </span>
                     <div class="partner-actions">
-                        <a
+                        <GalaxyLink
                             :href="galaxyResultHref( 'linked', row, other )"
-                            :aria-label="'Show the link to ' + id + ' ' + other.code + ' in Galaxy'"
+                            :label="'Show the link to ' + id + ' ' + other.code + ' in Galaxy'"
                             @click="emit( 'open', $event )"
-                        >
-                            Galaxy
-                        </a>
+                        />
                         <a
                             :href="comparisonHref( row, other )"
                             :aria-label="'Compare with ' + id + ' ' + other.code"
@@ -357,13 +351,6 @@ h3 {
     border: 1px solid #c6d6cd;
     color: var(--green);
 }
-.matrix-actions svg {
-    width: 18px;
-    height: 18px;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    fill: none;
-}
 .matrix-actions :deep(.save-to-packet) {
     width: 100%;
     height: 100%;
@@ -463,6 +450,7 @@ h4 {
 }
 .partner-actions {
     display: flex;
+    align-items: center;
     gap: 14px;
 }
 .partner-actions a {

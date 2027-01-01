@@ -42,6 +42,7 @@ const stops = [
     {
         at: 200,
         label: 'Galaxy',
+        icon: 'galaxy',
         meaning: 'Orbits',
         note: 'Earlier papers have inner orbits around the same star.',
     },
@@ -156,10 +157,12 @@ defineExpose( { dismiss: close, focus, remember, pause, revisit: () => seek( map
                         type="button"
                         :data-map-control="stop.label"
                         :aria-label="stop.label + ' · ' + stop.meaning"
+                        :title="stop.icon ? stop.label + ' · ' + stop.meaning : undefined"
                         :aria-pressed="current === stop"
                         @click="jump( stop.at )"
                     >
-                        {{ stop.label }}
+                        <MapIcon v-if="stop.icon" :name="stop.icon" />
+                        <template v-else>{{ stop.label }}</template>
                         <span>{{ stop.meaning }}</span>
                     </button>
                 </div>

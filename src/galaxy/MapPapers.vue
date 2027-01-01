@@ -4,6 +4,7 @@ import { relationTypes } from '../paper-relations.js';
 import { countLabel, lanes } from './atlas.js';
 import { comparePath, planetPath, routePath } from './location.js';
 import MapIcon from './MapIcon.vue';
+import GalaxyIcon from '../components/GalaxyIcon.vue';
 import PlanetPortrait from './PlanetPortrait.vue';
 import { buildingCounts } from './planetSizes.js';
 
@@ -178,7 +179,11 @@ const difference = computed( () => {
                     <MapIcon name="open" />
                 </button>
             </div>
-            <p class="subtle">Select Galaxy to return to this comparison.</p>
+            <p class="subtle">
+                Select
+                <GalaxyIcon label="Galaxy" />
+                to return to this comparison.
+            </p>
         </template>
         <p class="subtle">
             Each star represents a research area. The orbits follow publication order within that
