@@ -55,7 +55,17 @@
     "steps": [
       "B8-t4-1@1",
       "B8-t4-1@2"
-    ]
+    ],
+    "full": {
+      "B8-t4-1@2": {
+        "name": "NonLocalLib.Application.B8.Jump.sign_alternative",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "The theorem tests both half-line integrals, solves the negative form on every interval, supplies a finite-energy positive-sign obstruction at every order, and gives the explicit pulse for orders above one half. Strong is the H¹ path with essentially bounded graph components. Dissipative and PositivePath give the two weak laws. The companion signs verifies the row sign of (4.4).",
+        "source": "d4339d6de7c8a652ffccae4a5fa3275a989845862797036855f26639d04401fb",
+        "proof": "b5068fd117e5f46be7791719e1966af45a7c650e730803e14b544e43c7567f33",
+        "target": "52ff24ab6602543e35fc968bef8b4e6c200a078c1ea7202e353aa75511a39bf2"
+      }
+    }
   },
   "C10": {
     "year": 2019,
@@ -702,6 +712,22 @@
         "revision": "3dbea4f0eee4cc5199cbb6991a95c88cb969e4f9",
         "proof": "b99c86aab4d0b3e4c7a1f9ba82edf39ec206ed87f82e33a022b891c6a7ede137",
         "correspondence": "In every positive dimension with sp > n we estimate the translated scalar Riesz kernel in the dual exponent by two local power integrals and a far-field derivative estimate. The representation of a compact smooth function by the actual reconstructed source gives the exponent s - n/p. For a general Bessel convolution, a single approximating subsequence converges on a common set of full measure. The bound passes to all pairs in that set, then uniform continuity gives a continuous representative and the inequality at every pair of points, as appropriate for an Lp class. No embedding statement is assumed."
+      },
+      "C9-t1-17@2": {
+        "name": "NonLocalLib.Application.C9.Direct.minimum_and_exterior",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "The positive component quantifies over every bounded open set, measurable convex density of two-sided p-growth, admitted force, and Bessel datum. The winner predicate compares against every graph competitor with those exterior values. The second component gives a specific open exterior domain with a valid dual force and arbitrarily low energies. The same conjunction includes Escape.BrokenMinimum from Escape.both, giving smooth compactly supported witnesses for every proposed lower bound.",
+        "source": "d884b2997a58b61c57745dc53440764faa1f94f9a99571cef348e0774a9e7b03",
+        "proof": "4a1d8081d3f7dea3cdc4454531ade809001a7eea3e129c90bdefb6e0b369fea2",
+        "target": "b20caf9043d6136eed622c39873dc76b74218de0f83123d130e2366fd13f4644"
+      },
+      "C9-t1-18@2": {
+        "name": "NonLocalLib.Application.C9.Direct.equation_and_exterior",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "The bounded-domain component supplies the minimizing graph, the identity and integrability for every homogeneous graph variation, and the physical smooth test identity. The exterior component verifies differentiability and the growth equality for the power law and rules out every finite-energy graph even at the level of the smooth tests.",
+        "source": "d884b2997a58b61c57745dc53440764faa1f94f9a99571cef348e0774a9e7b03",
+        "proof": "5c804a4cc72818e2b5dbb3acee0e993789fb9792b5c290d89e7bed7ffe6eec46",
+        "target": "f10135c49ab64dc5f9b99afaf62ffc034e0c1ded0c499472011e5c163415fde0"
       }
     }
   },
@@ -1362,6 +1388,14 @@
         "revision": "bba293226761a6bf56d106f26af2c64f1ac3f85c",
         "proof": "03e904a542e3e238c4ce56c78d701168706b4132104053a34be4bcccd3d5924e",
         "correspondence": "Theorem 7.2, published PDF p. 31. We use the bounded Lipschitz setting of §7 (p. 28), with boundary charts expressed by a Lipschitz bound on heights over orthogonal projections. H uses the whole-space Gagliardo energy (81)–(87) in increment coordinates and restrictions modulo a.e. equality. Approximable tests the infimum over all extensions in (103)–(105). Through s = 1/2, averages of thin layers, mollification and truncation give compact interior tests. For s > 1/2 a dyadic estimate bounds the error from below for the constant one, for every test and every extension. Both directions hold in every positive dimension."
+      },
+      "E8-t2-2@2": {
+        "name": "NonLocalLib.Application.E8.Pulse.noncompact",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Allowed verifies the general hypotheses on arsinh. Realizes constructs the actual energy Hilbert space for every positive normalization. Failure contains dense strong existence, the unique strongly continuous contraction extension and escape from each compact set by unit pulses at every positive time. Solution.test proves the integrated equation in the energy pairing. The results concern general laws, with no assertion about compactness for powers above one.",
+        "source": "5839b14d0dec1ae8eb38a8fa5c035739b4971066d2b645fdf73545b17cec6ae6",
+        "proof": "ec6c1cd97980b3e6040f354564cd04f0d4d352b2a0b1e5fd51320c28b7b65eb2",
+        "target": "893c984f438123a8072c1e84bb5f6b500bf1b5fee6154440e58e3b76696b0661"
       }
     }
   },
@@ -2133,6 +2167,30 @@
         "source": "7b7291d5d8d0f367349f2923b39c8510ecd968b0d32ef10c998a4d5029f5ea62",
         "proof": "be32ef6fdc1eeaa9a3ecd379ee2a1d10da539cddbdef5c0a84f6bab8c6e3f111",
         "target": "614abbed0447d665bc765145faedcb1fa384acd0a06a4ebfb02c8af88197feea"
+      },
+      "G7-t1@2": {
+        "name": "NonLocalLib.Application.G7.Endpoint.endpoint_limit",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Allowed includes the cubic kernel, its smoothness, the strict peak, distinct labels and an explicit admissible sequence. The law iid uses uniform Haar volume on the unit circle. UniformHalf requires eventual injectivity, paths, unique solvability of Calder.Solves in dimension one and uniform attraction. Fails is simultaneous over all functions continuous at the zero label with its prescribed trace.",
+        "source": "7b7291d5d8d0f367349f2923b39c8510ecd968b0d32ef10c998a4d5029f5ea62",
+        "proof": "de4eb416f1b953f5aae4edc71ea44493ac0b60b4b9a70b0e1109c8ee590e442c",
+        "target": "8183d7a0bd82c46855d97f14b7b224068713bf39bc76e508061fa1d90a76f12d"
+      },
+      "G7-t2@2": {
+        "name": "NonLocalLib.Application.G7.Endpoint.endpoint_holder",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "The actual equation and metric are those of endpoint_limit. Estimate is quantified over every vertex pair. The set could includes every sample without uniqueness plus all samples admitting a solution obeying (23). Chance uses its finite-product outer probability. The theorem supplies eventual pathwise violations, the finite-sample bound, both limits and eventual strict reversal.",
+        "source": "7b7291d5d8d0f367349f2923b39c8510ecd968b0d32ef10c998a4d5029f5ea62",
+        "proof": "c53f7d0d9417c4d5ea0bfd892412251fbb0cec9c1246fce055b6f6515d71d936",
+        "target": "99b72b69b11f2a288ada403f22c352d397a9b3539d286e06fe918376ee9c744d"
+      },
+      "G7-t8@2": {
+        "name": "NonLocalLib.Application.G7.Flux.graph_expansion",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "The sampled term is Increment.operator from (66). Lift uses actual metric distance and the chart values. The integral identity supplies the single-weight moment, coordinate divergence, exact fixed sum and an error coefficient bounded explicitly by weightedLoss times radial mass for all sample counts. The independent proofs Endpoint.incompatible and Endpoint.no_cubic_bound verify the sign obstruction on the iid circle, all three derivative bounds and the failure of (69).",
+        "source": "7b7291d5d8d0f367349f2923b39c8510ecd968b0d32ef10c998a4d5029f5ea62",
+        "proof": "79ac22efb3993ac07350b59c3cead6c03dc1b62de6fe7ea61dfbb08cda8a3226",
+        "target": "f50312b8e376cada83f6fb7dc1bce02a7c1f1439d0b350c910ae4b46dc5edc5a"
       }
     },
     "checkedSteps": {
@@ -2768,7 +2826,33 @@
       "M10-t2-3@1",
       "M10-t2-4@1",
       "M10-t2-4@2"
-    ]
+    ],
+    "full": {
+      "M10-t2-1@2": {
+        "name": "NonLocalLib.Application.M10.Flow.phase_and_triple",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Theorem 2.1, uniqueness clause under hypotheses (H1)–(H4) and (2.15). Setting and Normal give the exact absolute-value example and a normalized radial family on each of the two tori. Solution enforces Definition 1 in both representations. Classification proves phase and gradient uniqueness, the nonzero-mean criterion and both directions of the zero-data description. Two verifies the data conditions and gives distinct triples for each radius. No stability or general existence claim is included.",
+        "source": "77d3a3f93ce22cd54664482863df466ee732f3731d68cbbc1de5787e7bfc441f",
+        "proof": "b3d2d06b3aa6dacaaebde3d2282d03823c46e079e9d83b2b9375737f28ccfeef",
+        "target": "b4e47dadb3976554156794013d704e6cfc3ede0de8f70de66bdb2f800928e9da"
+      },
+      "M10-t2-2@2": {
+        "name": "NonLocalLib.Application.M10.Flow.local_branches",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Theorem 2.2 under the stated data alone. Data proves (2.15)–(2.18) and positive-radius uniqueness. PhaseConvergence proves uniform and Bochner convergence for the actual spatial fields. Branches constructs both Definition 2 limits and a subsequence for each null sequence. Identified and NoWeak give the L² dual tests on the Sobolev graph and on the selection space. SignCriterion gives the exact criterion for nonzero constant states.",
+        "source": "77d3a3f93ce22cd54664482863df466ee732f3731d68cbbc1de5787e7bfc441f",
+        "proof": "b238ef950a171fdab829d62d6b5967a44624f9a44c01462579b7f4a761717e0b",
+        "target": "30f953a30d03da0cce236114a19ff3831f891b18d48f88d8b0031895d7efb780"
+      },
+      "M10-t2-4@2": {
+        "name": "NonLocalLib.Application.M10.Flow.regular_branches",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Theorem 2.4, including (2.19)–(2.23). NoDrift checks the extra velocity conditions. EveryPotential includes existence, all L² selections, pointwise bond action and the uniform bound. Strong and Identified give zero higher derivatives and the actual Bochner representatives. NoStronger excludes the two weak-star and one weak full-family limits using the indicated tests. The local branches persist.",
+        "source": "77d3a3f93ce22cd54664482863df466ee732f3731d68cbbc1de5787e7bfc441f",
+        "proof": "54fdf4b1871fe2a0d47f397b3e5cbaf7a94c7f72dacd2d899c5313724f3912cb",
+        "target": "7213345131bcce0158fcae1b2a687771c0cc3155d6e6cb3c37c8bf17b6c6ca4d"
+      }
+    }
   },
   "M11": {
     "year": 2021,
@@ -2782,7 +2866,25 @@
       "M11-t3-2@2",
       "M11-t3-3@1",
       "M11-t3-3@2"
-    ]
+    ],
+    "full": {
+      "M11-t3-2@2": {
+        "name": "NonLocalLib.Application.M11.Stability.load_spaces",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Theorem 3.2, stability and uniqueness clauses. Estimate supplies the corrected two-time comparison and the equal-data conclusions. Poincare.flux constructs a representing gradient functional and Driven.growth retains the energy. Obstruction and dual_obstruction construct the fixed normalized family, the two (3.9)–(3.16) solutions and a strict violation of the necessary terminal inequality for each positive multiplier. The dual unit ball uses the distributional gradient on the actual domain. General existence is outside this version.",
+        "source": "6aac3e5226c84e409406043fb99d4a7f357d0021f11c8001f3785867ad145d18",
+        "proof": "5eed9071082c41e15c45f16ce2c0ef166eebebf6222530ddf707151b9145868f",
+        "target": "46c1a4e4d3cb096524dbe86dd6e33a31b3abef108d85605edfd2c6a2df979219"
+      },
+      "M11-t3-3@2": {
+        "name": "NonLocalLib.Application.M11.Limit.neumann_branches",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Theorem 3.3, full-family versus extracted limits. Setup constructs the even kernels of (2.1). Data and the stationary solutions check the initial bounds, both operators, load and Neumann conditions of (3.1)–(3.20). LocalUnique and NonlocalUnique compare general trajectories in the weak formulation for the specified law. Determined fixes the positive-radius triples. Phase, Branches and Failure prove the phase limit, subsequences and failure of all stated full-family auxiliary weak limits. Both viscosity regimes are included.",
+        "source": "6aac3e5226c84e409406043fb99d4a7f357d0021f11c8001f3785867ad145d18",
+        "proof": "16dfab59cbe52a1d930a65ec47155d998bb26f75bc88a59dc03b5cf164600736",
+        "target": "851e484a116afc3bd0aad90bf9b4bf54977811551fc90c4148f2bff8199588e3"
+      }
+    }
   },
   "M5": {
     "year": 2009,
@@ -4303,6 +4405,30 @@
         "source": "b657af211321ce88d065945cd95b2b579dbaf825f592c3bf39522e4fdbff66f4",
         "proof": "18b9dcff76471bc41474206f1817a9a6d5553322d4d31bd9eb3c55942735ad64",
         "target": "46b8624110ab21fa07790687810da06f87b7287d40afb0e717d64c25d2d252c9"
+      },
+      "P2-result-1@2": {
+        "name": "NonLocalLib.Application.P2.Constitutive.neighborhood_laws",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Definitions 8.1–8.2, (36)–(44), (81)–(85), (100)–(105). OrdinaryResponse proves the L² vector and length derivatives for the same energy, identifies the scalar and vector forces and bounds the image of every bounded state set. Realizes includes almost-everywhere representative independence, classical boundedness, fine tagged sums and work pairing. AngularResponse and Collective are separate examples with an energy-based opposite-bond law, zero net local moment and explicit injective deformations. The two responses differ on an open positive-volume set of unchanged bonds. The earlier fixed-pair model remains separate.",
+        "source": "b657af211321ce88d065945cd95b2b579dbaf825f592c3bf39522e4fdbff66f4",
+        "proof": "2dbcc55d3146303074593a318d12caa4b27541027d514f5cc84d4a47a9f3ae42",
+        "target": "f24f8fa191ed239da76334e682d908c72e03b8d4f5ff229b11dfe3294ed8aae1"
+      },
+      "P2-result-2@2": {
+        "name": "NonLocalLib.Application.P2.Body.momentum_law",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Proposition 7.1, (28)–(33). Instantaneous is (31) for arbitrary integrable incident forces. ImpulseLaw derives space-time integrability of the acceleration density from ForceHistory, reconstructs the integrable slices of momentum, and gives the exact derivative criterion including endpoints. Slab.exceptional_rate proves a prescribed-time obstruction on a bounded three-dimensional body with the same assumptions and a zero elastic force. The obstruction concerns only the added derivative interpretation.",
+        "source": "b657af211321ce88d065945cd95b2b579dbaf825f592c3bf39522e4fdbff66f4",
+        "proof": "47a248e23b734dc3b65252a51967aabf0cf98668b942b07900fb7e58cb01f1d5",
+        "target": "888bf16094b2ea0a343c2a89f3fb1ab757a631235fc5160f3fc5defa7065b04c"
+      },
+      "P2-result-4@2": {
+        "name": "NonLocalLib.Application.P2.Energy.external_work",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Proposition 10.1, (61)–(68). Path.Regular specifies the positive-time and spatial hypotheses. WorkCriterion derives the strong L² position derivative, the total energy derivative, the exact right trace and the two equivalent conditions for (63). The proof uses the force law on actual bond differences. The accompanying positive_gap verifies an injective three-dimensional path in the same class, with continuous total power and an explicit initial energy discrepancy. It distinguishes slice regularity from the stronger assumptions in the earlier conditional calculation.",
+        "source": "b657af211321ce88d065945cd95b2b579dbaf825f592c3bf39522e4fdbff66f4",
+        "proof": "ca45dd4b41b027f6808fc7baaae519fde5c99f30303830e86224b4273c362817",
+        "target": "92acf1fdf56b38b10cb95d59585605061112dc80bfb8b64ebb2ef0c98f535f26"
       }
     }
   },
@@ -4437,6 +4563,22 @@
         "source": "7c23f9875bbbe1525b1fb206bb8e4cfc0df5bbeb326542ef58c3a743cd87aebd",
         "proof": "a802f7290b43bb1272b72d443daa2d2eca8866db46cf71bf03e49e4871ab3ba9",
         "target": "9f15ce1e2ed78c0fa0152762429a3a379012a2f741ead5120ff67078c6425075"
+      },
+      "P4-result-1@2": {
+        "name": "NonLocalLib.Application.P4.Body.volume_equilibrium",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Published pp. 197–206. The original two squares in (9) integrate to half the bilinear form (18). Variation of (11) represents (12) on L² with both endpoint forces and precisely the rigid kernel. FixedLaw and FreeLaw give (16), (23), (24), minimization, the trace and quotient estimates and the force and moment criterion. The revised scope specifies the interior anchor, measurable volume data, uniform row bound and dual finiteness. Square-integrable loads are covered. It excludes mixed data, dynamics and the local limit.",
+        "source": "7c23f9875bbbe1525b1fb206bb8e4cfc0df5bbeb326542ef58c3a743cd87aebd",
+        "proof": "2911949004f6fdbd381e44f68f64877e2f590754094b691738074c81e511866e",
+        "target": "0a95aa7a71d223843e312857495ac81164118bb5c5e3dc8c3054de02d9be84f9"
+      },
+      "P4-result-2@2": {
+        "name": "NonLocalLib.Application.P4.Navier.navier_limit",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Published Theorem 1, (7)–(13) and (18). Identification proves the normalization, finiteness, unique representation by the negative bond and dilatation form, and its Schwartz action. Convergence gives three L² limits of the order-minus-one Bessel potentials, including the published separate terms. The local operators are actual distributional derivatives. Every H¹ vector has unique coordinates. The last clause includes moving data under strong convergence. A separate theorem, influence_horizons, provides normalized tents. Boundary problems and solution convergence are outside this statement.",
+        "source": "7c23f9875bbbe1525b1fb206bb8e4cfc0df5bbeb326542ef58c3a743cd87aebd",
+        "proof": "70173aa384a8d5069205912b7efebea69bface0ce5b98e75c30ead0dfc8dadc7",
+        "target": "0ce6a805109446788505e0e830d031995d787ec72ef7c43764b7d2fe0f021be9"
       }
     }
   },
@@ -5266,6 +5408,22 @@
         "models": [
           "NonLocalLib.Application.G8Energy.almost_sure"
         ]
+      },
+      "G8-t4-1@2": {
+        "name": "NonLocalLib.Application.G8.PowerBarrier.label_estimates",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "The two clauses of label_estimates give (60) for the symmetric equation with weight equal to the cap on the labels. Off the labels, nonnegativity makes the conversion to an extended nonnegative real exact before truncation. Regular covers bounded or vertex-unique solutions and the existence of a bounded solution. Every includes existence, uniqueness on the graph and the estimate for all solutions under the connected Lipschitz hypotheses. Both probability bounds are simultaneous in the cap and all vertices.",
+        "source": "0093ab40a5a062d1c18644e883ed68ec6562d95800aa89e50d2e0fcb4ea27f10",
+        "proof": "72676850f678ed1121f2878716b72e076b151f4e0704cce75170e63ef7b4ea26",
+        "target": "02e98f8fb9e5556b51791db84cecd03706e56ba35e4977c0b73649f3496ed32e"
+      },
+      "G8-t4-5@2": {
+        "name": "NonLocalLib.Application.G8.Debias.interior_consistency",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Debias.graph uses the coefficient of (16). The continuum term is defined by differentiating the actual weighted flux. The single event works for all centers, weights and tests with local derivative bounds. Rim.boundary_failure gives the independent smooth disk obstruction, including the actual sampling probability, the label distances, (11) and the limiting probability required by (66).",
+        "source": "0093ab40a5a062d1c18644e883ed68ec6562d95800aa89e50d2e0fcb4ea27f10",
+        "proof": "8d807759d6144d1ee64eb5d6c4278d0a0ae6f7b83804b3f742d2d285291a327e",
+        "target": "3677577f8d989df8d5aa749dbb51c37c09c166891e15e6ddc2cce6e6384f9f5b"
       }
     },
     "checkedSteps": {
@@ -5601,6 +5759,46 @@
         "models": [
           "NonLocalLib.Application.A7Profiles.fractional"
         ]
+      },
+      "A7-t1@2": {
+        "name": "NonLocalLib.Application.A7.Fifth.coefficient_test",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Theorem 1, all three clauses. The comparison uses the matched heat flow, the estimate holds at every positive time, and the uniform residual is calculated for every proposed coefficient. The signed profile and the norm criterion are reused with the actual mild orbit. The peak, quantitative residual and global bound are established here. The supplementary residual_two verifies the Gaussian expansion, admissibility of the negative datum, the unit peak and the limiting residual of two.",
+        "source": "7b16d0e9bf907953b6253d72efd6ed8d0e7acb70238cf53feefc4882ec575caa",
+        "proof": "d2dfea4a6cd490068990836ed0b1c01f043d0a5221b935ee90800fec4043d218",
+        "target": "63a710030f831e02c483a2d78f900d9b4f20ecd87ab0acab2ae98a04be07faac"
+      },
+      "A7-t2@2": {
+        "name": "NonLocalLib.Application.A7.Fifth.exterior_law",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Theorem 2, with the full projection in (7). Exterior gives the actual zero-extension generator. FirstLevel uses the full-space Rayleigh quotient and the integral eigen-equation. Lifted, ZeroProfile and UniformProfile give existence, uniqueness, both decay norms, continuous representatives and every-point convergence. The simple case supplies the coefficient and its positivity. Shell.independent proves the compact radial example, verifies the quadratic angular-frequency expansion and rules out a datum-independent common profile.",
+        "source": "7b16d0e9bf907953b6253d72efd6ed8d0e7acb70238cf53feefc4882ec575caa",
+        "proof": "a2f5cfc3d9bbb8b782335cc22455d31d0db72902dc3a9a75323c028f20a9ee8a",
+        "target": "d7e6efa9b2e33efe6b7aaa353d0b701e3e1844a46dcf67d7c8600ae425234a18"
+      },
+      "A7-t3@2": {
+        "name": "NonLocalLib.Application.A7.Fifth.neumann_law",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Theorem 3. Neumann and MassLaw give the physical generator, uniqueness and conservation. Lifted identifies the square trajectory with every mild solution from the same datum. CenteredLaw uses the quotient in (9) and the integral equation for the projected mode. ProfileFlow.Asymptotics supplies the time envelope, uniform first-order expansion, exact essential height limit and uniform convergence with a strictly positive excess. The slope uses hq, equal almost everywhere to Kq by Mode.",
+        "source": "7b16d0e9bf907953b6253d72efd6ed8d0e7acb70238cf53feefc4882ec575caa",
+        "proof": "28f5195151887dcaf66e398dfc1d67aef2375a120d3342e436deeb2a596ad399",
+        "target": "c226c1366913ef5b010355a0fcfa6ab3a6b9a48a58f80aef2a40c656d25350ae"
+      },
+      "A7-t4-2@2": {
+        "name": "NonLocalLib.Application.A7.Threshold.sharp_threshold",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Theorem 4.2 at its variational endpoint. Realizes and TestLaw supply a continuous compactly supported probability density, radial symmetry and the positive quadratic expansion. The ball is open, bounded and connected. The theorem includes the variational exponent, row minimum, positive lower bound for all internal weights, the datum, its exact mean, the same L¹ mild orbit and the L² estimate. Slope computes the height limit at the exact exponent. Violates rules out every constant for all large times directly for every mild representative. The solution uses the projection law of the revised Theorem 3.",
+        "source": "7b16d0e9bf907953b6253d72efd6ed8d0e7acb70238cf53feefc4882ec575caa",
+        "proof": "2d6f93860bf628892e0c15e6916bc48ea19639ded4f0f67c32eec98a424eecd1",
+        "target": "badb94e6ce6497feb0ced2a328c338f4f7fec757cd32081e141f5159ea78da1f"
+      },
+      "A7-t5-1@2": {
+        "name": "NonLocalLib.Application.A7.Fifth.clock_criterion",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Theorem 5.1 with an explicit coefficient convention. The criterion includes nonnegativity, both solution identifications, the equivalence and divergence. The supplementary nonpower_example constructs the continuous strictly positive probability density, rules out each power from (2), verifies the zero logarithmic expansion and supplies the nonzero Gaussian datum with integrable transform.",
+        "source": "7b16d0e9bf907953b6253d72efd6ed8d0e7acb70238cf53feefc4882ec575caa",
+        "proof": "c0034c3afab7d921e61fc86ae42033ea726f123ee8a7a637c67c1f8082d5ce38",
+        "target": "49a62b1d344ce6638bb004d243290a6116792d46588a76cfb9cda4c05e05b1da"
       }
     },
     "checkedSteps": {
@@ -5656,6 +5854,16 @@
         "NonLocalLib.Application.N11.Elements.assembled",
         "NonLocalLib.Application.N11.Elements.local_mass"
       ]
+    },
+    "full": {
+      "N11-t5@2": {
+        "name": "NonLocalLib.Application.N11.Critical.order_comparison",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Theorem 5, pp. 6–7 and 14, arXiv v1. UniformOrders includes the positive extremal spectral ratios and both spectral intervals and upper orders for the assembled and left-scaled matrices. GlobalOrders proves reverse bounds with bounded global grading, bounded volume and fixed interior constant reproduction. GradedFailure and EvenOrders use the same triangle and physical entry formula, with maximum diameter tending to zero and node count tending to infinity. For 0<s<1/2 only the uniform reverse orders fail on the graded sequence. No singular-value comparison or claim of an error in the upper bounds is made.",
+        "source": "2e3c9ab5eb2c309c0178cba26a004d6361d448b81419723b49654dfc925068f1",
+        "proof": "b88bb20aba929b70d4e0e5783655e016e819489dbe0c622149b656d75051db79",
+        "target": "2beae9e3a6835ab5d0866c0f8315f34012a94827c8dd75cf2066d7cde8300a4f"
+      }
     }
   },
   "P5": {
@@ -5666,6 +5874,16 @@
     "atlasSha256": null,
     "steps": [
       "P5-result-1@2"
-    ]
+    ],
+    "full": {
+      "P5-result-1@2": {
+        "name": "NonLocalLib.Application.P5.equilibrium",
+        "revision": "f4130f7c13a7f6ecc0f1f3d2fdde4113fc4524ca",
+        "correspondence": "Journal Theorems 4.2–4.6. LinearTheory expands to the integral equation, the two compactness regimes, the reciprocal spectral criterion on L², the graph-norm estimate and strict small-coupling minimality. Region.nonlinear proves both alternatives of (4.6) and the directional equation. The second clause includes the two distinct nonlinear minima. The supplementary theorem origin isolates the spectrum convention at zero. The smooth core and both bilinear forms are constructed on the actual body.",
+        "source": "42fdd9e923695c3655fb02cf49a35779c00fce455eca67dc590c9c349ca427f7",
+        "proof": "56074afd54b84cf1365e820e74f2918981059ee05474d77899eadb4c2555cf7f",
+        "target": "857aa4dad3f94926d270558f277e3ff9e6b974672438651ea9e44d9882123e9e"
+      }
+    }
   }
 }

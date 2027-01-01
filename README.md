@@ -3,10 +3,15 @@
 Explore [Nonlocal Nexus](https://cu-cm3.github.io/NonlocalNexus/) in your browser.
 The default branch, `research`, contains the [paper records](records/nexus.json), [Lean proofs](lean/) and [numerical experiments](numerical/).
 It covers **97 papers and 651 versioned results** through 2021. The 605 theory records
-include 473 complete Lean proofs, 107 checked steps and 25 related models. Of the complete
-proofs, 295 match the selected paper statements and 178 cover explicitly revised statements.
-The catalog keeps all 625 earlier records alongside 26 revisions under separate IDs.
+include 499 complete Lean proofs, 81 checked steps and 25 related models. Of the complete
+proofs, 295 match the selected paper statements and 204 cover explicitly revised statements.
 The 46 numerical records include ten reproducible studies and a separate worked example.
+
+The 605 theory records represent 579 distinct results. Of these, 499 have at least one
+version with a complete proof. Each of the 26 new revisions retains its earlier version
+and its original proof status. For example, [N11 Theorem 5](https://cu-cm3.github.io/NonlocalNexus/#paper/N11/N11-t5%402?section=theory)
+distinguishes spectral upper bounds from the extra conditions for matching lower bounds.
+Check the assumptions for the selected version before citing a proof.
 
 The [first Nexus release](https://github.com/CU-CM3/NonlocalNexus/tree/4e4acd949e5b7611d2e0a2e6ba9d0a0be265ec59)
 contributed 20 papers and 139 results. The [Atlas import](archive/README.md) preserves those
