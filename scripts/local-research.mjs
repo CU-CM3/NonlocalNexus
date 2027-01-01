@@ -11,7 +11,8 @@ const files = new Set( [
 const git = ( ...args ) =>
     execFileSync( 'git', args, {
         cwd: new URL( '../', import.meta.url ),
-        maxBuffer: 64 * 1024 * 1024,
+        // The complete stored Lean archive is already close to 64 MiB.
+        maxBuffer: 100 * 1024 * 1024,
         stdio: [ 'ignore', 'pipe', 'pipe' ],
     } );
 

@@ -11,6 +11,7 @@ import {
 import { loadCatalog, validIndex } from '../src/core.js';
 import { registerStudies, readStudies, checkInterior } from '../src/numerical.js';
 import { resultRecord } from '../src/research-tools.js';
+import { prepareReplay } from '../src/replay-worker.js';
 
 const manifest = branchManifest();
 const prefix = rawRoot + manifest.revision + '/data/';
@@ -38,6 +39,8 @@ test( 'A single research commit supplies the map, proofs, numerical files, and p
     assert.ok( await checkInterior( data, matchesDigest ) );
     const replays = await readStudies( data, matchesDigest );
     assert.equal( Object.keys( replays.results ).length, Object.keys( data.studies ).length );
+    assert.equal( typeof ( await prepareReplay( replays ) ), 'function' );
+    assert.equal( await prepareReplay( { ...replays, source: replays.source + ' ' } ), null );
     const row = data.evidence.find( ( e ) => e.widget === 'numerical-replay' );
     const record = resultRecord( { claim: {}, evidence: [ row ] }, 'https://example.org/' );
     assert.equal( record.evidence[ 0 ].url, prefix + 'replications.json' );
