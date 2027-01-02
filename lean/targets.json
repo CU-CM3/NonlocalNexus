@@ -104,7 +104,7 @@
   "B2-result-2@2": {
     "paperId": "B2",
     "year": 2019,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "7ade101c34af83f7472c7a207bcd6447adadc33bc34914938e21ffa71eab2af3"
   },
   "B2-result-3@1": {
@@ -116,7 +116,7 @@
   "B2-result-3@2": {
     "paperId": "B2",
     "year": 2019,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "c269d3e2920cb9a9964b32c07ddac743f897215034d56ca73c82940d597c4af8"
   },
   "B2-result-4@1": {
@@ -476,7 +476,7 @@
   "C7-result-1@2": {
     "paperId": "C7",
     "year": 2019,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "7312a67c222179052feae38adee175fcbc2471a04ad26f05bb67fb1376e481f4"
   },
   "C7-result-2@2": {
@@ -1988,7 +1988,7 @@
   "I5-result-1@2": {
     "paperId": "I5",
     "year": 2014,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "44bd72b58965d653f8220c7836490fc371c7c46865ab404c3417178ddf5cd635"
   },
   "I5-result-2@1": {
@@ -2000,7 +2000,7 @@
   "I5-result-2@2": {
     "paperId": "I5",
     "year": 2014,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "a981f5c87e073808a6ce1923e018270d6dd24b8a3a2ed014574ff75cf717952c"
   },
   "I5-result-3@1": {
@@ -2990,7 +2990,7 @@
   "P1-result-1@2": {
     "paperId": "P1",
     "year": 2000,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "c29c1465d1f0caa034c9393fc6cd4b1f55b0e1c5450dbd460401d8216d87a138"
   },
   "P1-result-2@1": {
@@ -3002,7 +3002,7 @@
   "P1-result-2@2": {
     "paperId": "P1",
     "year": 2000,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "14dee57c0eef2e6ea27284167948ea1d64751d2ee0c825bd0094e21a18f82d40"
   },
   "P1-result-3@1": {
@@ -3014,7 +3014,7 @@
   "P1-result-3@2": {
     "paperId": "P1",
     "year": 2000,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "88ce6ec940bf6ca99d47d447af406ad1f51d49b5d53590051adb16dd82ace29a"
   },
   "P1-result-4@1": {
@@ -3026,7 +3026,7 @@
   "P1-result-4@2": {
     "paperId": "P1",
     "year": 2000,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "c7dd387b484dcd9c185e6fceb792e0ba6636c3804c4100cea4f9e63dc0c6a516"
   },
   "P10-t1-1@1": {
@@ -3134,7 +3134,7 @@
   "P13-result-2@2": {
     "paperId": "P13",
     "year": 2005,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "6e014bdda57f7b72ccc0a43a886421612712fca30dc0adfa2a4100c9ae8fbc12"
   },
   "P13-result-3@1": {
@@ -3518,7 +3518,7 @@
   "P5-result-2@2": {
     "paperId": "P5",
     "year": 2014,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "a3c4061232c26826e5cf6fac4914298ec7efa02fa3e1ff265bcccf813fac6205"
   },
   "P5-result-3@1": {
@@ -3530,7 +3530,7 @@
   "P5-result-3@2": {
     "paperId": "P5",
     "year": 2014,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "421e0cd20440db9cc10af7d7068b68c379037a76a48569824629ca7e76cce846"
   },
   "P5-result-4@1": {
@@ -3542,7 +3542,7 @@
   "P5-result-4@2": {
     "paperId": "P5",
     "year": 2014,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "46e3c360770b7a32fd92dafb2a3af40957f1e43e6fb7bce31376454414993ddb"
   },
   "P5-result-5@1": {
@@ -3554,7 +3554,7 @@
   "P5-result-5@2": {
     "paperId": "P5",
     "year": 2014,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "b7a16c49d2cf3cde705c812851ee3933846595cffba819d2724bb4b7772d4649"
   },
   "P5-result-6@1": {
@@ -3566,7 +3566,7 @@
   "P5-result-6@2": {
     "paperId": "P5",
     "year": 2014,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "4aecedd183f6ef25f0365b202f7b18a4e8b50154d68fec0e1eb9ab8f45aa6171"
   },
   "P5-result-7@1": {
@@ -3578,7 +3578,7 @@
   "P5-result-7@2": {
     "paperId": "P5",
     "year": 2014,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "e0dc6768335b66a31a26d5ca5b6e09ca704a570d0aeb6f07b5a3120bedd794e2"
   },
   "P6-result-1@2": {
@@ -3698,7 +3698,7 @@
   "S01-result-2@2": {
     "paperId": "S01",
     "year": 2015,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "2ae1736587e580859f51d38ce915e96b096d5c089b96f7476a1eacc626f2d160"
   },
   "S02-case-III-IV@1": {
@@ -3770,7 +3770,7 @@
   "S04-result-1@2": {
     "paperId": "S04",
     "year": 2017,
-    "kind": "step",
+    "kind": "full",
     "fingerprint": "bd35f87c93edbd291505fa3d043208d942f996b5c163e4eb34171f0e0194e0eb"
   },
   "S04-result-2@1": {

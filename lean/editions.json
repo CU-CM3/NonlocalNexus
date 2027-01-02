@@ -598,6 +598,14 @@
         "revision": "acc47ae3ffb4e666d068a290b1d5e420d01334c7",
         "proof": "2b0c0f187a89493546f0d6e1efd34b7f72186e285e84f82a0e2b9183ea4411ec",
         "correspondence": "Theorem 3.1, arXiv:1805.08817v1, p. 17. The symmetric cone of p. 9 and the even bounded density give (3.1), with r=0 denoting infinite radius. Test fields have zero exterior values and finite projected energy. The form is Definition 2.1 in variables y=x+z, including the factor 1/2 in (2.6). A short-bond Poincaré argument, paired cutoff commutators and the fractional Korn inequality give a uniform bound on the truncated isotropic operators. Componentwise Plancherel, the calibrated multiplier and a limit prove membership in H^(2s) and the stated homogeneous seminorm estimate for every smooth interior cutoff, with the constant chosen before the solution and force. No boundary regularity is asserted."
+      },
+      "C7-result-1@2": {
+        "name": "NonLocalLib.Application.C7.dirichlet_stability",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Version 1 of arXiv:1805.08817, Theorems 2.5 and 3.1. The first conjunct constructs the graph-dual inverse under the stronger row condition and bounds its response to two loads. The second obtains existence and uniqueness for the actual symmetric cone equation. The endpoint-to-displacement isometry and the identical half-weighted bilinear forms allow the cutoff H^(2s) theorem to apply to this inverse. Setting the second load to zero gives the single-solution estimate.",
+        "source": "c920830ad8f2b7171f639184ec84a9728badc85b632f06215ff36666379c11c9",
+        "proof": "c690d3756ff7ebabc20cdc89566c8f1450b5ca1960acc9aef2b3e2c1c005f162",
+        "target": "7312a67c222179052feae38adee175fcbc2471a04ad26f05bb67fb1376e481f4"
       }
     }
   },
@@ -5904,6 +5912,54 @@
         "source": "42fdd9e923695c3655fb02cf49a35779c00fce455eca67dc590c9c349ca427f7",
         "proof": "56074afd54b84cf1365e820e74f2918981059ee05474d77899eadb4c2555cf7f",
         "target": "857aa4dad3f94926d270558f277e3ff9e6b974672438651ea9e44d9882123e9e"
+      },
+      "P5-result-2@2": {
+        "name": "NonLocalLib.Application.P5.hilbert_realization",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Theorem 2.2. The complete graph has an injective first projection with image exactly the fields with integrable squared jumps. The mixed and diagonal identities identify the Hilbert structure in (2.1)–(2.2).",
+        "source": "42fdd9e923695c3655fb02cf49a35779c00fce455eca67dc590c9c349ca427f7",
+        "proof": "9e27cb270b5c114d1f8034b4e101ad61cae8dfd038298c49eeacaf1c5ab33453",
+        "target": "a3c4061232c26826e5cf6fac4914298ec7efa02fa3e1ff265bcccf813fac6205"
+      },
+      "P5-result-3@2": {
+        "name": "NonLocalLib.Application.P5.collar_poincare",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Proposition 2.8. Region fixes the domain, interior, radial sign and moment, with essential positive mass near zero. The output gives the two bounds on the exact test closure, using one constant and the diameter of the ambient domain.",
+        "source": "42fdd9e923695c3655fb02cf49a35779c00fce455eca67dc590c9c349ca427f7",
+        "proof": "7d89f5a756ba128c52e506d49a0bfa8f36714e9446bdb69bc2120f235a07e0a4",
+        "target": "421e0cd20440db9cc10af7d7068b68c379037a76a48569824629ca7e76cce846"
+      },
+      "P5-result-4@2": {
+        "name": "NonLocalLib.Application.P5.regular_closure",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Lemma 2.10. Integrability is universal on the displacement space, the two test closures correspond via a continuous linear equivalence, and the square root of the projected energy has positive lower and upper bounds on the fixed constrained space.",
+        "source": "42fdd9e923695c3655fb02cf49a35779c00fce455eca67dc590c9c349ca427f7",
+        "proof": "6f39e26fb771ee6f5f0e66679e96b18199a13db977c2f8b4de31fe889f1d5429",
+        "target": "46e3c360770b7a32fd92dafb2a3af40957f1e43e6fb7bce31376454414993ddb"
+      },
+      "P5-result-5@2": {
+        "name": "NonLocalLib.Application.P5.compact_test_closure",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Lemma 2.11. The formal hypotheses use monotonicity of the original profile and the ratio in (2.5). Positive denominators are derived. Both compactness of the displacement map and strong convergence along a subsequence are proved for the graph closure.",
+        "source": "42fdd9e923695c3655fb02cf49a35779c00fce455eca67dc590c9c349ca427f7",
+        "proof": "b20727ffec0de2700e8baf832c62de0dade77fd68f4c3fd35a9db94bd5206257",
+        "target": "b7a16c49d2cf3cde705c812851ee3933846595cffba819d2724bb4b7772d4649"
+      },
+      "P5-result-6@2": {
+        "name": "NonLocalLib.Application.P5.small_collar_criterion",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Theorem 3.5. The quantified response uses the actual boundary-distance cutoff, a bounded linear map characterized in both directions by the weak integral equation, and the equivalence of compactness with zero signed mass for both codomains. No inverse or compact convolution is assumed.",
+        "source": "42fdd9e923695c3655fb02cf49a35779c00fce455eca67dc590c9c349ca427f7",
+        "proof": "4b2747fd8e8a96be6db1a24b4206bf3bbe78d572b5e58eac1d97d6bc23178609",
+        "target": "4aecedd183f6ef25f0365b202f7b18a4e8b50154d68fec0e1eb9ab8f45aa6171"
+      },
+      "P5-result-7@2": {
+        "name": "NonLocalLib.Application.P5.LocalLimit.navier_limit",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Theorem 5.4 with the normalization on p. 179 and the weak interpretation of (5.6). VolumeSolution is the actual signed weak equation on each inset test closure. Regular gives whole-space weak derivatives of the zero extension. DensityOn is the separate local Dirichlet approximation hypothesis. Navier uses all smooth component tests with coefficient 1/[d(d+2)]. The proof derives uniqueness, strong compactness, identification and convergence for every vanishing sequence.",
+        "source": "42fdd9e923695c3655fb02cf49a35779c00fce455eca67dc590c9c349ca427f7",
+        "proof": "4870b9d43b68ac5e855540d32dd105bc515308413ffdb07c5cdacab796fc6a05",
+        "target": "e0dc6768335b66a31a26d5ca5b6e09ca704a570d0aeb6f07b5a3120bedd794e2"
       }
     }
   },
@@ -5917,7 +5973,25 @@
       "B2-result-1@2",
       "B2-result-2@2",
       "B2-result-3@2"
-    ]
+    ],
+    "full": {
+      "B2-result-2@2": {
+        "name": "NonLocalLib.Application.B2.heterogeneous_limit",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Equations (3.7)–(3.11), p. 1058. The theorem constructs the scaled family on a bounded open set, proves the half-row normalization and integral symmetrization, controls both local and integrated errors at second order, and proves convergence of the weak form on smooth tests.",
+        "source": "0b818d6aaf5466016378a58eba21ea687b9748b6bb4609378e95f49e584600e2",
+        "proof": "23b0030d47d67939893171078fb98bc438e5971c9eb886b4b5ac3a89f4e43c7d",
+        "target": "7ade101c34af83f7472c7a207bcd6447adadc33bc34914938e21ffa71eab2af3"
+      },
+      "B2-result-3@2": {
+        "name": "NonLocalLib.Application.B2.coupled_problem",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Section 4, (4.1)–(4.3). The affine variation spaces carry separate homogeneous constraints and the trace-matching condition. Minimum and matching-test equation are equivalent for both zero and prescribed shifts, with B the explicit integral on the variable-horizon graph. A right inverse implies the separate unique-flux equivalence.",
+        "source": "0b818d6aaf5466016378a58eba21ea687b9748b6bb4609378e95f49e584600e2",
+        "proof": "43006f47d9939b7783468705e155223a4ba7131f0aab2a7719f4918dae82a8b7",
+        "target": "c269d3e2920cb9a9964b32c07ddac743f897215034d56ca73c82940d597c4af8"
+      }
+    }
   },
   "I5": {
     "year": 2014,
@@ -5928,7 +6002,25 @@
     "steps": [
       "I5-result-1@2",
       "I5-result-2@2"
-    ]
+    ],
+    "full": {
+      "I5-result-1@2": {
+        "name": "NonLocalLib.Application.I5.physical_optima",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Equations (2.13), (3.1) and (4.1), with Theorem 3.1 and the state and control terms of (4.10b). BondGraph.Solver represents the entire double integral of zero extensions. The limit equation and its uniqueness are derived. The controls use the closed exterior-zero subspace. Each reduced minimum denotes a unique state-control pair through these inverses. The weak equations use square-integrable representatives up to null sets.",
+        "source": "b4ad95dfd409f1db001b691475139d401075cd44b644e2d49ec9756737b60d4d",
+        "proof": "80e24c63dc86f7f3b959dfdacdc291871278279fd55e233e06bf10bbad45fee6",
+        "target": "44bd72b58965d653f8220c7836490fc371c7c46865ab404c3417178ddf5cd635"
+      },
+      "I5-result-2@2": {
+        "name": "NonLocalLib.Application.I5.paired_estimates",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Equations (3.9)–(3.10), (5.6), (5.9) and the exponent in (5.10a,b). System is the weak state, control and adjoint system on the affine and homogeneous graph classes. The first bound holds against every permitted comparison pair. DualApprox states the independent uniform approximation condition on solutions of the transposed form. The second bound follows by orthogonality, dual testing and multiplication of the approximation powers.",
+        "source": "b4ad95dfd409f1db001b691475139d401075cd44b644e2d49ec9756737b60d4d",
+        "proof": "62b91c161d5c7ce8528f5ee66b57db5b0351d699d96d0f6fc14115c39725444e",
+        "target": "a981f5c87e073808a6ce1923e018270d6dd24b8a3a2ed014574ff75cf717952c"
+      }
+    }
   },
   "P1": {
     "year": 2000,
@@ -5941,7 +6033,41 @@
       "P1-result-2@2",
       "P1-result-3@2",
       "P1-result-4@2"
-    ]
+    ],
+    "full": {
+      "P1-result-1@2": {
+        "name": "NonLocalLib.Application.P1.regional_force",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Equations (1)–(5), Lebesgue revision. The theorem gives integrability, change to bond coordinates and the uniform norm bound for each base point. It constructs the half-space jump and proves both failure of differentiability and existence of the regional force.",
+        "source": "a4e687816fe2e01dc509ad087bf427f3daa652d79cfe04e95164d0c8eb2814ce",
+        "proof": "d581ccaaf557edb75d3607d283b2a0e2c72fa00f32437e134d1dd09cee835828",
+        "target": "c29c1465d1f0caa034c9393fc6cd4b1f55b0e1c5450dbd460401d8216d87a138"
+      },
+      "P1-result-2@2": {
+        "name": "NonLocalLib.Application.P1.plane_traction",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Equations (39)–(41). The ray uses the positive material endpoint and the point at depth on the negative ray. Translation and Fubini give the exact finite-body depth factor. Under the full-depth condition the common traction equals the area-normalized integral.",
+        "source": "a4e687816fe2e01dc509ad087bf427f3daa652d79cfe04e95164d0c8eb2814ce",
+        "proof": "f05db29b8e90c4a57c90d5ebc2b83dd4ebf8a79300ebf094779c2fa4be2142f6",
+        "target": "14dee57c0eef2e6ea27284167948ea1d64751d2ee0c825bd0094e21a18f82d40"
+      },
+      "P1-result-3@2": {
+        "name": "NonLocalLib.Application.P1.fixed_bond",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Equations (53)–(54) and (57). The theorem identifies the derivative at zero, proves uniqueness and the little-o formula including the reference value, derives evenness under reversal, and supplies a uniform quadratic bound and big-O statement under the derivative hypothesis.",
+        "source": "a4e687816fe2e01dc509ad087bf427f3daa652d79cfe04e95164d0c8eb2814ce",
+        "proof": "8883dff88a1a20e45ed55735b92c0ea820b34f3f5c3ae40c8bd4cfb77c5d9f2c",
+        "target": "88ce6ec940bf6ca99d47d447af406ad1f51d49b5d53590051adb16dd82ace29a"
+      },
+      "P1-result-4@2": {
+        "name": "NonLocalLib.Application.P1.pairwise_ratio",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Section 11, (94)–(95). InteriorLoad enforces integrability and both endpoints. The derivative in (61) has pointwise exchange symmetry. Integration of the two deformations identifies the Lamé moduli, and the response and elastic-ratio formulas follow without an assumed fourth-moment identity.",
+        "source": "a4e687816fe2e01dc509ad087bf427f3daa652d79cfe04e95164d0c8eb2814ce",
+        "proof": "f67acccf3909ad4c54b334c54c1ea8fd845b9e0acf035ba1fa907a53931b28c4",
+        "target": "c7dd387b484dcd9c185e6fceb792e0ba6636c3804c4100cea4f9e63dc0c6a516"
+      }
+    }
   },
   "P13": {
     "year": 2005,
@@ -5951,7 +6077,17 @@
     "atlasSha256": null,
     "steps": [
       "P13-result-2@2"
-    ]
+    ],
+    "full": {
+      "P13-result-2@2": {
+        "name": "NonLocalLib.Application.P13.stretch_law",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Sections 2–3 and (17). The theorem identifies the exact stretch and tension criterion, central-force formula, equal-length scalar invariance, the independent action of linear material and spatial isometries and the sign under pair reversal. It asserts no invariance of a damaged history.",
+        "source": "b801c62a31f2a8988581d90224f337271004fbeb78f5331f3af9eb48099ae8c4",
+        "proof": "2e454b52beeb5e44bc7d523b046ec58492a2039a5159300fa5e138b2a2472be1",
+        "target": "6e014bdda57f7b72ccc0a43a886421612712fca30dc0adfa2a4100c9ae8fbc12"
+      }
+    }
   },
   "S01": {
     "year": 2015,
@@ -5961,7 +6097,17 @@
     "atlasSha256": null,
     "steps": [
       "S01-result-2@2"
-    ]
+    ],
+    "full": {
+      "S01-result-2@2": {
+        "name": "NonLocalLib.Application.S01.mesh_comparison",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Equations (2.4) and (2.11) give the limiting pair-integral problem and the cutoff Galerkin equations. Theorem 3.10 is treated under explicit interpolation geometry. Theorem 3.11 uses reciprocal cutoff R, with the upper growth bound and first-order sampling on dense tests. Cofinal cutoff indices and arbitrary refinement rates in the first path are quantified separately. The calculation proves sufficiency of hR tending to zero in the second path.",
+        "source": "a5b7c6bd4b134e73c0951cf6b89bd814901e9c865b919283f53ba7bc9340c2d1",
+        "proof": "cf4cd6b295a50f75ecfbbd344700509f312079699c8d45d9dc1fa942c84e0d90",
+        "target": "2ae1736587e580859f51d38ce915e96b096d5c089b96f7476a1eacc626f2d160"
+      }
+    }
   },
   "S04": {
     "year": 2017,
@@ -5971,6 +6117,16 @@
     "atlasSha256": null,
     "steps": [
       "S04-result-1@2"
-    ]
+    ],
+    "full": {
+      "S04-result-1@2": {
+        "name": "NonLocalLib.Application.S04.hat_boundary",
+        "revision": "41e590e9927c954a4057b2c5edee77a3587747c1",
+        "correspondence": "Equations (19)–(24) and (31)–(40). The function hatWeight clips the support at the horizon. Whole solves the bounded full generator and Exact is the retained stencil with ghost coefficients given by exact integrals of the transformed finite forcing. The theorem boundary_sum identifies the signed nodal coefficients. Restriction and reconstruction are inverse on the solution paths, including both ghost bands. Absolute summability implies spatial decay and legitimizes unit-circle inversion.",
+        "source": "910f1f6e161b1380969b54d652a812e59c3da63c20a27a052f372045124fd8a5",
+        "proof": "30e3cf98a869c4ba83153d578e0d02c0e0f5fde2334237e034a9f4cb7bbfe170",
+        "target": "bd35f87c93edbd291505fa3d043208d942f996b5c163e4eb34171f0e0194e0eb"
+      }
+    }
   }
 }

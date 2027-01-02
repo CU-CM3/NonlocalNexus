@@ -2,16 +2,24 @@
 
 Explore [Nonlocal Nexus](https://cu-cm3.github.io/NonlocalNexus/) in your browser.
 The default branch, `research`, contains the [paper records](records/nexus.json), [Lean proofs](lean/) and [numerical experiments](numerical/).
-It covers **97 papers and 651 versioned results** through 2021. The 605 theory records
-include 499 complete Lean proofs, 81 checked steps and 25 related models. Of the complete
-proofs, 295 match the selected paper statements and 204 cover explicitly revised statements.
+The collection covers **97 papers and 673 versioned results** through 2021.
+The 627 theory records include 517 complete Lean proofs, 85 checked steps and 25 related models.
+Of the complete proofs, 295 match the selected paper statements and 222 cover explicitly revised statements.
 The 46 numerical records include ten reproducible studies and a separate worked example.
 
-The 605 theory records represent 579 distinct results. Of these, 499 have at least one
-version with a complete proof. Each of the 26 new revisions retains its earlier version
-and its original proof status. For example, [N11 Theorem 5](https://cu-cm3.github.io/NonlocalNexus/#paper/N11/N11-t5%402?section=theory)
-distinguishes spectral upper bounds from the extra conditions for matching lower bounds.
-Check the assumptions for the selected version before citing a proof.
+The 627 theory records represent 579 distinct results. Of these, 517 have at least one
+version with a complete proof. The latest 22 revisions across nine papers add 18 complete
+proofs and four records with checked steps. Each earlier version keeps its original grade.
+
+For example, [P5 Lemma 2.11](https://cu-cm3.github.io/NonlocalNexus/#paper/P5/P5-result-5%402?section=theory)
+uses the monotonicity assumption in the Cambridge edition. [The P5 local limit](https://cu-cm3.github.io/NonlocalNexus/#paper/P5/P5-result-7%402?section=theory)
+states a weak equation with the coefficient for a unit-mass profile and an explicit boundary approximation condition.
+The [C7 revision](https://cu-cm3.github.io/NonlocalNexus/#paper/C7/C7-result-1%402?section=theory)
+uses [arXiv v1](https://arxiv.org/abs/1805.08817v1). The [I4 journal steps](https://cu-cm3.github.io/NonlocalNexus/#paper/I4/I4-t2%402?section=theory)
+are separate from the accepted manuscript. Check the selected version before citing a result.
+
+Earlier examples include [N11 Theorem 5](https://cu-cm3.github.io/NonlocalNexus/#paper/N11/N11-t5%402?section=theory),
+which distinguishes spectral upper bounds from the extra conditions for matching lower bounds.
 
 The [first Nexus release](https://github.com/CU-CM3/NonlocalNexus/tree/4e4acd949e5b7611d2e0a2e6ba9d0a0be265ec59)
 contributed 20 papers and 139 results. The [Atlas import](archive/README.md) preserves those

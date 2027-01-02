@@ -821735,7 +821735,7 @@
     "NonLocalLib/Core/WorkFromPrices.lean": "2b4e8a0c47866a08d7ee7e132d041244930c9f9b48fb6d9988ebc89955eaa7c6",
     "NonLocalLib/Core/WorkWithLimit.lean": "c5672e2475058fda2ec7da7d4fefa8da1d66134990e5284af996c155d79beded",
     "NonLocalLib/Core/ZeroDensities.lean": "df1f0703fd14838cf77c93705c04115b8382b258047a2f60168352db6fc75430",
-    "editions.json": "422194f5cf335fd0ba2ff67ff1d33f35fd192bd8a0df5fca008dcd7ed8e7044d",
+    "editions.json": "3b0bfb86485134eacb5b947ec1fb5b593cd6f2f09faa011434a482282921bddd",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -821744,7 +821744,7 @@
     "scripts/modules.mjs": "d8457aeec47bcc0e9ccf4d5ed8ddf40cf6847c2eb9eb8cae7564863c41eb10da",
     "scripts/records.mjs": "b32ab998a2be332355a48e261c884e990715a160ae57c7aea6f9d363c97a07c1",
     "scripts/report.mjs": "aee0a7278cd1f6b021d2d9f99ba68a07aa9ed32867f49353cbe11bf8708d0b0d",
-    "targets.json": "e72b4512fade79bb0b32cc5decc5c6a41f4fcf75f92441c132bef3aed73eff7e"
+    "targets.json": "f241ea399c996017faa26d02478d17a7ab009efbc49e8a702e34f267ed87b40b"
   },
-  "digest": "38182453f0587ce1e0f5c87e1e19da2c5351b9084af64ab900425ef0a451d1f7"
+  "digest": "699d6103c6a012042ee7e369de44f94eeb8caaf935ed8c1afc2173cbad68634e"
 }
