@@ -12,6 +12,9 @@ public import NonLocalLib.Core.AmbientStress
 public import NonLocalLib.Core.AngleRange
 public import NonLocalLib.Core.Angular
 public import NonLocalLib.Core.AngularAverage
+public import NonLocalLib.Core.AngularEquation
+public import NonLocalLib.Core.AngularForcing
+public import NonLocalLib.Core.AngularIdentities
 public import NonLocalLib.Core.AngularTransform
 public import NonLocalLib.Core.AreaCalibration
 public import NonLocalLib.Core.AreaShadow
@@ -134,6 +137,7 @@ public import NonLocalLib.Core.ConcentratingShear
 public import NonLocalLib.Core.ConservativeStep
 public import NonLocalLib.Core.ConservedPhase
 public import NonLocalLib.Core.Consistency
+public import NonLocalLib.Core.ConstantSeparation
 public import NonLocalLib.Core.Contact
 public import NonLocalLib.Core.ContinuousWork
 public import NonLocalLib.Core.ContractiveExtension
@@ -171,6 +175,9 @@ public import NonLocalLib.Core.CountEnds
 public import NonLocalLib.Core.CountableCap
 public import NonLocalLib.Core.CountableFibers
 public import NonLocalLib.Core.CountableTests
+public import NonLocalLib.Core.CouplingCells
+public import NonLocalLib.Core.CouplingDrift
+public import NonLocalLib.Core.CouplingVariance
 public import NonLocalLib.Core.CrackAverage
 public import NonLocalLib.Core.CrackBridge
 public import NonLocalLib.Core.CrackChain
@@ -273,6 +280,7 @@ public import NonLocalLib.Core.Extinction
 public import NonLocalLib.Core.FieldRestriction
 public import NonLocalLib.Core.FillSegments
 public import NonLocalLib.Core.FiniteDiffusion
+public import NonLocalLib.Core.FiniteObservation
 public import NonLocalLib.Core.FinitePhase
 public import NonLocalLib.Core.FiniteProfile
 public import NonLocalLib.Core.FiniteRayleigh
@@ -573,6 +581,8 @@ public import NonLocalLib.Core.PlaneSlab
 public import NonLocalLib.Core.PoincarePair
 public import NonLocalLib.Core.PolynomialRules
 public import NonLocalLib.Core.PolynomialSample
+public import NonLocalLib.Core.PositiveHolder
+public import NonLocalLib.Core.PositiveHolderJump
 public import NonLocalLib.Core.PositiveTransform
 public import NonLocalLib.Core.PositiveWork
 public import NonLocalLib.Core.PossibleAtoms
@@ -606,6 +616,7 @@ public import NonLocalLib.Core.PowerMinimumStationary
 public import NonLocalLib.Core.PowerMinimumVariation
 public import NonLocalLib.Core.PowerPairing
 public import NonLocalLib.Core.PowerProfile
+public import NonLocalLib.Core.PowerTail
 public import NonLocalLib.Core.PowerTest
 public import NonLocalLib.Core.PowerWeight
 public import NonLocalLib.Core.PreparedVelocity

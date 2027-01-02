@@ -113,8 +113,11 @@ public import NonLocalLib.Application.B2
 public import NonLocalLib.Application.B2BoundaryProblems
 public import NonLocalLib.Application.B2BoundarySpaces
 public import NonLocalLib.Application.B2CappedRadius
+public import NonLocalLib.Application.B2CellTransport
+public import NonLocalLib.Application.B2DriftEstimate
 public import NonLocalLib.Application.B2EnergyGraph
 public import NonLocalLib.Application.B2Galerkin
+public import NonLocalLib.Application.B2GeometricProblems
 public import NonLocalLib.Application.B2JointEnergy
 public import NonLocalLib.Application.B2ProductTaylor
 public import NonLocalLib.Application.B2RadialRow
@@ -308,6 +311,7 @@ public import NonLocalLib.Application.C2Physical
 public import NonLocalLib.Application.C2Weak
 public import NonLocalLib.Application.C2Weighted
 public import NonLocalLib.Application.C7
+public import NonLocalLib.Application.C7BesselScale
 public import NonLocalLib.Application.C7Bonds
 public import NonLocalLib.Application.C7Cancellation
 public import NonLocalLib.Application.C7Comparison
@@ -426,6 +430,10 @@ public import NonLocalLib.Application.C9EscapeLoad
 public import NonLocalLib.Application.C9EscapeNegative
 public import NonLocalLib.Application.C9EscapeWork
 public import NonLocalLib.Application.C9FourierDerivative
+public import NonLocalLib.Application.C9GagliardoChart
+public import NonLocalLib.Application.C9GagliardoNorm
+public import NonLocalLib.Application.C9HilbertProperties
+public import NonLocalLib.Application.C9IntermediateOrder
 public import NonLocalLib.Application.C9Laplacian
 public import NonLocalLib.Application.C9MorreyDifference
 public import NonLocalLib.Application.C9MorreyExtend
@@ -490,6 +498,7 @@ public import NonLocalLib.Application.C9WeightedFactor
 public import NonLocalLib.Application.C9WeightedHardy
 public import NonLocalLib.Application.C9WeightedHolder
 public import NonLocalLib.Application.C9WeightedMajor
+public import NonLocalLib.Application.C9WeightedPreimage
 public import NonLocalLib.Application.C9WeightedSplit
 public import NonLocalLib.Application.C9WeightedStrong
 public import NonLocalLib.Application.E1
@@ -583,6 +592,7 @@ public import NonLocalLib.Application.E1OscWidths
 public import NonLocalLib.Application.E1Range
 public import NonLocalLib.Application.E1Variation
 public import NonLocalLib.Application.E2
+public import NonLocalLib.Application.E2BufferedHarnack
 public import NonLocalLib.Application.E2Energy
 public import NonLocalLib.Application.E2HarnackBelow
 public import NonLocalLib.Application.E2HarnackBound
@@ -613,6 +623,7 @@ public import NonLocalLib.Application.E2HarnackWeight
 public import NonLocalLib.Application.E2Interior
 public import NonLocalLib.Application.E2Iteration
 public import NonLocalLib.Application.E3
+public import NonLocalLib.Application.E3BufferedHarnack
 public import NonLocalLib.Application.E3Continuity
 public import NonLocalLib.Application.E3ExcessAnnulus
 public import NonLocalLib.Application.E3ExcessAtRadius
@@ -771,6 +782,9 @@ public import NonLocalLib.Application.E3OscOptimal
 public import NonLocalLib.Application.E3Scales
 public import NonLocalLib.Application.E3Signed
 public import NonLocalLib.Application.E3Transfer
+public import NonLocalLib.Application.E3WeakAverage
+public import NonLocalLib.Application.E3WeakHeight
+public import NonLocalLib.Application.E3WeakRange
 public import NonLocalLib.Application.E4
 public import NonLocalLib.Application.E4BoundAbsorb
 public import NonLocalLib.Application.E4BoundBoth
@@ -918,6 +932,7 @@ public import NonLocalLib.Application.E5CompanionTail
 public import NonLocalLib.Application.E5CompanionTests
 public import NonLocalLib.Application.E5CompanionTrajectory
 public import NonLocalLib.Application.E5Derivative
+public import NonLocalLib.Application.E5EnergyPairUnique
 public import NonLocalLib.Application.E5Evolution
 public import NonLocalLib.Application.E5FifthConstruction
 public import NonLocalLib.Application.E5FifthExtension
@@ -943,6 +958,7 @@ public import NonLocalLib.Application.E5HarmonicVanish
 public import NonLocalLib.Application.E5Mass
 public import NonLocalLib.Application.E5Oleinik
 public import NonLocalLib.Application.E5Order
+public import NonLocalLib.Application.E5OrderedSolutionMap
 public import NonLocalLib.Application.E5ParabolicAdvance
 public import NonLocalLib.Application.E5ParabolicBounded
 public import NonLocalLib.Application.E5ParabolicCapture
@@ -1003,6 +1019,7 @@ public import NonLocalLib.Application.E5PhysicalResults
 public import NonLocalLib.Application.E5PhysicalTrace
 public import NonLocalLib.Application.E5PhysicalWeak
 public import NonLocalLib.Application.E5Poisson
+public import NonLocalLib.Application.E5PositiveSolution
 public import NonLocalLib.Application.E5Rate
 public import NonLocalLib.Application.E5RawAffine
 public import NonLocalLib.Application.E5RawContinuous
@@ -1016,6 +1033,7 @@ public import NonLocalLib.Application.E5RawSpatial
 public import NonLocalLib.Application.E5RawUniqueness
 public import NonLocalLib.Application.E5RawWeight
 public import NonLocalLib.Application.E5Semigroup
+public import NonLocalLib.Application.E5SharpStrips
 public import NonLocalLib.Application.E5Smoothing
 public import NonLocalLib.Application.E5SmoothingEuler
 public import NonLocalLib.Application.E5Tensor
@@ -1317,6 +1335,7 @@ public import NonLocalLib.Application.E6LayerGradient
 public import NonLocalLib.Application.E6LayerMode
 public import NonLocalLib.Application.E6LayerProjection
 public import NonLocalLib.Application.E6LayerTrace
+public import NonLocalLib.Application.E6LinearSigns
 public import NonLocalLib.Application.E6Local
 public import NonLocalLib.Application.E6LocalOrderApproach
 public import NonLocalLib.Application.E6LocalOrderBad
@@ -1369,6 +1388,7 @@ public import NonLocalLib.Application.E6Mass
 public import NonLocalLib.Application.E6Mild
 public import NonLocalLib.Application.E6MildTests
 public import NonLocalLib.Application.E6Minimize
+public import NonLocalLib.Application.E6OddEquation
 public import NonLocalLib.Application.E6Oleinik
 public import NonLocalLib.Application.E6Persistent
 public import NonLocalLib.Application.E6Qualitative
@@ -1384,6 +1404,8 @@ public import NonLocalLib.Application.E6StepIteration
 public import NonLocalLib.Application.E6StepMoment
 public import NonLocalLib.Application.E6StepRows
 public import NonLocalLib.Application.E6Strong
+public import NonLocalLib.Application.E6SupercriticalEstimates
+public import NonLocalLib.Application.E6SurvivingStrips
 public import NonLocalLib.Application.E6TimePairing
 public import NonLocalLib.Application.E6TraceGraph
 public import NonLocalLib.Application.E6TraceStep
@@ -1530,6 +1552,8 @@ public import NonLocalLib.Application.E8BoundaryTranslation
 public import NonLocalLib.Application.E8BoundaryTube
 public import NonLocalLib.Application.E8BoundaryUniform
 public import NonLocalLib.Application.E8Collar
+public import NonLocalLib.Application.E8DomainProfile
+public import NonLocalLib.Application.E8DomainRows
 public import NonLocalLib.Application.E8Dual
 public import NonLocalLib.Application.E8FifthAttractor
 public import NonLocalLib.Application.E8FifthCanonical
@@ -1652,8 +1676,10 @@ public import NonLocalLib.Application.F2HarmonicTheorem
 public import NonLocalLib.Application.F2HarmonicTransfer
 public import NonLocalLib.Application.F2HarmonicUniform
 public import NonLocalLib.Application.F2HarmonicWeight
+public import NonLocalLib.Application.F2PolarFrequency
 public import NonLocalLib.Application.F2RoundTwo
 public import NonLocalLib.Application.F3
+public import NonLocalLib.Application.F3ForcedFrequency
 public import NonLocalLib.Application.F3RoundTwo
 public import NonLocalLib.Application.F4
 public import NonLocalLib.Application.F4ContinueBarrier
@@ -1858,6 +1884,7 @@ public import NonLocalLib.Application.F5PlaneScale
 public import NonLocalLib.Application.F5PlaneSum
 public import NonLocalLib.Application.F5PlaneVanish
 public import NonLocalLib.Application.F5RadialComparison
+public import NonLocalLib.Application.F5RadialRepresentative
 public import NonLocalLib.Application.F5RadiusScaling
 public import NonLocalLib.Application.F5ReductionChange
 public import NonLocalLib.Application.F5ReductionCompactness
@@ -2021,14 +2048,24 @@ public import NonLocalLib.Application.G1Affine
 public import NonLocalLib.Application.G1Basis
 public import NonLocalLib.Application.G1Directional
 public import NonLocalLib.Application.G1Expansion
+public import NonLocalLib.Application.G1GaussianLevels
+public import NonLocalLib.Application.G1GaussianReflection
+public import NonLocalLib.Application.G1GaussianRisk
+public import NonLocalLib.Application.G1GaussianSignals
+public import NonLocalLib.Application.G1GaussianTails
 public import NonLocalLib.Application.G1Heat
 public import NonLocalLib.Application.G1Local
+public import NonLocalLib.Application.G1MinimaxLimit
+public import NonLocalLib.Application.G1MinimaxLower
 public import NonLocalLib.Application.G1Neighborhood
+public import NonLocalLib.Application.G1OracleBound
 public import NonLocalLib.Application.G1Patch
 public import NonLocalLib.Application.G1PixelLimit
 public import NonLocalLib.Application.G1PixelRisk
 public import NonLocalLib.Application.G1Pixels
 public import NonLocalLib.Application.G1Risk
+public import NonLocalLib.Application.G1ScalarCap
+public import NonLocalLib.Application.G1SmallSignal
 public import NonLocalLib.Application.G1WeakTV
 public import NonLocalLib.Application.G2
 public import NonLocalLib.Application.G2Recovery
@@ -2439,6 +2476,7 @@ public import NonLocalLib.Application.H3AdjustClock
 public import NonLocalLib.Application.H3Attraction
 public import NonLocalLib.Application.H3BlocksRate
 public import NonLocalLib.Application.H3BoundedTest
+public import NonLocalLib.Application.H3CalibratedKinetics
 public import NonLocalLib.Application.H3ClockCoefficient
 public import NonLocalLib.Application.H3ClockEvents
 public import NonLocalLib.Application.H3ClockPaths
@@ -2621,6 +2659,7 @@ public import NonLocalLib.Application.H3TranslatedDensity
 public import NonLocalLib.Application.H3UniqueScale
 public import NonLocalLib.Application.H4
 public import NonLocalLib.Application.H4Brownian
+public import NonLocalLib.Application.H4CommonInterval
 public import NonLocalLib.Application.H4FifthBasis
 public import NonLocalLib.Application.H4FifthBeta
 public import NonLocalLib.Application.H4FifthBrownian
@@ -2760,7 +2799,12 @@ public import NonLocalLib.Application.H4FifthUnitTime
 public import NonLocalLib.Application.H4FifthWeak
 public import NonLocalLib.Application.H4FifthWeakPDE
 public import NonLocalLib.Application.H4FifthWeakSquare
+public import NonLocalLib.Application.H4KilledCaputo
+public import NonLocalLib.Application.H4KilledSquare
 public import NonLocalLib.Application.H4Spectral
+public import NonLocalLib.Application.H4UniformCaputo
+public import NonLocalLib.Application.H4UniformGenerator
+public import NonLocalLib.Application.H4UniformSquare
 public import NonLocalLib.Application.H5
 public import NonLocalLib.Application.H5ClockAdmissible
 public import NonLocalLib.Application.H5ClockCompensation
@@ -2786,6 +2830,9 @@ public import NonLocalLib.Application.H5ClockStopped
 public import NonLocalLib.Application.H5ClockSums
 public import NonLocalLib.Application.H5ClockTruncated
 public import NonLocalLib.Application.H5ClockTruncation
+public import NonLocalLib.Application.H5ElapsedExtension
+public import NonLocalLib.Application.H5JointEndpoint
+public import NonLocalLib.Application.H5LaggingExtension
 public import NonLocalLib.Application.H5NoiseBoundedCenters
 public import NonLocalLib.Application.H5NoiseChainCost
 public import NonLocalLib.Application.H5NoiseGridCompletion
@@ -2926,6 +2973,7 @@ public import NonLocalLib.Application.H5PathVariance
 public import NonLocalLib.Application.H5PathVarianceLimit
 public import NonLocalLib.Application.H5PathVisible
 public import NonLocalLib.Application.H5RoundTwo
+public import NonLocalLib.Application.H5ZeroTail
 public import NonLocalLib.Application.H6
 public import NonLocalLib.Application.H6Cauchy
 public import NonLocalLib.Application.H6Clock
@@ -2993,6 +3041,7 @@ public import NonLocalLib.Application.H7ContinueSpectral
 public import NonLocalLib.Application.H7ContinueSystem
 public import NonLocalLib.Application.H7ContinueTime
 public import NonLocalLib.Application.H7ContinueWeights
+public import NonLocalLib.Application.H7CorrectedTable
 public import NonLocalLib.Application.H7FifthAccretive
 public import NonLocalLib.Application.H7FifthApproximation
 public import NonLocalLib.Application.H7FifthBeta
@@ -3343,6 +3392,7 @@ public import NonLocalLib.Application.I3FifthObservation
 public import NonLocalLib.Application.I3FifthRange
 public import NonLocalLib.Application.I3FifthRunge
 public import NonLocalLib.Application.I3FifthSpectral
+public import NonLocalLib.Application.I3FiniteRunge
 public import NonLocalLib.Application.I3Measurements
 public import NonLocalLib.Application.I3MomentApproximate
 public import NonLocalLib.Application.I3MomentCharacteristic
@@ -3371,6 +3421,7 @@ public import NonLocalLib.Application.I3MomentVariation
 public import NonLocalLib.Application.I3MomentWave
 public import NonLocalLib.Application.I3Potential
 public import NonLocalLib.Application.I3Schrodinger
+public import NonLocalLib.Application.I3WeightedRunge
 public import NonLocalLib.Application.I4
 public import NonLocalLib.Application.I4Attainability
 public import NonLocalLib.Application.I4Blowup
@@ -3406,6 +3457,7 @@ public import NonLocalLib.Application.I6CellDirection
 public import NonLocalLib.Application.I6CellInverse
 public import NonLocalLib.Application.I6CellPolynomial
 public import NonLocalLib.Application.I6CellSegments
+public import NonLocalLib.Application.I6CellSystems
 public import NonLocalLib.Application.I6ChamberMatrix
 public import NonLocalLib.Application.I6ClosedCriterion
 public import NonLocalLib.Application.I6ClosedHessian
@@ -3759,8 +3811,10 @@ public import NonLocalLib.Application.I6OptimalBox
 public import NonLocalLib.Application.I6OptimalGraph
 public import NonLocalLib.Application.I6OptimalLimit
 public import NonLocalLib.Application.I6OptimalResponse
+public import NonLocalLib.Application.I6OptimalSystems
 public import NonLocalLib.Application.I6OrderedSimplex
 public import NonLocalLib.Application.I6PairCells
+public import NonLocalLib.Application.I6PairTransfer
 public import NonLocalLib.Application.I6PairVariational
 public import NonLocalLib.Application.I6PairedShift
 public import NonLocalLib.Application.I6Pairs
@@ -3817,6 +3871,7 @@ public import NonLocalLib.Application.I6Truncation
 public import NonLocalLib.Application.I6Vertical
 public import NonLocalLib.Application.I6WeakData
 public import NonLocalLib.Application.I6WeakShift
+public import NonLocalLib.Application.I6WeakStateLimit
 public import NonLocalLib.Application.I7
 public import NonLocalLib.Application.I7Averages
 public import NonLocalLib.Application.I7Errors
@@ -3938,6 +3993,7 @@ public import NonLocalLib.Application.N11Boundary
 public import NonLocalLib.Application.N11BoundaryEntries
 public import NonLocalLib.Application.N11CellPieces
 public import NonLocalLib.Application.N11CellShift
+public import NonLocalLib.Application.N11Consistency
 public import NonLocalLib.Application.N11CornerLimit
 public import NonLocalLib.Application.N11CornerMatrix
 public import NonLocalLib.Application.N11CornerMesh
@@ -3958,6 +4014,8 @@ public import NonLocalLib.Application.N11FluxFaces
 public import NonLocalLib.Application.N11FluxField
 public import NonLocalLib.Application.N11FluxSlope
 public import NonLocalLib.Application.N11FluxTail
+public import NonLocalLib.Application.N11FractionalBand
+public import NonLocalLib.Application.N11FractionalRule
 public import NonLocalLib.Application.N11HatEnergy
 public import NonLocalLib.Application.N11HatGeometry
 public import NonLocalLib.Application.N11HatSlope
@@ -3971,6 +4029,8 @@ public import NonLocalLib.Application.N11Normalized
 public import NonLocalLib.Application.N11OrderAlgebra
 public import NonLocalLib.Application.N11OrderComparison
 public import NonLocalLib.Application.N11P1Bounds
+public import NonLocalLib.Application.N11PanelBounds
+public import NonLocalLib.Application.N11PanelClasses
 public import NonLocalLib.Application.N11PaperSpectrum
 public import NonLocalLib.Application.N11PatchBound
 public import NonLocalLib.Application.N11PhysicalFaces
@@ -3991,6 +4051,7 @@ public import NonLocalLib.Application.N11SpectralEndpoints
 public import NonLocalLib.Application.N11SpectralIntervals
 public import NonLocalLib.Application.N11SpectralOrders
 public import NonLocalLib.Application.N11Stiffness
+public import NonLocalLib.Application.N11TensorMoments
 public import NonLocalLib.Application.N11Threshold
 public import NonLocalLib.Application.N11TrialEnergy
 public import NonLocalLib.Application.N11TrialMass

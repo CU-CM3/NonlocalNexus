@@ -9731,6 +9731,33 @@
       "section": "theory"
     },
     {
+      "id": "B2-result-1@3",
+      "visibility": "public",
+      "paperId": "B2",
+      "version": 3,
+      "title": "Four variational problems from a bond transport condition",
+      "statement": "The mean-zero space satisfies (3.12). On any graph-closed linear subspace the same estimate holds exactly when the unit state is excluded. Lifted Dirichlet problems have unique solutions for every lift and load exactly under that exclusion on the compact-test closure. The shifted Neumann equation has a unique solution with zero mean correction. On all tests, the pure Neumann equation is solvable exactly for loads annihilating constants and the solutions differ by constants. Zero lifts give the homogeneous problems.",
+      "assumptions": [
+        "Use the symmetric two-endpoint kernel of (3.8) and regional volume $\\mu$ of finite positive mass on the bounded open domain. Each nonnegative measurable radial row has second moment equal to the dimension, vanishes at and beyond its positive horizon, and the horizon is at most one and no larger than the distance to the complement. Let $W$ be the bond measure, the kernel times $\\mu\\otimes\\mu$.",
+        "There is a probability $\\nu\\le M\\mu$ and a plan $\\pi$ with $\\pi_1=\\mu$, $\\pi_2\\le\\rho\\mu+B\\nu$, $\\pi\\le C W$ and $\\nu\\otimes\\nu\\le D W$, for finite nonnegative constants with $\\rho<1$. The loads are continuous on the graph. Boundary data are supplied as a lift or as the auxiliary function and corrected load of (3.19)."
+      ],
+      "locator": "Published SIAM edition, pp. 1055–1063, (3.8)–(3.14), Propositions 3.1 and 3.3, Lemma 3.2, (3.18)–(3.21) and §3.4.",
+      "scope": "This version supplies a sufficient geometric condition for the weak problems. The transport comparison is an additional assumption. No general trace theorem, existence of lifts for arbitrary boundary data or pointwise strong equation is asserted.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "§3.1–3.4, (3.12)",
+      "importance": "The normalization for Neumann data and the graph closure for Dirichlet data handle the constant mode in different ways.",
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/18M1184576",
+      "sourceVersion": "Published version (2019)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The earlier version accepted the desired gap as an input. Here all four measure comparisons are independent of the unknown field. No uniform passage from convergence on fixed interior subdomains to convergence on the whole domain is needed.",
+        "A second proof constructs the plan from a cell decomposition with a contracting parent inflow and bounded cost on adjacent pairs. A continuous scalar trace detecting the unit state suffices for Dirichlet exclusion."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "B2-result-2@1",
       "visibility": "public",
       "paperId": "B2",
@@ -10041,6 +10068,33 @@
       "sourceUrl": "https://arxiv.org/pdf/1805.08817v1",
       "sourceVersion": "arXiv:1805.08817v1, 22 May 2018",
       "extractionStatus": "full_text_statement",
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "C7-result-7@2",
+      "visibility": "public",
+      "paperId": "C7",
+      "version": 2,
+      "title": "Interior Bessel regularity of the projected system with an explicit loss above two",
+      "statement": "For every interior cutoff $\\eta$, the localized field $v=\\eta u$ satisfies $[v]_{2s,2}\\le C_\\eta\\|f\\|_2$ in the Fourier seminorm. Each component belongs to the Bessel potential space $L^{2s,2}$ and to $L^{2s-t,2d/(d-2t)}$ for $0<t<\\min(1,2s,d/2)$. In particular if $2s<d$, then $v$ has order $s$ at exponent $2d/(d-2s)$.",
+      "assumptions": [
+        "Take a bounded domain in dimension $d\\ge 1$, $0<s<1$, the full untruncated kernel $|z|^{-d-2s}$ with directional projection and zero exterior values. Use square integrable forcing and the weak energy solution.",
+        "The cutoff is smooth with compact support in the domain. The Bessel assertions are for the localized components extended to the whole space."
+      ],
+      "locator": "arXiv:1805.08817v1, PDF pp. 17–18, Theorem 3.2 and its proof.",
+      "scope": "The full order $2s$ is retained at exponent two. The theorem gives a positive-order trade for larger exponents using only the square integrable data.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.2",
+      "importance": "The same cutoff argument supplies a range of improved integrability exponents and works for bounded even angular weights on double cones.",
+      "sourceUrl": "https://arxiv.org/pdf/1805.08817v1",
+      "sourceVersion": "arXiv:1805.08817v1, 22 May 2018",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The printed full-order estimate for $p>2$ remains open, including the extra-integrability branch above the critical exponent.",
+        "Only the authorized first arXiv version was used. No journal-edition comparison is asserted."
+      ],
       "priority": "support",
       "section": "theory"
     },
@@ -12961,6 +13015,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "C9-t2-2@2",
+      "visibility": "public",
+      "paperId": "C9",
+      "version": 2,
+      "title": "Seven properties of fractional Bessel potentials at exponent two",
+      "statement": "Compactly supported smooth tests are dense in the Hilbert chart, its dual has the unique norm-preserving opposite-order representation, and lowering order is contractive. The real convolution range at order $s$ belongs to the range of order $s-t$ at each $2\\le q\\le 2N/(N-2t)$ for $0<t<s$, $2t<N$. Every $0<\\mu\\le s-N/2$ gives a continuous representative with a global Hölder estimate. The range agrees with $W^{s,2}$. Its preimage satisfies $\\|w\\|_2^2\\le\\|u\\|_2^2+c_{N,2s}[u]_{W^{s,2}}^2\\le 2\\|w\\|_2^2$. For $0<\\epsilon<s$ the range at $s+\\epsilon$ lies in $W^{s,2}$, which lies in the range at $s-\\epsilon$.",
+      "assumptions": [
+        "Use $\\mathbb R^N$, $N\\ge1$, $p=2$, $0<s<1$. The complex chart uses the Fourier convention with angular factor $2\\pi$, with the physical range and difference criterion on real square integrable functions.",
+        "For (d) use a positive residual order and a finite subcritical upper exponent. For (e) use only strictly positive Hölder exponents."
+      ],
+      "locator": "arXiv:1403.7942v2, PDF p. 11, Definition 2.1 and Theorem 2.2(a)–(g).",
+      "scope": "The fractional Hilbert case of all seven clauses with explicit norm constants. Intermediate exponent conclusions are range inclusions.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.2",
+      "importance": "The same potential preimage construction turns the projected system estimate into a physical Bessel result and connects it to the jump energy.",
+      "sourceUrl": "https://arxiv.org/pdf/1403.7942v2",
+      "sourceVersion": "arXiv:1403.7942v2 (2016)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The general $p$ and integer-order statements remain outside this proof. It makes no assertion at the ambiguous $\\mu=0$ endpoint.",
+        "The physical square includes the positive Fourier normalization of the double integral. The proof gives both directions of the range criterion."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "C13-t2-3@1",
       "visibility": "public",
       "paperId": "C13",
@@ -13662,6 +13743,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "F5-t9-2@2",
+      "visibility": "public",
+      "paperId": "F5",
+      "version": 2,
+      "title": "Blow-up cones and the choice of boundary points",
+      "statement": "The limit $C$ minimizes the perimeter locally and $tC=C$ modulo null sets for every $t>0$. Its measure interior $U$ agrees with $C$ almost everywhere and is an open minimal cone with $0\\in\\partial U$. The measure boundary is a cone as well. For a representative chosen as in §4, exact equality $tC=C$ for every $t>0$ holds if and only if membership on the boundary is constant on each positive ray.",
+      "assumptions": [
+        "Let $n\\ge1$, $0<s<1$ and use the kernel $|x-y|^{-n-s}$ of §2. Let $E$ minimize in $B_1$ with $0$ on its measure boundary. Suppose $\\lambda_k E\\to C$ locally in $L^1$ as $\\lambda_k\\to+\\infty$. Take Lebesgue measurable sets.",
+        "The measure interior consists of points with a ball contained in the set up to a null set. The §4 convention includes that interior and excludes the measure interior of the complement."
+      ],
+      "locator": "arXiv:0905.1183v1, §4, p. 6 and Theorem 9.2, p. 27.",
+      "scope": "The homogeneity conclusion is literal for the canonical open representative. The characterization identifies exactly when it also holds for the specified representative.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 9.2",
+      "importance": "The same minimal class gives pointwise geometric information once the boundary convention is fixed.",
+      "sourceUrl": "https://arxiv.org/pdf/0905.1183v1",
+      "sourceVersion": "arXiv:0905.1183v1 (2009)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Changing a boundary point does not change the perimeter or local convergence. If the limiting interface has a nonzero point, adding only that point to the open representative preserves the two conventions of §4 but breaks equality under doubling."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "F5-t9-4@1",
       "visibility": "public",
       "paperId": "F5",
@@ -14036,6 +14143,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "E2-t1-2@2",
+      "visibility": "public",
+      "paperId": "E2",
+      "version": 2,
+      "title": "Double-ball weak Harnack estimate for a nonnegative source",
+      "statement": "Let $t_0=(p-1)(1+(p-1)sp/(np))$. Then $p-1<t_0<n(p-1)/(n-sp)$. For every $0<t\\le t_0$, $|u|^t$ is integrable on $B_r$ and its mean to the power $1/t$ is at most $C\\operatorname{ess\\,inf}_{B_{2r}}u+C(r/R)^{sp/(p-1)}\\operatorname{Tail}(u_-,x_0,R)$. The constant is independent of the solution, center, radii and source.",
+      "assumptions": [
+        "Take $0<s<1$, $1<p<n/s$, $0<4r\\le R$, $B_R(x_0)\\subseteq\\Omega$ and $u\\ge0$ almost everywhere there. Use Euclidean volume or a fixed Haar normalization.",
+        "Assume the weak fractional power equation for every compactly supported nonnegative energy test with a measurable nonnegative right-hand side, local energy and finite exterior tails. Normalize the kernel between $|x-y|^{-n-sp}$ and $L|x-y|^{-n-sp}$, $L\\ge1$."
+      ],
+      "locator": "CVGMT manuscript (2014), PDF p. 2, Theorem 1.2, (1.6) and pp. 23–24.",
+      "scope": "An explicit gain above the natural exponent for supersolutions represented by a nonnegative density.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 1.2",
+      "importance": "The larger ball in the infimum and the true outer radius of the negative tail are both retained.",
+      "sourceUrl": "https://cvgmt.sns.it/media/doc/paper/2385/DiCastro-Kuusi-Palatucci_JFA_2014.pdf",
+      "sourceVersion": "CVGMT manuscript (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The full subcritical interval above $t_0$ and $R/4<r\\le R/2$ are not covered. The infimum is essential on the original double ball.",
+        "General distributional supersolutions without a source representative remain open."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "E2-t2-2@2",
       "visibility": "public",
       "paperId": "E2",
@@ -14320,6 +14454,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "E3-t7-1@2",
+      "visibility": "public",
+      "paperId": "E3",
+      "version": 2,
+      "title": "Weak Harnack after freezing the nonlinear law with a nonnegative density",
+      "statement": "Let $t_0=(p-1)(1+(p-1)sp/(np))$. Then $p-1<t_0<n(p-1)/(n-sp)$. For every $0<t\\le t_0$, $|u|^t$ is integrable on $B_r$ and its mean to the power $1/t$ is at most $C\\operatorname{ess\\,inf}_{B_{2r}}u+C(r/R)^{sp/(p-1)}\\operatorname{Tail}(u_-,x_0,R)$. The constant is independent of the solution, center, radii and source.",
+      "assumptions": [
+        "Take $0<s<1$, $1<p<n/s$, $0<4r\\le R$, $B_R(x_0)\\subseteq\\Omega$ and $u\\ge0$ almost everywhere there. Use Euclidean volume or a fixed Haar normalization.",
+        "Use the continuous nonlinear law of (1.16) and the two-sided power and kernel bounds with $L\\ge1$, on an open domain. Assume global energy and the equation on compactly supported smooth tests with a continuous nonnegative compactly supported density."
+      ],
+      "locator": "arXiv:1406.7432v1, PDF p. 37, Theorem 7.1 and (1.16).",
+      "scope": "The nonlinear flux is treated on the original smooth tests and then reduced to a normalized power equation with controlled ellipticity.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 7.1",
+      "importance": "The larger ball in the infimum and the true outer radius of the negative tail are both retained.",
+      "sourceUrl": "https://arxiv.org/pdf/1406.7432v1",
+      "sourceVersion": "arXiv:1406.7432v1 (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The full subcritical interval above $t_0$ and $R/4<r\\le R/2$ are not covered. The infimum is essential on the original double ball.",
+        "A positive singular residual is outside this version. The continuous density is a condition on the supersolution residual."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "E4-t1-4@1",
       "visibility": "public",
       "paperId": "E4",
@@ -14505,6 +14666,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "E5-t2-1@2",
+      "visibility": "public",
+      "paperId": "E5",
+      "version": 2,
+      "title": "Unique homogeneous energy pair for bounded integrable data",
+      "statement": "There is a unique energy pair up to null sets in time. The boundary component has a unique $L^1$-continuous representative on $[0,\\infty)$ with $\\|u(t)\\|_\\infty\\le\\|f\\|_\\infty$ at every time. Any competing trace and its bulk field agree almost everywhere in time with the constructed pair.",
+      "assumptions": [
+        "Take $m>0$ and signed $f\\in L^1(\\mathbb R^N)\\cap L^\\infty(\\mathbb R^N)$, $N\\ge1$.",
+        "Use the half-space harmonic extension for $\\partial_t u+(-\\Delta)^{1/2}(|u|^{m-1}u)=0$. Replace the bulk $H^1$ requirement in Definition 2.2 by square integrable Dirichlet energy on each finite time interval starting at zero. Keep the signed trace relation, initial trace and weak identities."
+      ],
+      "locator": "arXiv:1001.2383v1, pp. 5–6, (2.1)–(2.2), Definition 2.2 and Theorem 2.1.",
+      "scope": "The initial data may change sign. Agreement of the extension fields is proved even when the two competing boundary traces use different representatives.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.1",
+      "importance": "The trace and bulk equations should determine one solution class independently of how a measurable boundary trace is represented.",
+      "sourceUrl": "https://arxiv.org/pdf/1001.2383v1",
+      "sourceVersion": "arXiv:1001.2383v1 (2010)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The registered manuscript requires the full inhomogeneous bulk norm. The revised result controls the gradient in the homogeneous completion. No integrability claim on the bulk value is inferred."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "E5-t2-2@1",
       "visibility": "public",
       "paperId": "E5",
@@ -14527,6 +14714,33 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "E5-t2-2@2",
+      "visibility": "public",
+      "paperId": "E5",
+      "version": 2,
+      "title": "Conservation, contraction and pointwise positivity for the energy solution",
+      "statement": "The continuous trace conserves mass. It preserves order and contracts $L^1$ distances. It has a representative jointly Hölder continuous on each $\\mathbb R^N\\times[\\tau,\\infty)$ for $\\tau>0$, with one exponent for every strip. This representative is unique among continuous versions at each positive time. It is nonnegative everywhere there and strictly positive at each point exactly when $f\\ne0$.",
+      "assumptions": [
+        "Take $m>(N-1)/N$ and $0\\le f\\in L^1\\cap L^\\infty$. Use the continuous energy representatives for comparisons.",
+        "Use the half-space harmonic extension for $\\partial_t u+(-\\Delta)^{1/2}(|u|^{m-1}u)=0$. Replace the bulk $H^1$ requirement in Definition 2.2 by square integrable Dirichlet energy on each finite time interval starting at zero. Keep the signed trace relation, initial trace and weak identities."
+      ],
+      "locator": "arXiv:1001.2383v1, p. 6, Definition 2.2 and Theorem 2.2(i)–(v).",
+      "scope": "All properties hold for the same solution. Strict positivity excludes zero initial mass. The Hölder exponent is independent of the waiting time.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.2",
+      "importance": "Fixing the representative gives an unambiguous pointwise meaning to strict positivity and includes the exceptional zero solution.",
+      "sourceUrl": "https://arxiv.org/pdf/1001.2383v1",
+      "sourceVersion": "arXiv:1001.2383v1 (2010)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The registered manuscript requires the full inhomogeneous bulk norm. The revised result controls the gradient in the homogeneous completion. No integrability claim on the bulk value is inferred.",
+        "The zero datum is allowed in the statement on p. 6. Its trajectory stays zero. Pointwise values at positive times are specified by the continuous spatial representative."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "E5-t2-3@1",
@@ -14674,6 +14888,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "E5-t3-2@2",
+      "visibility": "public",
+      "paperId": "E5",
+      "version": 2,
+      "title": "Joint construction and ordered contraction in Dirichlet energy",
+      "statement": "A single pair of solution maps gives $u(t)\\in L^1\\cap L^\\infty$ and the extension with finite Dirichlet energy up to every finite time. For all $0\\le s\\le t$, $\\|(u(t)-v(t))_+\\|_1\\le\\|(u(s)-v(s))_+\\|_1\\le\\|(f-g)_+\\|_1$. The essential supremum of the trace is bounded by that of its datum.",
+      "assumptions": [
+        "Take $m>0$ and signed $f\\in L^1(\\mathbb R^N)\\cap L^\\infty(\\mathbb R^N)$, $N\\ge1$.",
+        "Use the half-space harmonic extension for $\\partial_t u+(-\\Delta)^{1/2}(|u|^{m-1}u)=0$. Replace the bulk $H^1$ requirement in Definition 2.2 by square integrable Dirichlet energy on each finite time interval starting at zero. Keep the signed trace relation, initial trace and weak identities."
+      ],
+      "locator": "arXiv:1001.2383v1, p. 6, Definition 2.2 and p. 12, Theorem 3.2, (3.12).",
+      "scope": "One construction on the entire space of bounded integrable signed data. The estimates hold at every pair of nonnegative times.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.2",
+      "importance": "The same choice of solutions must work for every comparison, including the comparison between nonzero times.",
+      "sourceUrl": "https://arxiv.org/pdf/1001.2383v1",
+      "sourceVersion": "arXiv:1001.2383v1 (2010)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The registered manuscript requires the full inhomogeneous bulk norm. The revised result controls the gradient in the homogeneous completion. No integrability claim on the bulk value is inferred."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "E5-t5-1@1",
       "visibility": "public",
       "paperId": "E5",
@@ -14744,6 +14984,33 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "E5-t5-3@2",
+      "visibility": "public",
+      "paperId": "E5",
+      "version": 2,
+      "title": "Hölder regularity on positive strips and an initial jump obstruction",
+      "statement": "There is an exponent $0<\\alpha<1$ and a representative jointly $\\alpha$-Hölder on $\\mathbb R^N\\times[\\tau,\\infty)$ for every $\\tau>0$. Its spatial values at every positive time are uniquely determined by continuity. In dimension one the datum $\\mathbf 1_{(0,1)}$ yields a bounded nonnegative energy solution for which no positive spatial Hölder exponent admits a common constant for all positive times.",
+      "assumptions": [
+        "Take $(N-1)/N<m<1$ and a bounded nonnegative weak energy trace with integrable initial data.",
+        "Use the half-space harmonic extension for $\\partial_t u+(-\\Delta)^{1/2}(|u|^{m-1}u)=0$. Replace the bulk $H^1$ requirement in Definition 2.2 by square integrable Dirichlet energy on each finite time interval starting at zero. Keep the signed trace relation, initial trace and weak identities."
+      ],
+      "locator": "arXiv:1001.2383v1, p. 6, Definition 2.2 and p. 19, Theorem 5.3.",
+      "scope": "The exponent works on every strip, with a constant allowed to depend on the waiting time. The positive result also applies to larger supercritical powers.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.3",
+      "importance": "The difference between interior regularity and a uniform estimate up to the initial time affects which initial data are admissible.",
+      "sourceUrl": "https://arxiv.org/pdf/1001.2383v1",
+      "sourceVersion": "arXiv:1001.2383v1 (2010)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The initial jump is realized by a solution of this equation with a bounded integrable nonnegative datum. The negative conclusion holds for every choice of representatives of its time slices.",
+        "The registered manuscript requires the full inhomogeneous bulk norm. The revised result controls the gradient in the homogeneous completion. No integrability claim on the bulk value is inferred."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "E5-t5-4@1",
@@ -14835,6 +15102,32 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "E6-t2-2@2",
+      "visibility": "public",
+      "paperId": "E6",
+      "version": 2,
+      "title": "Supercritical estimates with explicit stability and regularity ranges",
+      "statement": "The solution has $\\partial_tu\\in L^\\infty((\\tau,\\infty),L^1)$ for every $\\tau>0$, conserves mass, contracts positive differences and has nonincreasing $L^p$ norms for $1\\le p\\le\\infty$. For finite $p\\ge1$ it obeys (2.1) with $\\gamma_p=(m-1+\\sigma p/N)^{-1}$ and $\\delta_p=\\sigma p\\gamma_p/N$. Nonzero nonnegative data give strict positivity, while zero data stay zero. On every positive time strip there is joint Hölder regularity for either fixed sign or for arbitrary data when $m=1$. Dependence on $(\\sigma,m,f)$ is continuous in $L^1$ uniformly on compact time intervals. With both parameters fixed, the data estimate $\\|u(t)-v(t)\\|_1\\le\\|f-g\\|_1$ holds uniformly for all times.",
+      "assumptions": [
+        "Let $0<\\sigma<2$, $m>(N-\\sigma)_+/N$ and $f\\in L^1(\\mathbb R^N)$. Use the signed power, Fourier energy and test equation of Definition 3.1. In the smoothing estimate use $f\\in L^p$."
+      ],
+      "locator": "arXiv:1104.0306v1, pp. 5–6, Theorem 2.2(i)–(viii), (2.1), and p. 8, Definition 3.1.",
+      "scope": "The mass, derivative, smoothing, contraction and dependence estimates include arbitrary signed data. The regularity clause for genuinely sign-changing data is proved at the linear power.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.2",
+      "importance": "Separating the quantified time ranges preserves the global contraction while making the joint parameter statement checkable.",
+      "sourceUrl": "https://arxiv.org/pdf/1104.0306v1",
+      "sourceVersion": "arXiv:1104.0306v1 (2011)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "For changing parameters, the path topology is uniform convergence on compact time intervals. A supremum over the whole ray is retained for perturbations of the datum alone.",
+        "Zero data are excluded only in the strict positivity clause. Regularity of sign-changing data for nonlinear powers above one remains outside this revision."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "E6-t2-3@1",
@@ -15180,6 +15473,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "E6-t9-2@2",
+      "visibility": "public",
+      "paperId": "E6",
+      "version": 2,
+      "title": "Regularity before extinction with the initial layer separated",
+      "statement": "For some $0<\\alpha<1$ there is a representative jointly $\\alpha$-Hölder on $\\mathbb R^N\\times[\\tau,\\infty)$ for every $\\tau>0$. At each positive time it is the unique continuous spatial representative and it is strictly positive through $T$. Even a solution surviving at $T=2$ can fail every uniform spatial Hölder estimate on $(0,2)$.",
+      "assumptions": [
+        "Take $0<\\sigma<2$, $m>0$, a nonnegative strong Fourier solution and $u(T)\\ne0$. Use the data hypotheses of Section 9. For $m\\le(N-\\sigma)_+/N$ require integrability at some $p>(1-m)N/\\sigma$ in addition to $L^1$."
+      ],
+      "locator": "arXiv:1104.0306v1, p. 28, opening of Section 9, and p. 30, Theorem 9.2.",
+      "scope": "The regularity is global in space and uniform for each positive waiting time. The obstruction to a uniform estimate concerns the initial layer, independently of extinction.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 9.2",
+      "importance": "Survival ensures positivity on the indicated times, while regularity at initial time depends on the data.",
+      "sourceUrl": "https://arxiv.org/pdf/1104.0306v1",
+      "sourceVersion": "arXiv:1104.0306v1 (2011)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The one-dimensional example has power and order one. Its initial trace is the indicator of the unit interval. Mass conservation proves survival at time two.",
+        "The same exponent works on all strips. No conclusion about convergence of a single Hölder constant as the waiting time decreases is assumed."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "E6-t9-3@1",
       "visibility": "public",
       "paperId": "E6",
@@ -15481,6 +15800,33 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "E8-t2-3@2",
+      "visibility": "public",
+      "paperId": "E8",
+      "version": 2,
+      "title": "The unique attracting profile under the two Dirichlet Green bounds",
+      "statement": "There is a unique bounded positive profile $S$ normalized by $G S=(m-1)S^m$. The separated solution $U(\\tau)=\\tau^{-1/(m-1)}S$ is unique among nonzero solutions of this form up to null sets. For every nonzero solution, $\\tau^{1/(m-1)}\\|u(\\tau)-U(\\tau)\\|_\\infty$ and $\\|e^{t/(m-1)}u(e^t)-S\\|_\\infty$ tend to zero. Moreover $S^m\\ge c\\Phi_1$ for some $c>0$.",
+      "assumptions": [
+        "Take $m>1$ and the bounded-domain Dirichlet energy with normal contractions. Use the bounded-source inverse identity (27) and a symmetric nonnegative measurable Green kernel. In (29) take $\\gamma=1$ for spectral data or $\\gamma=s$ for restricted data, with $0<s<1$, $2s<N$ and bounded positive $\\Phi_1$. Use domain volume or measurable coordinates with image measure dominated by volume.",
+        "Work with nonnegative solutions in the positive-time strong formulation, with integrable slices, almost everywhere continuous time representatives, the integrated dual equation and absolutely continuous segments with integrable velocity satisfying the energy equation. Assume at least one trajectory is nonzero at some positive time."
+      ],
+      "locator": "Published version, PDF p. 6, Theorem 2.3, (16)–(17), and p. 9, (27)–(30).",
+      "scope": "Both exponents in the Green estimate give the same profile theorem and essential supremum convergence. The inverse, kernel bounds and positive-time formulation are operator inputs.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.3",
+      "importance": "The upper bound provides a uniform tail estimate on the actual domain and the lower bound controls the profile near the boundary.",
+      "sourceUrl": "https://www.aimsciences.org/data/article/export-pdf?id=d341b0ba-3600-4cbf-8f1a-567e2ef6fee1",
+      "sourceVersion": "Published version (2015)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The spectral and restricted cases are conditional on their stated Green and energy facts. The proof does not identify every abstract dual solution with a strong representative or derive the kernel inequalities from the operator definition.",
+        "No power bound is substituted for a logarithmic kernel at the critical dimension."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "E8-t2-5@2",
@@ -16212,6 +16558,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "H3-t5-1@2",
+      "visibility": "public",
+      "paperId": "H3",
+      "version": 2,
+      "title": "The inverse-clock equation at the measured stable scale",
+      "statement": "The scaling limit $A(E(t))$ has density $h$ from (4.7). For each $s>0$, put $D(s)=-\\log\\int_0^\\infty e^{-sx}g_\\beta(x)\\,dx$. Then $D(s)>0$. The time-Laplace weak equation $\\partial_t^\\beta h=kLh+\\delta_0 t^{-\\beta}/\\Gamma(1-\\beta)$ holds exactly for $k=s^\\beta/D(s)$. In particular the printed equation holds at unit clock scale. Exactly one positive multiplicative rescaling of the waiting-time normalization, with its corresponding inverse schedule, gives that unit equation.",
+      "assumptions": [
+        "Use the independent jump and waiting-time domains of attraction of Theorem 4.2. The spatial limit is a càdlàg operator Lévy motion with the stationary scaled increment laws and measurable, normalized densities $p$. Take $0<\\beta<1$. The increasing independent-increment stable clock has positive unit value with density $g_\\beta$ and its scale in (2.3) is free.",
+        "Use the convolution generator on transformed measures, tested against the bounded continuous unit ball. The positive normalizers $b_n$ and asymptotic inverse $q$ satisfy $r b_{\\lfloor q(r)\\rfloor}\\to 1$. Multiplying the clock by $a$ replaces the schedule by $q(ar)$."
+      ],
+      "locator": "Published edition, pp. 624, 633, 636–637. Equation (2.3), Corollary 4.2, (4.7), (5.4) and Theorem 5.1.",
+      "scope": "The derivative in (5.4) is defined by its Laplace multiplier as in the paper. The generator is evaluated by a right derivative of the transformed forward convolution in bounded continuous tests.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.1",
+      "importance": "A single transform value calibrates the coefficient without assuming the inverse-clock series.",
+      "sourceUrl": "https://www.stt.msu.edu/~mcubed/LimitCTRW.pdf",
+      "sourceVersion": "Published version (2004)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The proof on p. 637 uses a unit Laplace exponent. The positive multiplicative freedom in (2.3) changes that exponent. This version keeps the same spatial generator and accounts for that freedom."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "H5-t2-3@1",
       "visibility": "public",
       "paperId": "H5",
@@ -16233,6 +16605,32 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "H5-t2-3@2",
+      "visibility": "public",
+      "paperId": "H5",
+      "version": 2,
+      "title": "Joint law with the initial atom separated",
+      "statement": "At $t=\\tau$ the joint law of $(X_{t-},Y_t,V_{t-},R_t)$ is the point mass at $(\\chi,\\chi,0,0)$, and the jump integral is zero. At every $t\\ge\\tau$ it is the sum of the exact-hit diagonal law and the occupation integral of the jumps. A jump $(y,w)$ from $(x,s)$ with $\\tau\\le s\\le t$ and $w\\ge t-s$ contributes $(x,x+y,t-s,w-(t-s))$. For $t>\\tau$, the diagonal term takes the printed form $\\gamma(x,t)u^{\\chi,\\tau}(x,t)\\,dx$ under the continuous crossing identity.",
+      "assumptions": [
+        "Use the measurable canonical Feller family of §2 with regular paths, a strictly increasing unbounded clock and a measurable jump law with finite positive-threshold tails. Use the nonnegative jump compensation identity (2.11) with diffuse operational time. Test the law on bounded Borel functions.",
+        "Only for the density form at a later time, assume Proposition 2.2 for the law of the position on exact hits at that time. The general decomposition and the initial law do not require this density."
+      ],
+      "locator": "Published edition, pp. 1704–1708, (2.11), Proposition 2.2 and Theorem 2.3.",
+      "scope": "The proof makes the initial value separate. The diagonal law is given without assuming a density. Its density representation invokes the earlier crossing identity only at strictly later times.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.3",
+      "importance": "The initial condition has unit mass even when a continuous density term cannot supply it.",
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/fddCTRW.pdf",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "At the initial time, the occupation of a single clock level vanishes. With zero drift the printed density contribution vanishes too, so the unsplit expression has mass zero even for the unit test."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "H5-t3-1@1",
@@ -16281,6 +16679,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "H5-t3-2@2",
+      "visibility": "public",
+      "paperId": "H5",
+      "version": 2,
+      "title": "Conservative lagging transitions at every age",
+      "statement": "Keep (3.3) at age zero and at positive ages $v$ with $K(x,s-v)(\\mathbb R^d\\times[v,\\infty))>0$. Otherwise set $\\widehat P_{s,t} f(x,v)=f(x,v+t-s)$. These operators preserve constants, map bounded Borel payoffs to bounded Borel payoffs without increasing the bound, and satisfy $\\widehat P_{a,s}\\widehat P_{s,t}=\\widehat P_{a,t}$ at every nonnegative age. At the observed age they agree almost surely with (3.3) and give the conditional expectation for the lagging position and age.",
+      "assumptions": [
+        "Use the canonical measurable Feller family, regular càdlàg paths with a strictly increasing unbounded clock, and the jump law $K$ of §2. Assume measurable jump integration, finite tails above each positive threshold and the predictable nonnegative compensation rule. Take bounded Borel payoffs.",
+        "For composition use $a\\le s\\le t$. For conditioning start at $\\tau\\le s$ and use the completed strict pre-passage field at $s$."
+      ],
+      "locator": "Published edition, pp. 1709–1710 and 1717–1721, (3.2)–(3.3) and Theorem 3.2.",
+      "scope": "Only the zero-tail branch at positive ages changes. The survival threshold in the original operator remains closed.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.2",
+      "importance": "The choice at impossible ages preserves the composition law without changing any observed transition.",
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/fddCTRW.pdf",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The original mass at a positive age is one exactly when its conditioning tail has positive mass. This holds almost surely at the observed age but can fail at a formal state."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "H5-t4-1@1",
       "visibility": "public",
       "paperId": "H5",
@@ -16302,6 +16726,32 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "H5-t4-1@2",
+      "visibility": "public",
+      "paperId": "H5",
+      "version": 2,
+      "title": "Elapsed-time transitions from a translation-stable generator core",
+      "statement": "Both augmented processes have homogeneous conditional transitions. Over elapsed time $d$, a positive residual $r>d$ decreases to $r-d$, otherwise the leading pair restarts for $d-r$. A zero age gives a fresh lagging pair. At age $v>0$ with positive tail, (4.2) uses survival for $w\\ge v+d$ and restarts from $x+y$ for $v+d-w$ when $v\\le w<v+d$, using the normalized mark law on $w\\ge v$. At a zero tail keep $x$ and increase age to $v+d$.",
+      "assumptions": [
+        "Use the canonical measurable Feller family, regular càdlàg paths with a strictly increasing unbounded clock, and the jump law $K$ of §2. Assume measurable jump integration, finite tails above each positive threshold and the predictable nonnegative compensation rule. Take bounded Borel payoffs.",
+        "Use the clock-independent coefficients and jump kernel of §4. Require a core stable under clock translations whose graph under the displayed differential and jump formula closes to the generator graph."
+      ],
+      "locator": "Published edition, pp. 1702–1703 and 1710–1711, §4, Theorem 4.1 and (4.1)–(4.2).",
+      "scope": "The domain assumption justifies the passage from clock-independent coefficients to commutation with the generator. The elapsed-time laws on the observed states agree with the original formulas. Impossible ages use the conservative extension of Theorem 3.2.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.1",
+      "importance": "A condition on the generator domain gives time homogeneity while keeping the jump threshold and the elapsed restart times explicit.",
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/fddCTRW.pdf",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Clock independence of the coefficients alone does not specify a generator domain. The graph-core condition replaces a separate assumption of commutation or a stochastic differential equation representation."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "H6-t1-1@1",
@@ -16476,6 +16926,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "N11-t9@2",
+      "visibility": "public",
+      "paperId": "N11",
+      "version": 2,
+      "title": "Fractional quadrature with explicit distance bands and coordinate orders",
+      "statement": "On a normalized panel write the signed integrand as $wD^{-1-s}$, with squared distance $D\\in[L,H]$. Put $m=(H+L)/2$, $r=H/(H+L)$ and $q=1-L/H$. Its absolute quadrature error is bounded by $2m^{-1-s} M_s(r) q^{2k}$, where $M_s(r)$ is the sum of absolute binomial terms at radius $r$. Multiply by $h^{2-2s}$ on a regularized touching panel, by the product of areas on a separated volume pair and by area times edge length times $\\sqrt H$ for the separated normal term. For a gap $d>0$ and summed diameters $\\delta$, the band $[d^2,(d+\\delta)^2]$ gives $q\\le 2\\delta/d$.",
+      "assumptions": [
+        "Take $0<s<1$. The exact and quadrature laws are probability measures, with measurable $|w|\\le1$ and $0<L\\le D\\le H$ under both. Absorb the sign of the boundary projection into its normalized amplitude. Include fixed multipliers separately.",
+        "Match the moments of $w(D/m-1)^i$ for $0\\le i<2k$. If amplitude and squared distance have coordinate degrees at most three and two, respectively, exactness through degree $2K-1$ in each coordinate suffices for $K\\ge2k+1$."
+      ],
+      "locator": "arXiv:1708.03912v1, Appendix B, PDF pp. 39–40, Theorem 9, referring to (23)–(24).",
+      "scope": "A positive quadrature theorem for the fractional kernel itself with explicit panel normalization, orders and constants.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 9",
+      "importance": "The gap controls a geometric ratio strictly below one, and the edge length and the normal projection have separate factors.",
+      "sourceUrl": "https://arxiv.org/pdf/1708.03912v1",
+      "sourceVersion": "arXiv:1708.03912v1 (2017)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The distance band refers to the regularized factor on touching panels. Verifying the band after a specific singular change of variables remains an input.",
+        "The coordinate order is a sufficient condition for the weighted moments. No claim is made that it attains the original rate in every coordinate or that all printed edge factors agree."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "N11-t10@1",
       "visibility": "public",
       "paperId": "N11",
@@ -16496,6 +16973,34 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "N11-t10@2",
+      "visibility": "public",
+      "paperId": "N11",
+      "version": 2,
+      "title": "Consistency from fractional moment rules with four separate maxima",
+      "statement": "For the assembled planar affine forms, $|a(u,v)-a_Q(u,v)|$ is bounded by $\\big[144(Mn/c)(B_T+B_{NT})+36(P\\sqrt n/b)(D_T+D_{NT})\\big]\\|u\\|_{P_1}\\|v\\|_{P_1}$. In each touching or separated class take the maximum of the summed absolute panel bounds divided by the smaller area for two cells or by the cell area for a boundary pair. Include zero in each maximum.",
+      "assumptions": [
+        "Use finite element and edge sets, at most three active nodes per triangle and the affine mass norm $\\|u\\|_{P_1}^2=\\sum_K A_K(\\sum_i u_i^2+(\\sum_i u_i)^2)/12$ with the inner sums on that triangle.",
+        "The positive areas sum to at most $M$ and satisfy $nA_K\\ge c>0$. Edge lengths sum to at most $P$ and satisfy $\\sqrt n\\,\\ell_e\\ge b>0$.",
+        "Each matrix entry is a finite signed sum of the normalized panels of the revised Theorem 9. Use its distance and moment assumptions, allowing individual orders. Include the absolute physical multipliers in the panel bounds."
+      ],
+      "locator": "arXiv:1708.03912v1, Appendix B, PDF pp. 40–42, Theorem 10 and the two counting estimates in its proof.",
+      "scope": "The four-term consistency estimate for the explicitly normalized quadrature, using the exact affine mass formula and separate mesh size bounds.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 10",
+      "importance": "An individual panel estimate now feeds into the full assembled error, including the boundary count with square root growth.",
+      "sourceUrl": "https://arxiv.org/pdf/1708.03912v1",
+      "sourceVersion": "arXiv:1708.03912v1 (2017)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The edge count follows from the lower length bound and the perimeter. An arbitrary graded mesh need not satisfy it.",
+        "The scheme uses the stated panel conditions. The original implicit quadrature conventions and their exact constants are not assumed verified."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "N14-t4-1@2",
@@ -17215,6 +17720,32 @@
       "claimKind": "theorem"
     },
     {
+      "id": "H7-t4-1@2",
+      "visibility": "public",
+      "paperId": "H7",
+      "version": 2,
+      "title": "Fully discrete rates with the corrected mass coefficient",
+      "statement": "With $b_0$ multiplying the current mass in (4.6), the finite table equals the $\\mathrm{L}1$ increment scheme (1.3). Both data classes admit solutions. At $t_n=n\\tau$ for every $1\\le n\\le N$, the $L^2$ error is at most $C(\\tau t_n^{\\alpha-1}+h^{\\beta-1+\\delta})\\|Av\\|$ for $v\\in D(A)$ with Ritz data, and $C(\\tau/t_n+h^{\\beta-1+\\delta}t_n^{-\\alpha})\\|v\\|$ for $L^2$ data with orthogonal projection.",
+      "assumptions": [
+        "Use (4.1) on $(0,1)$ with zero forcing, $0<\\alpha<1$, $3/2<\\beta<2$, $1-\\beta/2\\le\\delta<1/2$, step $\\tau>0$, and the continuous piecewise linear space on the uniform mesh $h=1/M$. Use the integrated continuous equation with its initial trace.",
+        "Take the weights $b_j=((j+1)^{1-\\alpha}-j^{1-\\alpha})/\\Gamma(2-\\alpha)$ for $0\\le j<N$. Only the current mass coefficient changes from $1$ to $b_0$ in (4.6)."
+      ],
+      "locator": "UCL revised manuscript, (1.3), pp. 18–19, (4.6) and Theorem 4.1(a)–(b).",
+      "scope": "Both rates hold for the corrected finite history, with one constant independent of the time and space grids. The statement includes the first step as well as the printed range.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.1",
+      "importance": "The history actually used by a solver must match the increment weights before transferring convergence rates.",
+      "sourceUrl": "https://discovery.ucl.ac.uk/id/eprint/1459965/1/fracL1scheme_IMA_rev.pdf",
+      "sourceVersion": "Revised manuscript in the UCL repository (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The UCL manuscript uses the identity on the current mass with the unscaled history. Dividing a normalized equation by the leading weight would change the other coefficients too. The journal numbering is separate."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "H8-t2-1@2",
       "visibility": "public",
       "paperId": "H8",
@@ -17659,6 +18190,34 @@
       "claimKind": "theorem"
     },
     {
+      "id": "F2-t6-1@2",
+      "visibility": "public",
+      "paperId": "F2",
+      "version": 2,
+      "title": "Almgren frequency for the weighted mixed problem in polar variables",
+      "statement": "Write $d=n+a$, $H(r)=r^d\\|U(r)\\|^2$ and $D(r)=\\int_0^r t^d(\\|V(t)\\|^2+t^{-2}\\|P(t)\\|^2)\\,dt$. Then $rD(r)/H(r)$ is nondecreasing. It is identically $c$ if and only if $r^{-c}U(r)$ is independent of $r$.",
+      "assumptions": [
+        "Use weighted angular Hilbert spaces on the half sphere with trace $U$, radial derivatives $V=U'$ and $A=V'$, angular gradient $P$ and $Q=P'$. Assume strong derivatives on positive radii, nonzero trace and finite energy on each interval from zero.",
+        "Use the mixed angular equation $r^2\\langle w,A\\rangle+dr\\langle w,V\\rangle=\\langle z,P\\rangle$ for admissible test and gradient pairs $(w,z)$. Both $(U,P)$ and $(V,Q)$ must be admissible at each radius.",
+        "The flux $r^d\\langle U,V\\rangle$ and balance $r^d(r\\|V\\|^2-\\|P\\|^2/r)$ tend to zero at the tip."
+      ],
+      "locator": "Published version, PDF pp. 13–14, pp. 1257–1258, Theorem 6.1, Lemma 6.2 and (6.2)–(6.4).",
+      "scope": "Both monotonicity and the equivalence with homogeneous angular profiles for the stated strong polar realization.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 6.1",
+      "importance": "The same angular equation supplies the surface identities used for an inhomogeneous frequency with a power floor.",
+      "sourceUrl": "https://www.math.uchicago.edu/~luis/preprints/Extension%20problem%20for%20the%20fractional%20laplacian.pdf",
+      "sourceVersion": "Published version (2007)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Testing by the radial derivative is explicit at changes of boundary type. The pointwise alternative at the equator alone has not been shown to imply it.",
+        "The weak angular equation and strong traces are inputs. The radial flux identity, variation identity and bulk integral equality are derived."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "F3-t3-1@1",
       "visibility": "public",
       "paperId": "F3",
@@ -17680,6 +18239,33 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "F3-t3-1@2",
+      "visibility": "public",
+      "paperId": "F3",
+      "version": 2,
+      "title": "Corrected frequency from the angular equation with controlled forcing",
+      "statement": "Let $H(r)=r^d\\|U(r)\\|^2$, $K=2a_0(|d-1|+1)$. For $C\\ge2(K+a_0)$ and $CR\\le1$, there is a nondecreasing representative on $(0,R)$ agreeing with $(r+Cr^2)(\\log\\max(H(r),r^{d+4}))'$ wherever the maximum is differentiable.",
+      "assumptions": [
+        "Write $d=n+a\\ge0$ and use the strong polar equation with the additional term $r^2\\langle w,f\\rangle$ on the right. The trace $U$, its first and second radial derivatives $V,A$, angular gradient $P$ and $Q=P'$ obey $r^2\\langle w,A\\rangle+dr\\langle w,V\\rangle=\\langle z,P\\rangle+r^2\\langle w,f\\rangle$ for admissible angular pairs, including $(U,P)$ and $(V,Q)$.",
+        "At every positive radius assume $\\|f\\|\\le a_0\\|V\\|$ and $|\\langle U,f\\rangle|\\le a_0\\langle U,V\\rangle$ with $a_0>0$. The flux $r^d\\langle U,V\\rangle$ and balance $r^d(r\\|V\\|^2-\\|P\\|^2/r)$ vanish in the limit at zero."
+      ],
+      "locator": "Published version, PDF p. 12, p. 436, (3.1)–(3.2) and Theorem 3.1. See also PDF pp. 33–34, pp. 457–458.",
+      "scope": "The corrected monotonicity including contacts with the floor for a specified class of polar solutions with first-order forcing control.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.1",
+      "importance": "This gives a sufficient condition directly on the source and angular data, avoiding a hypothesis on the derivative of the corrected quotient.",
+      "sourceUrl": "https://www.math.uchicago.edu/~luis/preprints/Obstacle%20problem%20for%20fractional%20laplacian-Inv.pdf",
+      "sourceVersion": "Published version (2008)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "This criterion does not derive the forcing bounds or admissible radial test from the original obstacle regularity. The correction depends explicitly on the forcing control.",
+        "Values at nondifferentiable contacts are assigned by the monotone representative."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "F3-t5-7@1",
@@ -18187,6 +18773,35 @@
       "claimKind": "theorem"
     },
     {
+      "id": "H4-t3-1@2",
+      "visibility": "public",
+      "paperId": "H4",
+      "version": 2,
+      "title": "Fractional Dirichlet problem from the ordinary killed transition",
+      "statement": "The unique zero-boundary solution with $u(0)=f$ satisfies $\\partial_t^\\beta u=\\Delta_Du$ in the uniform generator sense. At each $x$ the Caputo value is the right derivative at zero of the ordinary killed heat payoff of $u(t,\\cdot)$. Moreover $u(t,x)=\\mathbb E_x[f(X(E_t))\\mathbf 1_{\\{\\tau_D>E_t\\}}]=\\int T_D(r)f(x)\\,d\\mathcal L(E_t)(r)$.",
+      "assumptions": [
+        "Take the symmetric killed Dirichlet heat semigroup on the compact domain closure with a finite full-support measure and continuous boundary-zero representatives of a complete orthonormal eigenbasis. Assume a positive spectral gap, continuous $f$ in its strong generator domain and a continuous representative of $\\Delta_D f$ whose eigenfunction expansion converges absolutely and uniformly.",
+        "For killed Brownian motion use the heat normalization with generator $\\Delta$, continuous killed transitions representing the heat semigroup at deterministic positive times and a spatially independent clock.",
+        "Use $0<\\beta<1$ and the inverse of a stable subordinator of that order.",
+        "Compare bounded continuous states with measurable time derivative controlled by $Ct^{\\beta-1}$ at almost every spatial point and the equation in the strong spatial $L^2$ graph."
+      ],
+      "locator": "Published version, p. 987, Theorem 3.1, (3.1) and the killed heat representation.",
+      "scope": "The transition derivative and the averaged heat formula apply on the stated spectral domains. On a bounded interval the classical equation and both representations follow from Brownian motion and the sine data.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.1",
+      "importance": "The transition formula identifies the spatial derivative with an observable deterministic-time difference quotient at the starting point.",
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/MNV.pdf",
+      "sourceVersion": "Published version (2009)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The spatial generator is the right derivative of continuous representatives of the ordinary killed heat orbit in supremum norm. This does not assume an identification of generator domains with pointwise differentiability classes.",
+        "The interval proof uses first exit from the open interval and the actual Brownian increments. It needs no assumption of a clock density."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "H4-t3-6@1",
       "visibility": "public",
       "paperId": "H4",
@@ -18208,6 +18823,34 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "H4-t3-6@2",
+      "visibility": "public",
+      "paperId": "H4",
+      "version": 2,
+      "title": "The Caputo equation in the uniform generator domain",
+      "statement": "The unique solution starts at $f$, vanishes on the boundary and satisfies $\\partial_t^\\beta u=Lu$ for every positive time in the uniform norm. The Caputo integral exists at each point. The heat orbit of $f$ also has uniform right derivative $Lf$. At every start the solution is the expectation of $f(X(E_t))$ killed when $\\tau_D\\le E_t$.",
+      "assumptions": [
+        "Take the symmetric killed Dirichlet heat semigroup on the compact domain closure with a finite full-support measure and continuous boundary-zero representatives of a complete orthonormal eigenbasis. Assume a positive spectral gap, continuous $f$ in its strong generator domain and a continuous representative of $Lf$ whose eigenfunction expansion converges absolutely and uniformly.",
+        "Use an independent inverse stable clock of order $0<\\beta<1$. For the expectation use the ordinary killed transition for the initial datum at positive deterministic times.",
+        "Compare bounded continuous states with measurable time derivative controlled by $Ct^{\\beta-1}$ at almost every spatial point and the equation in the strong spatial $L^2$ graph."
+      ],
+      "locator": "Published version, pp. 996–998, Theorem 3.6 and (3.19).",
+      "scope": "The spatial derivative uses the actual deterministic heat semigroup. Uniqueness also covers competitors whose generator value is only specified almost everywhere.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.6",
+      "importance": "The uniform derivative supplies a pointwise spatial value even when the coefficients give no direct justification for termwise classical differentiation.",
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/MNV.pdf",
+      "sourceVersion": "Published version (2009)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The spatial generator is the right derivative of continuous representatives of the ordinary killed heat orbit in supremum norm. This does not assume an identification of generator domains with pointwise differentiability classes.",
+        "The deterministic spatial spectrum and heat transition are explicit inputs. No random-time formula is presumed."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "H4-t4-1@1",
@@ -18233,6 +18876,35 @@
       "claimKind": "theorem"
     },
     {
+      "id": "H4-t4-1@2",
+      "visibility": "public",
+      "paperId": "H4",
+      "version": 2,
+      "title": "The half-order and fourth-order equations for one killed heat solution",
+      "statement": "The same solution satisfies $\\partial_t^{1/2}u=\\Delta_Du$ and $\\partial_tu=\\Delta_D f/\\sqrt{\\pi t}+\\Delta_D^2u$ with $u(0)=f$ and $u=\\Delta_Du=0$ on the boundary. Each successive spatial value is the right derivative of the corresponding killed heat transition. The killed expectations at $E_t$ and $|Y_t|$ both equal $u(t,x)$.",
+      "assumptions": [
+        "Take the symmetric killed Dirichlet heat semigroup on the compact domain closure with a finite full-support measure and continuous boundary-zero representatives of a complete orthonormal eigenbasis. Assume a positive spectral gap, continuous $f$ in its strong generator domain and a continuous representative of $\\Delta_D f$ whose eigenfunction expansion converges absolutely and uniformly.",
+        "For killed Brownian motion use the heat normalization with generator $\\Delta$, continuous killed transitions representing the heat semigroup at deterministic positive times and a spatially independent clock.",
+        "Use an independent inverse stable clock of order $1/2$ and independent Brownian time of variance $2t$. For the payoff use the ordinary killed transition for $f$ at positive deterministic times.",
+        "Compare bounded continuous states with measurable time derivative controlled by $Ct^{-1/2}$ at almost every spatial point and the equation in the twice iterated strong spatial $L^2$ graph."
+      ],
+      "locator": "Published version, pp. 999–1000, Theorem 4.1, (4.1)–(4.2).",
+      "scope": "The general result uses two successive uniform Dirichlet generator derivatives. On a bounded interval the same state and time derivative solve both classical problems with uniqueness in each comparison class.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.1",
+      "importance": "The intermediate boundary condition belongs to the first Laplacian. It must survive the second application of the killed generator.",
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/MNV.pdf",
+      "sourceVersion": "Published version (2009)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The spatial generator is the right derivative of continuous representatives of the ordinary killed heat orbit in supremum norm. This does not assume an identification of generator domains with pointwise differentiability classes.",
+        "The interval result uses the actual first exit and independent Brownian motions. The variance convention gives the displayed factor in the source term."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "H4-t4-4@1",
       "visibility": "public",
       "paperId": "H4",
@@ -18254,6 +18926,34 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "H4-t4-4@2",
+      "visibility": "public",
+      "paperId": "H4",
+      "version": 2,
+      "title": "Two successive uniform heat derivatives and the fourth-order problem",
+      "statement": "For $t>0$, $u(t)$ and $Lu(t)$ lie in the uniform heat generator domain. The unique solution satisfies $\\partial_tu=Lf/\\sqrt{\\pi t}+L^2u$, $u(0)=f$, $Lu(0)=Lf$ and $u=Lu=0$ on the boundary. Its stopped expectations at $E_t$ and $|Y_t|$ coincide.",
+      "assumptions": [
+        "Take the symmetric killed Dirichlet heat semigroup on the compact domain closure with a finite full-support measure and continuous boundary-zero representatives of a complete orthonormal eigenbasis. Assume a positive spectral gap, continuous $f$ in its strong generator domain and a continuous representative of $Lf$ whose eigenfunction expansion converges absolutely and uniformly.",
+        "Use an independent inverse stable clock of order $1/2$ and independent Brownian time of variance $2t$. For the payoff use the ordinary killed transition for $f$ at positive deterministic times.",
+        "Compare bounded continuous states with measurable time derivative controlled by $Ct^{-1/2}$ at almost every spatial point and the equation in the twice iterated strong spatial $L^2$ graph."
+      ],
+      "locator": "Published version, p. 1004, Theorem 4.4 and (4.14).",
+      "scope": "Both strong derivatives are proved in the spatial supremum norm. The competing solution can use the iterated spatial Hilbert space domain.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 4.4",
+      "importance": "A formal square of a series does not alone give membership in the iterated domain of the spatial operator.",
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/MNV.pdf",
+      "sourceVersion": "Published version (2009)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The spatial generator is the right derivative of continuous representatives of the ordinary killed heat orbit in supremum norm. This does not assume an identification of generator domains with pointwise differentiability classes.",
+        "The first spatial derivative has its own boundary trace. Both derivatives are checked before using the iterated operator."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "P3-t2-14@1",
@@ -19839,6 +20539,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "I3-t1-3@2",
+      "visibility": "public",
+      "paperId": "I3",
+      "version": 2,
+      "title": "Runge approximation with exact observations and quantitative boundary weights",
+      "statement": "Every zero-extended $L^2(\\Omega)$ target $x$ can be approximated within $\\epsilon$ by the restriction of an $H^s$ solution $u$ of $((-\\Delta)^s+q)u=0$ supported in $\\overline{\\Omega_1}$. At the same time the restriction matches any prescribed finite family of continuous linear observations of $x$ exactly. For $x=d^sf$ the same solution satisfies $\\|d^{-s}u-f\\|_{L^r(K)}\\le\\epsilon\\|d^{-s}\\|_{L^p(K)}$ for every measurable $K\\subseteq\\Omega$ and $1/r=1/p+1/2$ whenever that multiplier norm is finite.",
+      "assumptions": [
+        "Take $0<s<1$, a bounded open $\\Omega\\subseteq\\Omega_1$ with $\\Omega_1$ open and $\\Omega_1\\setminus\\overline\\Omega$ nonempty. The potential is essentially bounded in $\\Omega$ and the homogeneous exterior Dirichlet equation is nonresonant as tested against interior smooth functions.",
+        "Use complex linear observations on square integrable data. For the weighted estimate take $d>0$ almost everywhere in $\\Omega$, $x=d^sf$ there, and $d^{-s}\\in L^p(K)$."
+      ],
+      "locator": "Published version, p. 457, PDF p. 5, Theorem 1.3(a)–(b) and the definition of the weight below it.",
+      "scope": "The full square integrable density property, simultaneous exact interpolation, and a weighted norm estimate which includes local square norm approximation.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 1.3",
+      "importance": "The correction works for arbitrary finite observations, even when the functionals are dependent. The exterior patch and distributional equation remain unchanged.",
+      "sourceUrl": "https://msp.org/apde/2020/13-2/apde-v13-n2-p05-p.pdf",
+      "sourceVersion": "Published version (2020)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The topology in (b) has changed. The estimate includes $p=\\infty$ on interior compact sets with positive minimum distance. Global use requires the stated multiplier bound.",
+        "Exact finite observations do not prove $C^\\infty$ convergence up to the boundary."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "I4-t1@1",
       "visibility": "public",
       "paperId": "I4",
@@ -20123,6 +20850,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "I6-t5-3@2",
+      "visibility": "public",
+      "paperId": "I6",
+      "version": 2,
+      "title": "Two trace estimates under the precise elliptic range condition",
+      "statement": "The continuous and grid weighted equations have unique solutions, with grid trace space equal to the piecewise linear base space. The $L^2$ error of the grid trace against the truncated trace is at most $C\\mathcal Y^{2s}N^{-(1+s)/(n+1)}\\|r\\|_{\\mathbb H^{1-s}}$. The same rate holds against the original fractional state at the specified height.",
+      "assumptions": [
+        "Use $0<s<1$, the spectral Dirichlet form for a continuous uniformly elliptic symmetric matrix and bounded nonnegative reaction, and estimate (3.3) on the strong domain. Use a rectangle with the regular matrix hypotheses or an ordered simplex with scalar diffusion, or a Lipschitz base where only the zero vector is orthogonal to all loads with strong solutions.",
+        "Use the conforming, shape regular, quasi-uniform simplicial base grid with bounded patches and distinct vertices, $h=\\kappa/M$, $M\\ge1$ vertical layers, $2s\\gamma\\ge3$ and $\\mathcal Y\\ge1$. Write $N$ for the tensor cell count and keep the geometry and grading parameters fixed.",
+        "Take $r\\in\\mathbb H^{1-s}$ and $u=\\mathcal L^{-s}r$. For comparison with $u$ impose $(1+s)\\log(N)/(n+1)\\le c\\mathcal Y/2$ with $c$ the positive spectral decay parameter."
+      ],
+      "locator": "2015 typeset manuscript, p. 7, (3.3), and p. 14, Theorem 5.3, (5.8)–(5.9).",
+      "scope": "The two trace errors for solutions of the diffusion and reaction equations, with the extra test only on general domains. The estimates use one mesh independent factor for each comparison.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.3",
+      "importance": "This separates the horizontal regularity input from the vertical truncation error and fixes the height needed for the second comparison.",
+      "sourceUrl": "https://eotarola.mat.utfsm.cl/Archivos/frac_control.pdf",
+      "sourceVersion": "Typeset author manuscript (2015)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Under the printed estimate, density of the strong loads is equivalent to every weak solution of a square integrable load being strong. The estimates alone are not used to assert density."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "I6-t5-8@1",
       "visibility": "public",
       "paperId": "I6",
@@ -20169,6 +20923,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "I6-t5-10@2",
+      "visibility": "public",
+      "paperId": "I6",
+      "version": 2,
+      "title": "Trace and control errors for the two variational optimality systems",
+      "statement": "Both truncated optimality systems have unique state and control pairs and the adjoint variational inequality. For their controls $\\bar r,\\bar r_h$ and state traces $\\bar v,\\bar v_h$, each of $\\|\\bar r-\\bar r_h\\|_2$ and $\\|\\bar v_h-\\bar v\\|_2$ is bounded by $C\\mathcal Y^{2s}N^{-(1+s)/(n+1)}(\\|\\bar r\\|_{\\mathbb H^{1-s}}+\\|u_d\\|_{\\mathbb H^{1-s}})$.",
+      "assumptions": [
+        "Use $0<s<1$, the spectral Dirichlet form for a continuous uniformly elliptic symmetric matrix and bounded nonnegative reaction, and estimate (3.3) on the strong domain. Use a rectangle with the regular matrix hypotheses or an ordered simplex with scalar diffusion, or a Lipschitz base where only the zero vector is orthogonal to all loads with strong solutions.",
+        "Use the conforming, shape regular, quasi-uniform simplicial base grid with bounded patches and distinct vertices, $h=\\kappa/M$, $M\\ge1$ vertical layers, $2s\\gamma\\ge3$ and $\\mathcal Y\\ge1$. Write $N$ for the tensor cell count and keep the geometry and grading parameters fixed.",
+        "Let $\\mu>0$, $u_d\\in\\mathbb H^{1-s}$ and $a,b\\in H^1$ with $a\\le b$ almost everywhere. For $s\\le1/2$ impose the boundary sign by $a_+,b_-\\in H^1_0$. Use the same pointwise box for both controls."
+      ],
+      "locator": "2015 typeset manuscript, p. 7, (3.3)–(3.4), p. 16, Lemma 5.9 and Theorem 5.10, (5.15)–(5.16).",
+      "scope": "The continuous and grid systems use the same variable obstacles. The added range condition concerns the elliptic operator, independently of the optimal controls.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.10",
+      "importance": "This transfers the estimates to the actual constrained problems with spatially varying bounds.",
+      "sourceUrl": "https://eotarola.mat.utfsm.cl/Archivos/frac_control.pdf",
+      "sourceVersion": "Typeset author manuscript (2015)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The mesh approximates the state and adjoint. Neither obstacle nor the admissible control is replaced by a cell average."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "I6-t5-15@1",
       "visibility": "public",
       "paperId": "I6",
@@ -20213,6 +20994,33 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "I6-t5-16@2",
+      "visibility": "public",
+      "paperId": "I6",
+      "version": 2,
+      "title": "Cell controls and fractional trace error for the physical optimality systems",
+      "statement": "The continuous and cell-constrained truncated problems have unique optimal pairs with the adjoint characterization. The grid controls are exactly the bounded cellwise constants with coefficients in $[a,b]$. The continuous optimal control $\\bar r$ is in $H^1$. Its $L^2$ approximation error and the $\\mathbb H^s$ error of the state trace are bounded by $C\\mathcal Y^{2s}N^{-1/(n+1)}(\\|\\bar r\\|_{H^1}+\\|u_d\\|_{\\mathbb H^{1-s}})$.",
+      "assumptions": [
+        "Use $0<s<1$, the spectral Dirichlet form for a continuous uniformly elliptic symmetric matrix and bounded nonnegative reaction, and estimate (3.3) on the strong domain. Use a rectangle with the regular matrix hypotheses or an ordered simplex with scalar diffusion, or a Lipschitz base where only the zero vector is orthogonal to all loads with strong solutions.",
+        "Use the conforming, shape regular, quasi-uniform simplicial base grid with bounded patches and distinct vertices, $h=\\kappa/M$, $M\\ge1$ vertical layers, $2s\\gamma\\ge3$ and $\\mathcal Y\\ge1$. Write $N$ for the tensor cell count and keep the geometry and grading parameters fixed.",
+        "Use the constant bounds $a\\le b$ of Section 5.3, $\\mu>0$ and $u_d\\in\\mathbb H^{1-s}$. For $s\\le1/2$ impose $a\\le0\\le b$. The grid control space consists of constants on base cells."
+      ],
+      "locator": "2015 typeset manuscript, p. 7, (3.3)–(3.4), and p. 19, Theorem 5.16, (5.28)–(5.29).",
+      "scope": "The discrete control lies in the intersection of the continuous box and the physical step space. An explicit coefficient characterization and both rates are included.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.16",
+      "importance": "The projection used for the estimate must produce an admissible control for the actual cell problem.",
+      "sourceUrl": "https://eotarola.mat.utfsm.cl/Archivos/frac_control.pdf",
+      "sourceVersion": "Typeset author manuscript (2015)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The fully discrete case in the manuscript takes constant bounds. The variable obstacles in Theorem 5.10 do not enter this result."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "L12-t3-3@2",
@@ -20525,6 +21333,34 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "G1-t3-6@2",
+      "visibility": "public",
+      "paperId": "G1",
+      "version": 2,
+      "title": "Gaussian threshold risks and the sharp asymptotic diagonal oracle factor",
+      "statement": "For every $m\\ge1$ put $t=\\sqrt{2\\log m}$ and $r_p(u)=\\sum_i\\min(u_i^2,\\sigma^2)$. Both hard and soft thresholding at $\\sigma t$ have risk at most $(2\\log m+1)(\\sigma^2+r_p(u))$. The infimum of the uniform risk factors over diagonal rules, divided by $2\\log m$, tends to one.",
+      "assumptions": [
+        "In the coefficient basis the observation is $u_i+\\sigma Z_i$ with $\\sigma>0$ and each $Z_i$ standard Gaussian. Risk is the sum of the expected squared coefficient errors.",
+        "Each diagonal rule uses a measurable scalar map at each coordinate with finite squared risk at every scalar signal. The maps may differ across coordinates."
+      ],
+      "locator": "Published version, PDF p. 18, p. 507, Theorem 3.6, (3.8)–(3.9).",
+      "scope": "Both finite inequalities and the sharp asymptotic minimax constant are proved in the Gaussian sequence model. The finite comparison includes the stated range of at least four pixels.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.6",
+      "importance": "The two-point lower bound applies to every tuple of measurable scalar estimators. Both concrete thresholding rules give the matching leading upper bound.",
+      "sourceUrl": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "sourceVersion": "Published version (2005)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The Gaussian marginal assumption is explicit. Independence and variance alone do not justify a Gaussian likelihood comparison. The proof requires no joint independence for these diagonal risks.",
+        "The comparison uses an infimum of feasible uniform factors, so it does not presuppose attainment. The finite inequality also holds for $m=1,2,3$.",
+        "For a test of the variance-only reading of (3.8), take four independent pixels with values $0,256,-256$ and probabilities $65535/65536,1/131072,1/131072$. Each has mean zero and variance one. At the zero signal both thresholds have risk at least $31/8$, greater than $1+2\\log 4$."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "G1-t5-5@1",
@@ -30275,6 +31111,552 @@
       ],
       "sourceUrl": "https://epubs.siam.org/doi/10.1137/16M1090107",
       "evidenceIds": []
+    },
+    {
+      "id": "assessment-B2-result-1@3",
+      "visibility": "public",
+      "claimId": "B2-result-1@3",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published SIAM edition, pp. 1055–1063, (3.8)–(3.14), Propositions 3.1 and 3.3, Lemma 3.2, (3.18)–(3.21) and §3.4. This version supplies a sufficient geometric condition for the weak problems. The transport comparison is an additional assumption. No general trace theorem, existence of lifts for arbitrary boundary data or pointwise strong equation is asserted.",
+      "notes": "The first and second marginals control the two endpoint contributions after centering at the anchor mean. The comparison uses the actual integral kernel. Closedness in the graph norm suffices for transfer to a subspace avoiding constants.",
+      "calculation": [
+        "Apply the scalar Young inequality to the centered endpoint values, integrate against $\\pi$, and use the two-sample variance identity for $\\nu$. The squared constant is $((1-\\rho)BD+4C)/(1-\\rho)^2$.",
+        "Subtract the mean and separate the unit state from the closed subspace in the graph norm. Apply the variational solver to both shifts. If the Dirichlet closure contains the unit state, zero and one both solve the zero-load problem."
+      ],
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/18M1184576",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-C7-result-7@2",
+      "visibility": "public",
+      "claimId": "C7-result-7@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1805.08817v1, PDF pp. 17–18, Theorem 3.2 and its proof. The full order $2s$ is retained at exponent two. The theorem gives a positive-order trade for larger exponents using only the square integrable data.",
+      "notes": "The higher integrability comes from splitting the Bessel order and applying the fractional potential estimate to the preimage.",
+      "calculation": [
+        "Apply the projected interior Fourier estimate and bound every component by the vector square sum.",
+        "Construct the real square integrable Bessel preimage using the inverse multiplier.",
+        "Spend $t$ derivatives on the potential embedding and keep $2s-t$ on the output. Taking $t=s$ gives the critical assertion."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1805.08817v1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-C9-t2-2@2",
+      "visibility": "public",
+      "claimId": "C9-t2-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1403.7942v2, PDF p. 11, Definition 2.1 and Theorem 2.2(a)–(g). The fractional Hilbert case of all seven clauses with explicit norm constants. Intermediate exponent conclusions are range inclusions.",
+      "notes": "The density, dual and contraction properties use the existing Hilbert chart. The remaining clauses use physical convolutions, a calibrated double integral and both directions of the Fourier identity.",
+      "calculation": [
+        "Invert the positive Fourier multiplier on the real symmetry class. Compare the resulting weight with one plus the homogeneous weight.",
+        "Apply the calibrated jump identity and its converse to identify the physical energy. Integrate the two elementary power inequalities to obtain both constants.",
+        "Split the potential order, use the fractional Sobolev endpoint and split the preimage at unit magnitude for every intermediate exponent. Lower the order to obtain every strictly positive Morrey exponent and the two epsilon inclusions."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1403.7942v2",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-E2-t1-2@2",
+      "visibility": "public",
+      "claimId": "E2-t1-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "CVGMT manuscript (2014), PDF p. 2, Theorem 1.2, (1.6) and pp. 23–24. An explicit gain above the natural exponent for supersolutions represented by a nonnegative density.",
+      "notes": "The key input is a normalized weighted test giving a moment gain on a half ball. Height is lowered to the essential infimum threshold by a one-sided limit.",
+      "calculation": [
+        "Start on $B_{4r}$ and raise the normalized moment from $p-1$ to $t_0$. The lower-level test takes its infimum on $B_{2r}$.",
+        "Use the exterior sign on the annulus to move the negative tail back to $R$. Restrict to $B_r$, undo normalization and send the strict height down to its threshold."
+      ],
+      "sourceUrl": "https://cvgmt.sns.it/media/doc/paper/2385/DiCastro-Kuusi-Palatucci_JFA_2014.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-E3-t7-1@2",
+      "visibility": "public",
+      "claimId": "E3-t7-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1406.7432v1, PDF p. 37, Theorem 7.1 and (1.16). The nonlinear flux is treated on the original smooth tests and then reduced to a normalized power equation with controlled ellipticity.",
+      "notes": "Freeze the kernel using the solution increments, then apply the uniform estimate with the resulting ellipticity ratio. The source magnitude never enters the constant.",
+      "calculation": [
+        "Use continuity, compact support and the flux bounds to extend the frozen equation to the energy tests.",
+        "Start on $B_{4r}$ and raise the normalized moment from $p-1$ to $t_0$. The lower-level test takes its infimum on $B_{2r}$.",
+        "Use the exterior sign on the annulus to move the negative tail back to $R$. Restrict to $B_r$, undo normalization and send the strict height down to its threshold."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1406.7432v1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-E5-t2-1@2",
+      "visibility": "public",
+      "claimId": "E5-t2-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1001.2383v1, pp. 5–6, (2.1)–(2.2), Definition 2.2 and Theorem 2.1. The initial data may change sign. Agreement of the extension fields is proved even when the two competing boundary traces use different representatives.",
+      "notes": "Time continuity upgrades almost everywhere equality to equality at every time on the boundary. The homogeneous bulk fields retain their natural almost everywhere meaning.",
+      "calculation": [
+        "Construct the bounded continuous trace and one extension. Use the integrated identity for uniqueness of the measurable boundary class.",
+        "Transfer the second extension equation to the same boundary trace on the entire time interval by equality of the integrals. Then use uniqueness of the field from its primitive."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1001.2383v1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-E5-t2-2@2",
+      "visibility": "public",
+      "claimId": "E5-t2-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1001.2383v1, p. 6, Definition 2.2 and Theorem 2.2(i)–(v). All properties hold for the same solution. Strict positivity excludes zero initial mass. The Hölder exponent is independent of the waiting time.",
+      "notes": "A uniform Hölder seminorm on the whole open time interval is not asserted. The estimates on positive strips hold globally in space.",
+      "calculation": [
+        "Construct the energy pair and identify its representative by uniqueness of the continuous realization. Transfer mass, order and contraction to this same trace.",
+        "Restrict the strip estimate to a time slice. Continuity and full support turn almost everywhere identification into pointwise uniqueness. Use the zero and nonzero alternatives for positivity."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1001.2383v1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-E5-t3-2@2",
+      "visibility": "public",
+      "claimId": "E5-t3-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1001.2383v1, p. 6, Definition 2.2 and p. 12, Theorem 3.2, (3.12). One construction on the entire space of bounded integrable signed data. The estimates hold at every pair of nonnegative times.",
+      "notes": "Taking the earlier time equal to zero recovers (3.12) exactly. The field is the one in the weak boundary and bulk identities.",
+      "calculation": [
+        "Choose the continuous energy pair for every bounded datum and use its uniform essential supremum estimate.",
+        "Apply positive part comparison to the two continuous weak trajectories on any nondegenerate time interval. Include equal endpoints by equality and substitute the initial values."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1001.2383v1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-E5-t5-3@2",
+      "visibility": "public",
+      "claimId": "E5-t5-3@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1001.2383v1, p. 6, Definition 2.2 and p. 19, Theorem 5.3. The exponent works on every strip, with a constant allowed to depend on the waiting time. The positive result also applies to larger supercritical powers.",
+      "notes": "At any fixed positive time the strip modulus and full support leave no ambiguity about point values. An initial jump obstructs a uniform seminorm even if only spatial differences are tested.",
+      "calculation": [
+        "Recover bounded nonnegative initial data and use the energy realization on positive strips. Restrict to a spatial slice and use continuity for uniqueness.",
+        "Construct the interval-indicator solution. Along times tending to zero, extract almost everywhere convergence from convergence in the initial norm. A uniform modulus would persist on one full measure set.",
+        "Choose points in that set on opposite sides of zero arbitrarily close to each other. The unit jump contradicts every positive Hölder exponent."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1001.2383v1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-E6-t2-2@2",
+      "visibility": "public",
+      "claimId": "E6-t2-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1104.0306v1, pp. 5–6, Theorem 2.2(i)–(viii), (2.1), and p. 8, Definition 3.1. The mass, derivative, smoothing, contraction and dependence estimates include arbitrary signed data. The regularity clause for genuinely sign-changing data is proved at the linear power.",
+      "notes": "Changing the sign of the datum reflects the entire weak problem. Only the linear equation permits subtraction of two solutions with different initial data.",
+      "calculation": [
+        "Use the Fourier weak solution and its strong velocity, mass, order, smoothing and positive-strip estimates. Identify both trajectories with a single contractive flow to obtain data stability at every time.",
+        "Negate the Fourier representatives, fields and weak equations to treat nonpositive data. For the linear power subtract the solutions of the two nonnegative parts of a signed datum.",
+        "Use the common strip exponent of those parts and add their constants. Use compact-open continuity for joint changes of the parameters and data."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1104.0306v1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-E6-t9-2@2",
+      "visibility": "public",
+      "claimId": "E6-t9-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1104.0306v1, p. 28, opening of Section 9, and p. 30, Theorem 9.2. The regularity is global in space and uniform for each positive waiting time. The obstruction to a uniform estimate concerns the initial layer, independently of extinction.",
+      "notes": "The obstruction uses only spatial pairs at equal times. Removing the two time endpoints leaves it intact.",
+      "calculation": [
+        "Identify the positive-strip representative and use the absence of restart after extinction. Full spatial support gives uniqueness of its continuous version.",
+        "Realize the indicator trace as a strong Fourier solution by the half-space correspondence. Its mass is one, so it survives.",
+        "Restrict any proposed uniform spatial bound to the times $1/(n+1)$. Passing to an almost everywhere convergent subsequence would give a uniform spatial modulus across the unit jump."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1104.0306v1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-E8-t2-3@2",
+      "visibility": "public",
+      "claimId": "E8-t2-3@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published version, PDF p. 6, Theorem 2.3, (16)–(17), and p. 9, (27)–(30). Both exponents in the Green estimate give the same profile theorem and essential supremum convergence. The inverse, kernel bounds and positive-time formulation are operator inputs.",
+      "notes": "Kernel rows are only required on the domain. The proof uses the translated Euclidean power majorant and the positive moment of the profile against the ground state.",
+      "calculation": [
+        "Pull the translation majorant and its truncated tail through the domain measure. Each boundary factor is at most one, giving uniform row integrability for both values of the exponent.",
+        "Convert a nonzero nonnegative time slice to positive mass. Apply the comparison and separation argument to get the common profile, its uniqueness and the two limits.",
+        "Integrate the lower bound in (29) against the profile. The weighted integral is positive and the steady equation gives the claimed floor."
+      ],
+      "sourceUrl": "https://www.aimsciences.org/data/article/export-pdf?id=d341b0ba-3600-4cbf-8f1a-567e2ef6fee1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-F2-t6-1@2",
+      "visibility": "public",
+      "claimId": "F2-t6-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published version, PDF pp. 13–14, pp. 1257–1258, Theorem 6.1, Lemma 6.2 and (6.2)–(6.4). Both monotonicity and the equivalence with homogeneous angular profiles for the stated strong polar realization.",
+      "notes": "Use the weighted angular inner products. The proof removes the surface normalization in the equality case so the homogeneity degree is exactly the frequency.",
+      "calculation": [
+        "Test the angular equation with the solution and its radial derivative. Differentiate the flux and the radial balance.",
+        "Integrate from the tip. The two limits identify the bulk energy with flux and remove the constant in the variation identity.",
+        "Apply the Hilbert frequency identity and cancel the surface factor in both directions of the equality case."
+      ],
+      "sourceUrl": "https://www.math.uchicago.edu/~luis/preprints/Extension%20problem%20for%20the%20fractional%20laplacian.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-F3-t3-1@2",
+      "visibility": "public",
+      "claimId": "F3-t3-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published version, PDF p. 12, p. 436, (3.1)–(3.2) and Theorem 3.1. See also PDF pp. 33–34, pp. 457–458. The corrected monotonicity including contacts with the floor for a specified class of polar solutions with first-order forcing control.",
+      "notes": "The work bound ensures nonnegative flux. A differential comparison from the tip controls the accumulated defect and the instantaneous work simultaneously.",
+      "calculation": [
+        "Differentiate both radial identities with the forcing present. In the derivative of the combined defect the homogeneous energy terms cancel.",
+        "Bound the remaining source terms by the derivative of the radius times the flux times the stated constant. Integrate the comparison from the tip.",
+        "On the active set the resulting defect bound gives monotonicity after the quadratic correction. The floor comparison extends it through contacts."
+      ],
+      "sourceUrl": "https://www.math.uchicago.edu/~luis/preprints/Obstacle%20problem%20for%20fractional%20laplacian-Inv.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-F5-t9-2@2",
+      "visibility": "public",
+      "claimId": "F5-t9-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:0905.1183v1, §4, p. 6 and Theorem 9.2, p. 27. The homogeneity conclusion is literal for the canonical open representative. The characterization identifies exactly when it also holds for the specified representative.",
+      "notes": "The proof uses the actual blow-up theorem and its common measure interior. The conditional single-point example tests the distinction between equality of classes and equality of sets.",
+      "calculation": [
+        "Apply the existing compactness, minimality and homogeneity argument to the prescribed local limit. Transfer its interface by almost-everywhere equality and the dilation rule for the boundary.",
+        "Decompose each admissible representative into the measure interior and its chosen interface points. The first set and the whole interface are cones, so scaling only tests the choices on the interface."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/0905.1183v1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-G1-t3-6@2",
+      "visibility": "public",
+      "claimId": "G1-t3-6@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published version, PDF p. 18, p. 507, Theorem 3.6, (3.8)–(3.9). Both finite inequalities and the sharp asymptotic minimax constant are proved in the Gaussian sequence model. The finite comparison includes the stated range of at least four pixels.",
+      "notes": "Reflecting the two tails at the threshold gives the same finite factor for all dimensions. Standardizing both the observation and the estimator preserves every attainable uniform factor.",
+      "calculation": [
+        "Pair observations reflected about the signal to cap large-signal risk. For small signals compare the second-moment densities at $t-x$ and $t+x$. The paired increase is at most $2tx$, so the two tails together cost at most the zero-signal risk plus $tu^2$ when $u$ is the standardized signal.",
+        "For the lower bound use the zero signal and the constant signal $t-2\\sqrt t$. A likelihood comparison on its typical interval bounds the sum of the two risks for each coordinate.",
+        "Sum the scalar bounds and take the infimum over feasible diagonal factors. After division by $2\\log m$ both explicit bounds tend to one.",
+        "Scale the actual loss integral at $u+\\sigma Z$ and the projection risk by $\\sigma^2$. Conjugating the scalar rules in both directions preserves measurability and finite risk.",
+        "For this three-point law each nonzero realization has squared norm at least $65536$ in every orthonormal basis. Each threshold changes a coordinate by at most two. Thus the retained squared norm is at least $63/64$ of the incoming squared norm minus $1024$, hence at least $31/32$ of the input on each nonzero realization. The expected input energy is four."
+      ],
+      "sourceUrl": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-H3-t5-1@2",
+      "visibility": "public",
+      "claimId": "H3-t5-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published edition, pp. 624, 633, 636–637. Equation (2.3), Corollary 4.2, (4.7), (5.4) and Theorem 5.1. The derivative in (5.4) is defined by its Laplace multiplier as in the paper. The generator is evaluated by a right derivative of the transformed forward convolution in bounded continuous tests.",
+      "notes": "The path limit and the density use the same independent clock and spatial law. The proof includes the singular source and shows that the coefficient is unique. No pointwise spatial differentiation is required.",
+      "calculation": [
+        "Apply the path convergence theorem and identify the density with the same limiting process. The stable law gives $D(s)=\\kappa s^\\beta$, where $\\kappa$ is the negative logarithm of the unit-time clock transform at one.",
+        "The tested generator identity forces $k=1/\\kappa$. Rescaling the clock multiplies its exponent by $a^\\beta$. The unique unit-scale choice is $a=(1/\\kappa)^{1/\\beta}$."
+      ],
+      "sourceUrl": "https://www.stt.msu.edu/~mcubed/LimitCTRW.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-H4-t3-1@2",
+      "visibility": "public",
+      "claimId": "H4-t3-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published version, p. 987, Theorem 3.1, (3.1) and the killed heat representation. The transition derivative and the averaged heat formula apply on the stated spectral domains. On a bounded interval the classical equation and both representations follow from Brownian motion and the sine data.",
+      "notes": "At time zero the transition is defined by the initial value. Positive times use the killed expectation. The uniform derivative is taken before evaluating at a point.",
+      "calculation": [
+        "Use the spectral construction and interior uniqueness for the fractional solution. Evaluate its uniform generator derivative at a fixed start.",
+        "Full support identifies each continuous heat representative with the deterministic killed transition. Integrate the killed payoff over the independent clock law.",
+        "For the interval specialization construct the stopped representation directly with the first exit time and use the same averaging identity."
+      ],
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/MNV.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-H4-t3-6@2",
+      "visibility": "public",
+      "claimId": "H4-t3-6@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published version, pp. 996–998, Theorem 3.6 and (3.19). The spatial derivative uses the actual deterministic heat semigroup. Uniqueness also covers competitors whose generator value is only specified almost everywhere.",
+      "notes": "A continuous family of absolutely summable coefficient sequences for the derivative suffices. No additional uniform summability hypothesis on a twice differentiated expansion is used.",
+      "calculation": [
+        "Run the ordinary heat flow on the derivative coefficients. Their continuous sum gives a continuous orbit in the uniform norm.",
+        "Integrate the orbit and compare every coefficient with the original heat action. Full support identifies the value at time zero, giving a uniform right derivative.",
+        "Apply this argument to the initial field and each Caputo field. Use the interior uniqueness theorem and the deterministic killed transition to obtain the expectation."
+      ],
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/MNV.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-H4-t4-1@2",
+      "visibility": "public",
+      "claimId": "H4-t4-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published version, pp. 999–1000, Theorem 4.1, (4.1)–(4.2). The general result uses two successive uniform Dirichlet generator derivatives. On a bounded interval the same state and time derivative solve both classical problems with uniqueness in each comparison class.",
+      "notes": "The general solution is unique in the fourth-order comparison class. The same half-order state supplies both generator derivatives and both independent-clock formulas.",
+      "calculation": [
+        "Apply the two uniform heat derivatives to the common half-order solution. Evaluate each derivative at the starting point using the actual killed transition.",
+        "Identify the first value with the Caputo integral and insert the second into the time derivative. Use both zero traces and the half-order clock law.",
+        "On an interval prepare the sine data once and prove uniqueness for both classical equations using that same solution."
+      ],
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/MNV.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-H4-t4-4@2",
+      "visibility": "public",
+      "claimId": "H4-t4-4@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published version, p. 1004, Theorem 4.4 and (4.14). Both strong derivatives are proved in the spatial supremum norm. The competing solution can use the iterated spatial Hilbert space domain.",
+      "notes": "The inverse clock and the absolute Brownian clock agree in the stopped one-time expectation. No equality of their path laws is needed.",
+      "calculation": [
+        "Use the spectral solution with the initial field and the half-order time identity to obtain both spatial graph pairs.",
+        "Upgrade the first pair by its continuous derivative sequence and the second pair by the positive-time second sequence. Check the two boundary values on the common zero set of the modes.",
+        "Use uniqueness in the iterated graph class and the inverse-clock and Gaussian payoff formulas."
+      ],
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/MNV.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-H5-t2-3@2",
+      "visibility": "public",
+      "claimId": "H5-t2-3@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published edition, pp. 1704–1708, (2.11), Proposition 2.2 and Theorem 2.3. The proof makes the initial value separate. The diagonal law is given without assuming a density. Its density representation invokes the earlier crossing identity only at strictly later times.",
+      "notes": "The result derives the crossing decomposition from the compensation rule. The absence of a jump contribution at the initial time follows from strict increase of the left clock and diffuseness of operational time.",
+      "calculation": [
+        "Use the starting law to evaluate the four coordinates. A singleton clock level has zero occupation, so the restricted jump integral vanishes for every test.",
+        "For later times split exact hits from crossings. Use compensation on the latter and apply the diagonal density identity only on the former."
+      ],
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/fddCTRW.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-H5-t3-2@2",
+      "visibility": "public",
+      "claimId": "H5-t3-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published edition, pp. 1709–1710 and 1717–1721, (3.2)–(3.3) and Theorem 3.2. Only the zero-tail branch at positive ages changes. The survival threshold in the original operator remains closed.",
+      "notes": "The valid-state indicator is measured through the original operator on the constant test. The process restarts at a valid age almost surely and the surviving part cannot place mass on a null tail.",
+      "calculation": [
+        "Deterministic aging keeps the base time fixed and a null tail stays null. These transitions compose.",
+        "At a valid state, the original advance cannot detect changes to the continuation payoff at invalid ages. Apply the original composition law and transfer the conditional prediction on the completed space."
+      ],
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/fddCTRW.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-H5-t4-1@2",
+      "visibility": "public",
+      "claimId": "H5-t4-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published edition, pp. 1702–1703 and 1710–1711, §4, Theorem 4.1 and (4.1)–(4.2). The domain assumption justifies the passage from clock-independent coefficients to commutation with the generator. The elapsed-time laws on the observed states agree with the original formulas. Impossible ages use the conservative extension of Theorem 3.2.",
+      "notes": "The proof obtains additivity by closing the translated differential formula on the given core. It derives both elapsed laws, identifies the conditional predictions, and carries the zero-tail rule through the same translation.",
+      "calculation": [
+        "Translate the approximating graph sequence and use clock independence on the core. This yields commutation on the whole graph, hence the paired path law under time shifts.",
+        "Read off the residual rule and the positive-tail split, retaining equality in survival. Reduce the full age transition to elapsed time and transfer the conditional identity."
+      ],
+      "sourceUrl": "https://www.stt.msu.edu/users/mcubed/fddCTRW.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-H7-t4-1@2",
+      "visibility": "public",
+      "claimId": "H7-t4-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "UCL revised manuscript, (1.3), pp. 18–19, (4.6) and Theorem 4.1(a)–(b). Both rates hold for the corrected finite history, with one constant independent of the time and space grids. The statement includes the first step as well as the printed range.",
+      "notes": "At the last level the two terms involving the missing endpoint weight cancel. This gives equivalence on the full finite grid and permits restriction of any computed trajectory to any earlier step.",
+      "calculation": [
+        "Cancel the last term against the initial history contribution. Apply the tested increment equivalence with the current mass scaled by the leading weight.",
+        "Use the physical interval construction for existence. Restrict the corrected solution to the requested level and apply the two domain estimates with the appropriate initial projections."
+      ],
+      "sourceUrl": "https://discovery.ucl.ac.uk/id/eprint/1459965/1/fracL1scheme_IMA_rev.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-I3-t1-3@2",
+      "visibility": "public",
+      "claimId": "I3-t1-3@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Published version, p. 457, PDF p. 5, Theorem 1.3(a)–(b) and the definition of the weight below it. The full square integrable density property, simultaneous exact interpolation, and a weighted norm estimate which includes local square norm approximation.",
+      "notes": "The solution is obtained from the nonresonant exterior extension. A right inverse on the finite dimensional observation range corrects the discrepancy within that same range of solutions.",
+      "calculation": [
+        "The image of the dense trial range under the observation map is a closed finite dimensional subspace. Split the map onto that image and bound the correction by its operator norm.",
+        "Apply the correction to exterior data, use the weak equation and return to the original essentially bounded representative.",
+        "On $K$ the weighted difference is the product of $d^{-s}$ and the unweighted restriction error. Apply Hölder on that set and bound the restricted norm by the full norm."
+      ],
+      "sourceUrl": "https://msp.org/apde/2020/13-2/apde-v13-n2-p05-p.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-I6-t5-10@2",
+      "visibility": "public",
+      "claimId": "I6-t5-10@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "2015 typeset manuscript, p. 7, (3.3)–(3.4), p. 16, Lemma 5.9 and Theorem 5.10, (5.15)–(5.16). The continuous and grid systems use the same variable obstacles. The added range condition concerns the elliptic operator, independently of the optimal controls.",
+      "notes": "The comparison is between the two truncated optimal pairs. There is no need to estimate a separate infinite-cylinder error here.",
+      "calculation": [
+        "Establish the two optimality systems on the nonempty closed convex box. Express each state by its solution operator and identify the corresponding reduced minimum.",
+        "Apply the graded variational estimate to these two minima. The transfer identifies both traces and carries the same constants into the physical systems."
+      ],
+      "sourceUrl": "https://eotarola.mat.utfsm.cl/Archivos/frac_control.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-I6-t5-16@2",
+      "visibility": "public",
+      "claimId": "I6-t5-16@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "2015 typeset manuscript, p. 7, (3.3)–(3.4), and p. 19, Theorem 5.16, (5.28)–(5.29). The discrete control lies in the intersection of the continuous box and the physical step space. An explicit coefficient characterization and both rates are included.",
+      "notes": "The coefficient description concerns almost everywhere equality. The continuous optimal control has zero trace when the lower-order boundary sign applies.",
+      "calculation": [
+        "Start with an admissible function and average it over each base simplex. Combine closedness of the step space with convexity and closedness of the box.",
+        "Use the two optimality systems on their different sets. Apply the graded cell estimate to the reduced minima and identify the physical state traces."
+      ],
+      "sourceUrl": "https://eotarola.mat.utfsm.cl/Archivos/frac_control.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-I6-t5-3@2",
+      "visibility": "public",
+      "claimId": "I6-t5-3@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "2015 typeset manuscript, p. 7, (3.3), and p. 14, Theorem 5.3, (5.8)–(5.9). The two trace errors for solutions of the diffusion and reaction equations, with the extra test only on general domains. The estimates use one mesh independent factor for each comparison.",
+      "notes": "The two explicit weak equations determine the traces that occur in the estimate. The logarithmic height enters only for the original state.",
+      "calculation": [
+        "Apply the strong domain estimate to the adjoint of the base inclusion and use the closed range criterion to prove the equivalence with the orthogonality test.",
+        "Identify the unique weak solutions by their adjoint and projected extension formulas. Apply the physical grid estimates and the spectral tail bound."
+      ],
+      "sourceUrl": "https://eotarola.mat.utfsm.cl/Archivos/frac_control.pdf",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-N11-t10@2",
+      "visibility": "public",
+      "claimId": "N11-t10@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1708.03912v1, Appendix B, PDF pp. 40–42, Theorem 10 and the two counting estimates in its proof. The four-term consistency estimate for the explicitly normalized quadrature, using the exact affine mass formula and separate mesh size bounds.",
+      "notes": "The maxima are defined using the computed series bounds. Neither entrywise error estimates nor cardinality estimates are assumptions.",
+      "calculation": [
+        "Subtract the two assembled bilinear forms and bound each signed sum by the panel estimates. Form four maxima with zero for an empty class.",
+        "Use the $P_1$ mass identity and the cell-pair and edge summation inequalities.",
+        "Sum the separate lower bounds against the area and perimeter budgets to prove the two cardinality factors."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1708.03912v1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-N11-t9@2",
+      "visibility": "public",
+      "claimId": "N11-t9@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1708.03912v1, Appendix B, PDF pp. 39–40, Theorem 9, referring to (23)–(24). A positive quadrature theorem for the fractional kernel itself with explicit panel normalization, orders and constants.",
+      "notes": "The negative power is expanded about the midpoint of the squared-distance interval. The larger radius controls its absolute tail on both probability laws.",
+      "calculation": [
+        "Use the real binomial power series to bound the tail by the absolute series at the larger radius times the geometric factor.",
+        "The signed weighted moments cancel the truncations. Integrate the tail twice and extract the physical scale.",
+        "Compute $q$ from the band and bound it using the gap. For a polynomial pullback the coordinate degree is at most $3+2i$, which proves the sufficient tensor order."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1708.03912v1",
+      "evidenceIds": []
     }
   ],
   "corrections": [
@@ -36344,6 +37726,347 @@
       "source": "https://epubs.siam.org/doi/10.1137/16M1090107",
       "locator": "SIAM edition, pp. A1955–A1958, (19)–(24), §§3.1–3.3 and (31)–(40). See §3.4 for the separate approximation (41)–(48).",
       "rationale": "Identify the spatial quadrature and the continuous-time contour boundary of the journal article. Separate their exact equivalence from the subsequent numerical approximation.",
+      "evidenceIds": []
+    },
+    {
+      "id": "B2-result-1@3-repairs-B2-result-1@2",
+      "visibility": "public",
+      "from": "B2-result-1@3",
+      "to": "B2-result-1@2",
+      "kind": "repairs",
+      "source": "https://epubs.siam.org/doi/10.1137/18M1184576",
+      "locator": "Published SIAM edition, pp. 1055–1063, (3.8)–(3.14), Propositions 3.1 and 3.3, Lemma 3.2, (3.18)–(3.21) and §3.4.",
+      "rationale": "Replace the assumed Poincaré inequality by explicit conditions on measures and identify the precise constant-mode condition for Dirichlet uniqueness.",
+      "evidenceIds": []
+    },
+    {
+      "id": "C7-result-7@2-repairs-C7-result-7@1",
+      "visibility": "public",
+      "from": "C7-result-7@2",
+      "to": "C7-result-7@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1805.08817v1",
+      "locator": "arXiv:1805.08817v1, PDF pp. 17–18, Theorem 3.2 and its proof.",
+      "rationale": "Separate the full Hilbert endpoint from the higher integrability that follows with a quantified loss of order.",
+      "evidenceIds": []
+    },
+    {
+      "id": "C9-t2-2@2-repairs-C9-t2-2@1",
+      "visibility": "public",
+      "from": "C9-t2-2@2",
+      "to": "C9-t2-2@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1403.7942v2",
+      "locator": "arXiv:1403.7942v2, PDF p. 11, Definition 2.1 and Theorem 2.2(a)–(g).",
+      "rationale": "State one Hilbert version covering the seven clauses with unambiguous exponent ranges and a concrete fractional Sobolev norm.",
+      "evidenceIds": []
+    },
+    {
+      "id": "E2-t1-2@2-repairs-E2-t1-2@1",
+      "visibility": "public",
+      "from": "E2-t1-2@2",
+      "to": "E2-t1-2@1",
+      "kind": "repairs",
+      "source": "https://cvgmt.sns.it/media/doc/paper/2385/DiCastro-Kuusi-Palatucci_JFA_2014.pdf",
+      "locator": "CVGMT manuscript (2014), PDF p. 2, Theorem 1.2, (1.6) and pp. 23–24.",
+      "rationale": "Keep the double-ball estimate with its original tail power while specifying a sufficient buffer, source class and proven range of exponents.",
+      "evidenceIds": []
+    },
+    {
+      "id": "E3-t7-1@2-repairs-E3-t7-1@1",
+      "visibility": "public",
+      "from": "E3-t7-1@2",
+      "to": "E3-t7-1@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1406.7432v1",
+      "locator": "arXiv:1406.7432v1, PDF p. 37, Theorem 7.1 and (1.16).",
+      "rationale": "Keep the double-ball estimate with its original tail power while specifying a sufficient buffer, source class and proven range of exponents.",
+      "evidenceIds": []
+    },
+    {
+      "id": "E5-t2-1@2-repairs-E5-t2-1@1",
+      "visibility": "public",
+      "from": "E5-t2-1@2",
+      "to": "E5-t2-1@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1001.2383v1",
+      "locator": "arXiv:1001.2383v1, pp. 5–6, (2.1)–(2.2), Definition 2.2 and Theorem 2.1.",
+      "rationale": "Retain the solution components and uniqueness conclusion while specifying the energy norm actually controlled by the construction.",
+      "evidenceIds": []
+    },
+    {
+      "id": "E5-t2-2@2-repairs-E5-t2-2@1",
+      "visibility": "public",
+      "from": "E5-t2-2@2",
+      "to": "E5-t2-2@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1001.2383v1",
+      "locator": "arXiv:1001.2383v1, p. 6, Definition 2.2 and Theorem 2.2(i)–(v).",
+      "rationale": "Specify homogeneous energy, the zero solution and the time range of the Hölder estimate while retaining the mass and comparison laws.",
+      "evidenceIds": []
+    },
+    {
+      "id": "E5-t3-2@2-repairs-E5-t3-2@1",
+      "visibility": "public",
+      "from": "E5-t3-2@2",
+      "to": "E5-t3-2@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1001.2383v1",
+      "locator": "arXiv:1001.2383v1, p. 6, Definition 2.2 and p. 12, Theorem 3.2, (3.12).",
+      "rationale": "Keep the asserted construction and ordered comparison, specifying the homogeneous gradient norm in the extension space.",
+      "evidenceIds": []
+    },
+    {
+      "id": "E5-t5-3@2-repairs-E5-t5-3@1",
+      "visibility": "public",
+      "from": "E5-t5-3@2",
+      "to": "E5-t5-3@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1001.2383v1",
+      "locator": "arXiv:1001.2383v1, p. 6, Definition 2.2 and p. 19, Theorem 5.3.",
+      "rationale": "Specify the homogeneous energy and positive-time meaning of regularity. Give a solution showing why the waiting time cannot generally be removed.",
+      "evidenceIds": []
+    },
+    {
+      "id": "E6-t2-2@2-repairs-E6-t2-2@1",
+      "visibility": "public",
+      "from": "E6-t2-2@2",
+      "to": "E6-t2-2@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1104.0306v1",
+      "locator": "arXiv:1104.0306v1, pp. 5–6, Theorem 2.2(i)–(viii), (2.1), and p. 8, Definition 3.1.",
+      "rationale": "Specify the parameter topology, waiting time and zero exception, proving the sign-changing regularity assertion at the linear power and adding the reflected branch.",
+      "evidenceIds": []
+    },
+    {
+      "id": "E6-t9-2@2-repairs-E6-t9-2@1",
+      "visibility": "public",
+      "from": "E6-t9-2@2",
+      "to": "E6-t9-2@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1104.0306v1",
+      "locator": "arXiv:1104.0306v1, p. 28, opening of Section 9, and p. 30, Theorem 9.2.",
+      "rationale": "Retain the exponent, space and nonextinction hypothesis. Specify the positive-time interpretation and prove why it is needed for general data.",
+      "evidenceIds": []
+    },
+    {
+      "id": "E8-t2-3@2-repairs-E8-t2-3@1",
+      "visibility": "public",
+      "from": "E8-t2-3@2",
+      "to": "E8-t2-3@1",
+      "kind": "repairs",
+      "source": "https://www.aimsciences.org/data/article/export-pdf?id=d341b0ba-3600-4cbf-8f1a-567e2ef6fee1",
+      "locator": "Published version, PDF p. 6, Theorem 2.3, (16)–(17), and p. 9, (27)–(30).",
+      "rationale": "Expose the deterministic inverse and strong-solution inputs, deriving the row bounds from the two estimates in the paper and retaining both limits.",
+      "evidenceIds": []
+    },
+    {
+      "id": "F2-t6-1@2-repairs-F2-t6-1@1",
+      "visibility": "public",
+      "from": "F2-t6-1@2",
+      "to": "F2-t6-1@1",
+      "kind": "repairs",
+      "source": "https://www.math.uchicago.edu/~luis/preprints/Extension%20problem%20for%20the%20fractional%20laplacian.pdf",
+      "locator": "Published version, PDF pp. 13–14, pp. 1257–1258, Theorem 6.1, Lemma 6.2 and (6.2)–(6.4).",
+      "rationale": "Expose the boundary test condition and derive the required radial identities from it while keeping the original frequency and rigidity conclusions.",
+      "evidenceIds": []
+    },
+    {
+      "id": "F3-t3-1@2-repairs-F3-t3-1@1",
+      "visibility": "public",
+      "from": "F3-t3-1@2",
+      "to": "F3-t3-1@1",
+      "kind": "repairs",
+      "source": "https://www.math.uchicago.edu/~luis/preprints/Obstacle%20problem%20for%20fractional%20laplacian-Inv.pdf",
+      "locator": "Published version, PDF p. 12, p. 436, (3.1)–(3.2) and Theorem 3.1. See also PDF pp. 33–34, pp. 457–458.",
+      "rationale": "Derive a quantitative flux defect estimate from angular forcing and retain the original logarithmic floor with a precise interpretation at contacts.",
+      "evidenceIds": []
+    },
+    {
+      "id": "F5-t9-2@2-repairs-F5-t9-2@1",
+      "visibility": "public",
+      "from": "F5-t9-2@2",
+      "to": "F5-t9-2@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/0905.1183v1",
+      "locator": "arXiv:0905.1183v1, §4, p. 6 and Theorem 9.2, p. 27.",
+      "rationale": "Make the representative explicit and recover the printed pointwise conclusion on the canonical open set.",
+      "evidenceIds": []
+    },
+    {
+      "id": "G1-t3-6@2-repairs-G1-t3-6@1",
+      "visibility": "public",
+      "from": "G1-t3-6@2",
+      "to": "G1-t3-6@1",
+      "kind": "repairs",
+      "source": "https://www.math.hkust.edu.hk/~masyleung/Teaching/CAS/buacolmor05.pdf",
+      "locator": "Published version, PDF p. 18, p. 507, Theorem 3.6, (3.8)–(3.9).",
+      "rationale": "Specify the Gaussian observation law needed for the density argument and make the class of diagonal rules explicit. The printed threshold, constant and asymptotic ratio are retained.",
+      "evidenceIds": []
+    },
+    {
+      "id": "H3-t5-1@2-repairs-H3-t5-1@1",
+      "visibility": "public",
+      "from": "H3-t5-1@2",
+      "to": "H3-t5-1@1",
+      "kind": "repairs",
+      "source": "https://www.stt.msu.edu/~mcubed/LimitCTRW.pdf",
+      "locator": "Published edition, pp. 624, 633, 636–637. Equation (2.3), Corollary 4.2, (4.7), (5.4) and Theorem 5.1.",
+      "rationale": "Identify the normalization used in the proof and calculate the generator coefficient for every other admissible clock scale.",
+      "evidenceIds": []
+    },
+    {
+      "id": "H4-t3-1@2-repairs-H4-t3-1@1",
+      "visibility": "public",
+      "from": "H4-t3-1@2",
+      "to": "H4-t3-1@1",
+      "kind": "repairs",
+      "source": "https://www.stt.msu.edu/users/mcubed/MNV.pdf",
+      "locator": "Published version, p. 987, Theorem 3.1, (3.1) and the killed heat representation.",
+      "rationale": "Specify the Dirichlet Laplacian through the ordinary killed transition on general domains and retain classical spatial differentiation on intervals.",
+      "evidenceIds": []
+    },
+    {
+      "id": "H4-t3-6@2-repairs-H4-t3-6@1",
+      "visibility": "public",
+      "from": "H4-t3-6@2",
+      "to": "H4-t3-6@1",
+      "kind": "repairs",
+      "source": "https://www.stt.msu.edu/users/mcubed/MNV.pdf",
+      "locator": "Published version, pp. 996–998, Theorem 3.6 and (3.19).",
+      "rationale": "Make the operator realization explicit and derive the stronger uniform graph relation from the initial spectral data.",
+      "evidenceIds": []
+    },
+    {
+      "id": "H4-t4-1@2-repairs-H4-t4-1@1",
+      "visibility": "public",
+      "from": "H4-t4-1@2",
+      "to": "H4-t4-1@1",
+      "kind": "repairs",
+      "source": "https://www.stt.msu.edu/users/mcubed/MNV.pdf",
+      "locator": "Published version, pp. 999–1000, Theorem 4.1, (4.1)–(4.2).",
+      "rationale": "State exactly which iterated spatial derivative is proved on general domains, retaining both classical problems on intervals.",
+      "evidenceIds": []
+    },
+    {
+      "id": "H4-t4-4@2-repairs-H4-t4-4@1",
+      "visibility": "public",
+      "from": "H4-t4-4@2",
+      "to": "H4-t4-4@1",
+      "kind": "repairs",
+      "source": "https://www.stt.msu.edu/users/mcubed/MNV.pdf",
+      "locator": "Published version, p. 1004, Theorem 4.4 and (4.14).",
+      "rationale": "Specify the two successive right derivatives that define the operator square, keeping the initial source, boundary conditions and clock normalization.",
+      "evidenceIds": []
+    },
+    {
+      "id": "H5-t2-3@2-repairs-H5-t2-3@1",
+      "visibility": "public",
+      "from": "H5-t2-3@2",
+      "to": "H5-t2-3@1",
+      "kind": "repairs",
+      "source": "https://www.stt.msu.edu/users/mcubed/fddCTRW.pdf",
+      "locator": "Published edition, pp. 1704–1708, (2.11), Proposition 2.2 and Theorem 2.3.",
+      "rationale": "Keep the jump kernel and the later-time formula and supply the initial atom explicitly.",
+      "evidenceIds": []
+    },
+    {
+      "id": "H5-t3-2@2-repairs-H5-t3-2@1",
+      "visibility": "public",
+      "from": "H5-t3-2@2",
+      "to": "H5-t3-2@1",
+      "kind": "repairs",
+      "source": "https://www.stt.msu.edu/users/mcubed/fddCTRW.pdf",
+      "locator": "Published edition, pp. 1709–1710 and 1717–1721, (3.2)–(3.3) and Theorem 3.2.",
+      "rationale": "Extend the zero-denominator convention exactly where (3.3) loses mass and reprove composition.",
+      "evidenceIds": []
+    },
+    {
+      "id": "H5-t4-1@2-repairs-H5-t4-1@1",
+      "visibility": "public",
+      "from": "H5-t4-1@2",
+      "to": "H5-t4-1@1",
+      "kind": "repairs",
+      "source": "https://www.stt.msu.edu/users/mcubed/fddCTRW.pdf",
+      "locator": "Published edition, pp. 1702–1703 and 1710–1711, §4, Theorem 4.1 and (4.1)–(4.2).",
+      "rationale": "State the domain condition required by the shift argument and keep the conservative extension at unreachable ages.",
+      "evidenceIds": []
+    },
+    {
+      "id": "H7-t4-1@2-repairs-H7-t4-1@1",
+      "visibility": "public",
+      "from": "H7-t4-1@2",
+      "to": "H7-t4-1@1",
+      "kind": "repairs",
+      "source": "https://discovery.ucl.ac.uk/id/eprint/1459965/1/fracL1scheme_IMA_rev.pdf",
+      "locator": "UCL revised manuscript, (1.3), pp. 18–19, (4.6) and Theorem 4.1(a)–(b).",
+      "rationale": "Restore the single missing mass factor while keeping the finite table, the two projections and both error exponents.",
+      "evidenceIds": []
+    },
+    {
+      "id": "I3-t1-3@2-repairs-I3-t1-3@1",
+      "visibility": "public",
+      "from": "I3-t1-3@2",
+      "to": "I3-t1-3@1",
+      "kind": "repairs",
+      "source": "https://msp.org/apde/2020/13-2/apde-v13-n2-p05-p.pdf",
+      "locator": "Published version, p. 457, PDF p. 5, Theorem 1.3(a)–(b) and the definition of the weight below it.",
+      "rationale": "Keep the original density conclusion, add exact finite interpolation and state the weighted output in norms controlled by the available approximation.",
+      "evidenceIds": []
+    },
+    {
+      "id": "I6-t5-10@2-repairs-I6-t5-10@1",
+      "visibility": "public",
+      "from": "I6-t5-10@2",
+      "to": "I6-t5-10@1",
+      "kind": "repairs",
+      "source": "https://eotarola.mat.utfsm.cl/Archivos/frac_control.pdf",
+      "locator": "2015 typeset manuscript, p. 7, (3.3)–(3.4), p. 16, Lemma 5.9 and Theorem 5.10, (5.15)–(5.16).",
+      "rationale": "Make the range condition behind (3.3) explicit on general domains. An a priori bound applies to the existing strong solutions and gives closed range. The additional orthogonality test guarantees density.",
+      "evidenceIds": []
+    },
+    {
+      "id": "I6-t5-16@2-repairs-I6-t5-16@1",
+      "visibility": "public",
+      "from": "I6-t5-16@2",
+      "to": "I6-t5-16@1",
+      "kind": "repairs",
+      "source": "https://eotarola.mat.utfsm.cl/Archivos/frac_control.pdf",
+      "locator": "2015 typeset manuscript, p. 7, (3.3)–(3.4), and p. 19, Theorem 5.16, (5.28)–(5.29).",
+      "rationale": "Make the range condition behind (3.3) explicit on general domains. An a priori bound applies to the existing strong solutions and gives closed range. The additional orthogonality test guarantees density.",
+      "evidenceIds": []
+    },
+    {
+      "id": "I6-t5-3@2-repairs-I6-t5-3@1",
+      "visibility": "public",
+      "from": "I6-t5-3@2",
+      "to": "I6-t5-3@1",
+      "kind": "repairs",
+      "source": "https://eotarola.mat.utfsm.cl/Archivos/frac_control.pdf",
+      "locator": "2015 typeset manuscript, p. 7, (3.3), and p. 14, Theorem 5.3, (5.8)–(5.9).",
+      "rationale": "Make the range condition behind (3.3) explicit on general domains. An a priori bound applies to the existing strong solutions and gives closed range. The additional orthogonality test guarantees density.",
+      "evidenceIds": []
+    },
+    {
+      "id": "N11-t10@2-repairs-N11-t10@1",
+      "visibility": "public",
+      "from": "N11-t10@2",
+      "to": "N11-t10@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1708.03912v1",
+      "locator": "arXiv:1708.03912v1, Appendix B, PDF pp. 40–42, Theorem 10 and the two counting estimates in its proof.",
+      "rationale": "Specify the edge count condition and use the fractional panel estimates directly for all four classes.",
+      "evidenceIds": []
+    },
+    {
+      "id": "N11-t9@2-repairs-N11-t9@1",
+      "visibility": "public",
+      "from": "N11-t9@2",
+      "to": "N11-t9@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1708.03912v1",
+      "locator": "arXiv:1708.03912v1, Appendix B, PDF pp. 39–40, Theorem 9, referring to (23)–(24).",
+      "rationale": "Make the panel and moment hypotheses checkable, separate coordinate order from moment depth and expose the correct measures of triangle and edge factors.",
       "evidenceIds": []
     }
   ],
