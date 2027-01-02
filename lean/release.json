@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "digest": "e094251165457890110a5da352e8a72297016e2a8ff59f87e71515ef6c8678cd",
+  "digest": "9fa38c7095fbc71186da32640cc6041e11f04ddf7c0be8f5d9e81616a10a364c",
   "files": {
     ".gitignore": "c16f3a4cca83b13bad05a9d373bef3aeb20453dc46c9019219e2249a5209792f",
     "Examples/Client/Client.lean": "c6166d29a47e7867394f8c7444fbbf653bb08400e5961c6e3536d871c082575b",
@@ -9,7 +9,7 @@
     "Examples/Client/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
     "LICENSE": "605e9047a563c5c8396ffb18232aa4304ec56586aee537c45064c6fb425e44ad",
     "NonLocalLib.lean": "74f8103c97dc9f2940791f09868190c4f7b889794771b4715509cbfd6f80ce73",
-    "NonLocalLib/Application.lean": "b7d863ba9091e591e53995869f975d71a7257d3311463f2326e51339b64bfa4e",
+    "NonLocalLib/Application.lean": "d0e4aee80e7fa74d9b535879d634e79b7f928f4c457d3f49c23dee94cacf271e",
     "NonLocalLib/Application/A7.lean": "1800059fba77fd9d6d2ec362b57653462af1f4fa7e9788cdc2f3c177a5066535",
     "NonLocalLib/Application/A7AngularLoss.lean": "9b8486e7640d1f624dea7534e3eba685dd6c9a95d66c97cd4f8044875d595f0a",
     "NonLocalLib/Application/A7BallCounterexample.lean": "052465020fba32f049e54503e5f40f0f7a9ed08306e6d2f79fe22a88967b6ec0",
@@ -134,6 +134,7 @@
     "NonLocalLib/Application/B2Rows.lean": "d5248e92cc0eb6b1a0a3c7594ff209c1ecca08463cab6d2df5fb684c91e25384",
     "NonLocalLib/Application/B2Symmetrization.lean": "10117f762e6a880ae8ade5a7b6352bc53280597beb5fb0f9ffd2e7057794c53b",
     "NonLocalLib/Application/B2Transmission.lean": "f715fa8e3b638cd1e1ace54a506adee703acc8645d4a8b04f65eeff95dcdebcb",
+    "NonLocalLib/Application/B2UnitInterval.lean": "c3e152e9235249ef8309653d7a12b5efcca6325b8fa41e736cb6160d2b81ed0a",
     "NonLocalLib/Application/B2Variational.lean": "c018777aa4d49268f8e0b17f0964e6afb5b3d155dd437a01acf361150bb3f321",
     "NonLocalLib/Application/B2WeakLimit.lean": "264ac260c66099a5f643ecfb316b0c2b751d4769b67d0a110f39a0ec1f61d71f",
     "NonLocalLib/Application/B7.lean": "d4f6dc0b3896b7dd0053f54400bcac5a30a4b7cbca0679985b2494b1b319213e",
@@ -2077,6 +2078,7 @@
     "NonLocalLib/Application/G1ScalarCap.lean": "2a6a9a8ac46b7ea9b183b67537d9811ef4daceb506a66796c63266bf5382d711",
     "NonLocalLib/Application/G1SmallSignal.lean": "e7c5919d49dbc0316b6223edb3f0c9d2eab7086b2bab5ec671419956fb029dab",
     "NonLocalLib/Application/G1WeakTV.lean": "4353c0e123c20d7e34090d0a137953ce27c300cdba35b1061c141bc45bfb6c61",
+    "NonLocalLib/Application/G1WhiteNoise.lean": "4a077f8ad019b80cd021d44e4dfc81468ebcbc5c79dc0e9fb2bf6040e3a9b048",
     "NonLocalLib/Application/G2.lean": "949244c23f90205275f897de3dfded9558f81422b48bfab3627eb5dc2c320a8b",
     "NonLocalLib/Application/G2Recovery.lean": "381c0ca0c5c3d3e8d1ee57b83359f9ebde7d4bf3af7baf36d223d6447c72faaa",
     "NonLocalLib/Application/G5.lean": "d0123d8af1493ab416008bb6f3a53bc2bde6af98fada7a5ccf4fd21308183b9b",
@@ -6478,9 +6480,9 @@
     "NonLocalLib/Core/WorkFromPrices.lean": "2b4e8a0c47866a08d7ee7e132d041244930c9f9b48fb6d9988ebc89955eaa7c6",
     "NonLocalLib/Core/WorkWithLimit.lean": "c5672e2475058fda2ec7da7d4fefa8da1d66134990e5284af996c155d79beded",
     "NonLocalLib/Core/ZeroDensities.lean": "df1f0703fd14838cf77c93705c04115b8382b258047a2f60168352db6fc75430",
-    "README.md": "32de5ac15e2298fabf4174184f789179024a6acd97207d2f2849a9807f69e716",
-    "audit.json": "85eae5aa37a28353c3fddda60fcd98ec36e4196466e900b7f759586c5ca6b7b9",
-    "editions.json": "37c4c7e2d66e676c9ca35711767510108e67a61b140ea42172b058519acbe437",
+    "README.md": "159ea83100ac1cd1bf3b8a70389ed6385fa0412ae1393f4dbce58c8c511c9bf4",
+    "audit.json": "3fe5a8db76e8450b8dd7990d6ce6ceecb70bbdda25dd7e66935e181dfb234dce",
+    "editions.json": "453de3336c3f5bf6775e1b10ed826962c9ac96e728df5f4c1efa74b72e919a5e",
     "lake-manifest.json": "1b523144fd7939906b64770dc401cb6b5458e2fb3da4b4f2da9486fbb345b1fc",
     "lakefile.toml": "300013fecbdcd903d09561c1ca8007ec9a7006ce7c58c4d7c1b179f9bfbd209d",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -6489,6 +6491,6 @@
     "scripts/modules.mjs": "d8457aeec47bcc0e9ccf4d5ed8ddf40cf6847c2eb9eb8cae7564863c41eb10da",
     "scripts/records.mjs": "b32ab998a2be332355a48e261c884e990715a160ae57c7aea6f9d363c97a07c1",
     "scripts/report.mjs": "aee0a7278cd1f6b021d2d9f99ba68a07aa9ed32867f49353cbe11bf8708d0b0d",
-    "targets.json": "9d134a51398c1e71f4dae76dd78e24e424bd55f74d2df00fb9310d4563adc197"
+    "targets.json": "3eb2a801b6e7b4753b6459ccbbfb420c40e8156a8abd9645282b3e36f1719404"
   }
 }

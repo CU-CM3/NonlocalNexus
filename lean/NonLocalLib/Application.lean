@@ -124,6 +124,7 @@ public import NonLocalLib.Application.B2RadialRow
 public import NonLocalLib.Application.B2Rows
 public import NonLocalLib.Application.B2Symmetrization
 public import NonLocalLib.Application.B2Transmission
+public import NonLocalLib.Application.B2UnitInterval
 public import NonLocalLib.Application.B2Variational
 public import NonLocalLib.Application.B2WeakLimit
 public import NonLocalLib.Application.B7
@@ -2067,6 +2068,7 @@ public import NonLocalLib.Application.G1Risk
 public import NonLocalLib.Application.G1ScalarCap
 public import NonLocalLib.Application.G1SmallSignal
 public import NonLocalLib.Application.G1WeakTV
+public import NonLocalLib.Application.G1WhiteNoise
 public import NonLocalLib.Application.G2
 public import NonLocalLib.Application.G2Recovery
 public import NonLocalLib.Application.G5

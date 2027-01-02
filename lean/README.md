@@ -1,7 +1,7 @@
 # NonLocalLib
 
 Use Lean 4.37.1 with the pinned [Mathlib revision](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
-`import NonLocalLib` loads the [Core library](NonLocalLib/Core.lean) with 4,464 theorems in 1,078 modules.
+`import NonLocalLib` loads the [Core library](NonLocalLib/Core.lean) with 4,503 theorems in 1,089 modules.
 Import [paper applications](NonLocalLib/Application.lean) separately, for example `import NonLocalLib.Application.S02Spatial`.
 For a small standalone example, run `lake build Client` in [Examples/Client](Examples/Client/Client.lean)
 after building the library. The example imports only `NonLocalLib.Core.Profile` from NonLocalLib.

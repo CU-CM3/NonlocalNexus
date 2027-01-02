@@ -2,16 +2,29 @@
 
 Explore [Nonlocal Nexus](https://cu-cm3.github.io/NonlocalNexus/) in your browser.
 The default branch, `research`, contains the [paper records](records/nexus.json), [Lean proofs](lean/) and [numerical experiments](numerical/).
-The collection covers **97 papers and 673 versioned results** through 2021.
-The 627 theory records include 517 complete Lean proofs, 85 checked steps and 25 related models.
-Of the complete proofs, 295 match the selected paper statements and 222 cover explicitly revised statements.
+The collection covers **97 papers and 704 versioned results** through 2021.
+The 658 theory records include 548 complete Lean proofs, 85 checked steps and 25 related models.
+Of the complete proofs, 295 match the selected paper statements and 253 cover explicitly revised statements.
 The 46 numerical records include ten reproducible studies and a separate worked example.
 
-The 627 theory records represent 579 distinct results. Of these, 517 have at least one
-version with a complete proof. The latest 22 revisions across nine papers add 18 complete
-proofs and four records with checked steps. Each earlier version keeps its original grade.
+Of 579 distinct theoretical results, 548 have a complete proof for at least one version.
+The 31 new proofs across 19 papers apply to revised statements. Each earlier version keeps its original grade.
+Open the earlier and revised statements on the same paper page to compare their assumptions.
 
-For example, [P5 Lemma 2.11](https://cu-cm3.github.io/NonlocalNexus/#paper/P5/P5-result-5%402?section=theory)
+[Gaussian thresholding](https://cu-cm3.github.io/NonlocalNexus/#paper/G1/G1-t3-6%402?section=theory)
+retains the finite risk bound for both thresholds and the asymptotic minimax factor under an explicit Gaussian observation model.
+A [four-pixel counterexample](lean/NonLocalLib/Application/G1WhiteNoise.lean) shows that
+independence and unit variance alone permit both thresholds to exceed that bound.
+The [new B2 proof](https://cu-cm3.github.io/NonlocalNexus/#paper/B2/B2-result-1%403?section=theory)
+derives the mean-zero estimate from an additional condition on transport along bonds.
+A [unit interval example](lean/NonLocalLib/Application/B2UnitInterval.lean) verifies this
+condition for a horizon that shrinks to zero at the boundary and proves a squared-norm bound with constant 19/4.
+For this kernel a separate estimate at shrinking boundary intervals excludes the constant state
+from the Dirichlet space. Both lifted Dirichlet and shifted Neumann problems then have unique solutions.
+The [previous B2 step](https://cu-cm3.github.io/NonlocalNexus/#paper/B2/B2-result-1%402?section=theory)
+and [original statement](https://cu-cm3.github.io/NonlocalNexus/#paper/B2/B2-result-1%401?section=theory) remain available.
+
+[P5 Lemma 2.11](https://cu-cm3.github.io/NonlocalNexus/#paper/P5/P5-result-5%402?section=theory)
 uses the monotonicity assumption in the Cambridge edition. [The P5 local limit](https://cu-cm3.github.io/NonlocalNexus/#paper/P5/P5-result-7%402?section=theory)
 states a weak equation with the coefficient for a unit-mass profile and an explicit boundary approximation condition.
 The [C7 revision](https://cu-cm3.github.io/NonlocalNexus/#paper/C7/C7-result-1%402?section=theory)
