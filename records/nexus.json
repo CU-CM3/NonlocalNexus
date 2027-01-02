@@ -6173,6 +6173,35 @@
       "section": "theory"
     },
     {
+      "id": "S01-result-2@2",
+      "visibility": "public",
+      "paperId": "S01",
+      "version": 2,
+      "title": "Two paths to the original nonlocal solution under explicit mesh conditions",
+      "statement": "The original two-point weak problem has one solution. Along every cofinal path of increasing kernel cutoffs, the discrete states converge in $L^2$ for every refinement with $h\\to0$ if the trial spaces contain the specified continuous affine interpolants. For cellwise samples, including piecewise constant spaces, convergence holds under the height bound below if $h R\\to0$. In (3.14), $R=n$, so $h=o(1/n)$ suffices.",
+      "assumptions": [
+        "Use a real Hilbert pivot for the volume constraint with bounded realization in $L^2(\\mu)$, $\\mu$ finite and dominated by volume on a finite-dimensional Euclidean space of dimension $d$. The load is continuous on that pivot. Integrate squared differences against a nonnegative measurable kernel $K$ with finite integrated second moment on pairs.",
+        "At each index $i$ the bounded bilinear form represents the pair integral with kernel $\\min(K,a_i)$, for nonnegative nondecreasing heights tending to infinity. The initial form controls the squared pivot norm with a positive constant. Discrete solutions satisfy this cutoff equation on the trial subspace. Fixed tests are dense in the original finite-energy class in the pair energy.",
+        "For the first path the tests have uniform quadratic Taylor remainders. On each sufficiently fine mesh they admit interpolants whose differences on segments inside cells are nodal differences reproducing affine data. Node distances and segment lengths are at most $h$, the sum of absolute weight differences times $h$ is at most a constant times segment length, and almost every pair is joined by a subdivided straight segment of such cells. Constants may depend on the fixed test.",
+        "For the second path the tests are Lipschitz. Their trial representatives take values sampled within distance $h$. Assume $a_i\\le A R_i^{d+2s}$ with $R_i\\ge1$, $A\\ge0$ and $s\\le1$. This covers heights $\\gamma(1/n)$ under the upper comparison in (3.13) for $1/2<s<1$."
+      ],
+      "locator": "SIAM edition, pp. 765–767 and 770–775, (2.4), (2.7), (2.11), Theorems 3.4, 3.10 and 3.11, (3.13)–(3.14).",
+      "scope": "The mesh, density and initial coercivity inputs are explicit. The proof permits additional discontinuous trial functions. It does not prove these inputs for arbitrary meshes or claim the reciprocal cutoff condition is necessary.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorems 3.10 and 3.11",
+      "importance": "A scale restriction imposed on the height index of (2.7) could select the wrong meshes for the distance cutoff in (3.14).",
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/140978831",
+      "sourceVersion": "Published version (2015)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The height cap $n$ in (2.7) and the distance cap $1/n$ in (3.14) label different cutoffs. For a nonincreasing radial profile away from zero the latter uses height $\\gamma(1/n)$. The diagonal is immaterial to the energy.",
+        "Theorem 3.11 gives a sufficient small-mesh condition. The proof here uses monotonicity of the cutoff minima and a second-moment mass bound. It does not require the stronger estimate of order $n^{2s}$ or a generalized compactness theorem."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "S03-result-1@2",
       "visibility": "public",
       "paperId": "S03",
@@ -6224,6 +6253,34 @@
       "extractionStatus": "abstract_contribution",
       "reviewNotes": [
         "Extract the conditions for inverting the z-transform, discrete stability, and the contour quadrature parameters."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "S04-result-1@2",
+      "visibility": "public",
+      "paperId": "S04",
+      "version": 2,
+      "title": "Exact artificial boundaries for the infinite quadrature lattice",
+      "statement": "For the spatial hat quadrature, the whole-line evolution $\\dot q_i=\\sum_{m=1}^M a_m(q_{i-m}-2q_i+q_{i+m})$ has a solution. Restriction to $[-N-M,N+M]$ gives exactly the retained evolution using the two contour histories. Each such finite-window solution extends uniquely on the time interval, with every exterior value recovered by the corresponding inverse transform.",
+      "assumptions": [
+        "Work on a finite interval $[0,T]$ of continuous time with differentiable paths in the complex summable grid $\\ell^1(\\mathbb Z)$, using one-sided derivatives at the endpoints. The initial field vanishes outside $[-N,N]$. Store retained fields by zero extension.",
+        "Take $h,\\delta>0$, $M=\\lceil\\delta/h\\rceil$, $0\\le\\beta\\le2$ and finite real hat integrals. Use $a_m=(mh)^{-\\beta}\\int_0^\\delta(1-|r-mh|/h)_+ r^\\beta\\gamma(r)\\,dr$. The equivalence also holds for any prescribed real stencil weights.",
+        "Integrate exactly in time and around the unit circle. For either exterior projection $P$, transform the forcing $(PL-LP)q$ with the whole-line stencil $L$. Only the $2M$ boundary sites of that side enter the forcing polynomial."
+      ],
+      "locator": "SIAM edition, pp. A1955–A1958, (19)–(24), §§3.1–3.3 and (31)–(40). See §3.4 for the separate approximation (41)–(48).",
+      "scope": "This is an exact continuous-time, spatially semidiscrete result for summable data. It supplies no error estimate for contour sampling, time integration or the original continuum equation.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Equations (19)–(24) and (31)–(40)",
+      "importance": "A forward boundary formula alone does not exclude artificial solutions of the retained equations. The extension argument establishes the other direction.",
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/16M1090107",
+      "sourceVersion": "Published version (2017)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The system in (22) is a differential equation. The earlier finite-step memory example cannot supply its exact boundary conditions. The last weight in (21) clips the hat at the true horizon.",
+        "In global coordinates $z=\\exp(-2\\pi i\\theta)$. A shift crossing into an exterior half-line has positive sign and a shift leaving it has negative sign. The character is evaluated at the arrival site. This implements the two cases in (32) on both reflected bands."
       ],
       "priority": "support",
       "section": "theory"
@@ -7192,6 +7249,32 @@
       "section": "theory"
     },
     {
+      "id": "P1-result-1@2",
+      "visibility": "public",
+      "paperId": "P1",
+      "version": 2,
+      "title": "Regional bond forces for bounded measurable displacements",
+      "statement": "For every bounded measurable displacement $u$ with $\\|u(y)\\|\\le B$ the force at each base point is the integral of $f(u(y)-u(x),y-x)$ over the reference body. It equals the bond integral over $\\{z:x+z\\in\\Omega\\}$ and has norm at most $\\int G$. This holds in particular for a half-space jump $u(y)=a\\,1_{\\{n(y)>0\\}}$ that is not differentiable at the origin.",
+      "assumptions": [
+        "Use Lebesgue volume and a measurable body $\\Omega$. The pair force is jointly measurable and satisfies $\\|f(\\eta,z)\\|\\le G(z)$ for $\\|\\eta\\|\\le2B$, with $G$ nonnegative and integrable.",
+        "For the jump take a nonzero vector $a$ of norm at most $B$ and a continuous linear functional $n$ with $n(w)=1$ for some $w$."
+      ],
+      "locator": "Journal edition, pp. 176–177, introduction and §2, (1)–(5).",
+      "scope": "This establishes that the internal force in the balance law is defined at the jump. It makes no assertion about existence of an evolving crack or a solution of the equation of motion.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Section 2, equations (1)–(5)",
+      "importance": "The force depends on pairs of values. Its existence at the interface can be established even when the displacement has no spatial derivative there.",
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+      "sourceVersion": "Published version (2000)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The paper adopts a Riemann-integral convention and assumes sufficient regularity. This revision specifies a Lebesgue version and an explicit bound, including an actual discontinuous displacement."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "P1-result-2@1",
       "visibility": "public",
       "paperId": "P1",
@@ -7210,6 +7293,32 @@
       "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
       "sourceVersion": "Published version (2000), publisher section excerpts",
       "extractionStatus": "source_excerpt",
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "P1-result-2@2",
+      "visibility": "public",
+      "paperId": "P1",
+      "version": 2,
+      "title": "From the material ray to force per reference area",
+      "statement": "Let $F(z)$ be the homogeneous force for reference separation $z$. For a cut through $x$ with unit normal $\\nu$, the force on the negative ray from the positive side is $\\int |D_x(z)| F(z)\\,dz$. The depths in $D_x(z)$ satisfy $0\\le s\\le z\\cdot\\nu$ with both $x-s\\nu$ and $x-s\\nu+z$ in the body. On an interior patch the traction and the total force divided by reference area both equal $\\int\\max(z\\cdot\\nu,0) F(z)\\,dz$.",
+      "assumptions": [
+        "Use a measurable reference body and Lebesgue volume. The homogeneous bond force is measurable and $\\max(z\\cdot\\nu,0)\\|F(z)\\|$ is integrable. An affine displacement with gradient $A$ gives $F(z)=f(Az,z)$.",
+        "For the area identity take a measurable patch of finite positive reference area. For every point on the patch and contributing bond, all crossing depths retain both endpoints in the body."
+      ],
+      "locator": "Journal edition, pp. 184–185, §7, (39)–(41), including the interior qualification before (43).",
+      "scope": "The first formula accounts for missing endpoints in a finite body. The positive normal moment and the area identity require the interior hypothesis. The proof uses Lebesgue integration in place of the paper’s general Riemann convention.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Section 7, equations (39)–(41)",
+      "importance": "A plane cut near a boundary can lose part of its crossing population. The depth formula shows exactly when an interior calculation can be used.",
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+      "sourceVersion": "Published version (2000)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The earlier excerpt omitted the finite-body restrictions in (39)–(40). The revision keeps both, including the endpoints of the normal-depth interval."
+      ],
       "priority": "support",
       "section": "theory"
     },
@@ -7236,6 +7345,32 @@
       "section": "theory"
     },
     {
+      "id": "P1-result-3@2",
+      "visibility": "public",
+      "paperId": "P1",
+      "version": 2,
+      "title": "Micromodulus and the error at a fixed reference bond",
+      "statement": "With $\\xi$ fixed, the unique derivative $C(\\xi)=D_\\eta f(0,\\xi)$ gives $f(\\eta,\\xi)=f(0,\\xi)+C(\\xi)\\eta+o(\\|\\eta\\|)$. Reversal of both arguments with a change of sign of the force gives $C(-\\xi)=C(\\xi)$. Under the derivative bound below the error has norm at most $K\\|\\eta\\|^2$ throughout the ball and is $O(\\|\\eta\\|^2)$ at zero.",
+      "assumptions": [
+        "Assume Fréchet differentiability in the relative displacement at zero. For evenness require $f(-\\eta,-\\xi)=-f(\\eta,\\xi)$.",
+        "For the quadratic estimate take $r>0$, $K\\ge0$ and a derivative $D(z)$ on $\\|z\\|\\le r$ with $\\|D(z)-D(0)\\|\\le K\\|z\\|$."
+      ],
+      "locator": "Journal edition, §2, (6), p. 178, and §8, pp. 187–188, (53)–(54) and (57).",
+      "scope": "The derivative is with respect to relative displacement. The reference vector is fixed and the reference value of the force need not vanish.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Equations (53)–(54) and (57)",
+      "importance": "A pairwise equilibrium assumption would incorrectly remove the reference force for more general materials.",
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+      "sourceVersion": "Published version (2000)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Equation (53) suppresses an error term. Differentiability gives a first-order remainder. A separate derivative variation bound justifies the quadratic order mentioned below (54)."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "P1-result-4@1",
       "visibility": "public",
       "paperId": "P1",
@@ -7254,6 +7389,32 @@
       "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
       "sourceVersion": "Published version (2000), publisher section excerpts",
       "extractionStatus": "source_excerpt",
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "P1-result-4@2",
+      "visibility": "public",
+      "paperId": "P1",
+      "version": 2,
+      "title": "The quarter Poisson ratio from two plane-traction tests",
+      "statement": "For the original three-dimensional linear pairwise material the measured Lamé moduli satisfy $\\lambda=\\mu$, so $\\nu=\\lambda/[2(\\lambda+\\mu)]=1/4$. An axial strain of amplitude $t$ gives axial stress $3t\\mu$. Young's modulus and the bulk modulus reduce to $5\\mu/2$ and $5\\mu/3$, respectively.",
+      "assumptions": [
+        "Use a measurable body in an unstressed reference configuration, an interior plane of unit normal $e$ and a perpendicular unit vector $a$. The linear force increment at bond $z$ is $k(|z|)(z\\cdot\\eta)z+c(|z|)\\eta$ as in (61).",
+        "For the nonzero small test amplitude $t$ the homogeneous rank-one gradients $t p\\otimes q$ with unit directions give measurable force increments with integrable positive normal moments and full crossing depths. Their incremental tractions obey the classical isotropic law $t[\\lambda(p\\cdot q)e+\\mu(q\\cdot e)p+\\mu(p\\cdot e)q]$ with $\\mu>0$."
+      ],
+      "locator": "Journal edition, (41) on p. 185, (59)–(61) on p. 188, §11 on pp. 194–195 and the scope distinction in §15 on pp. 205–207.",
+      "scope": "This is an alternative derivation for the original pairwise force law. The Lamé form specifies how the moduli are measured. Their equality is deduced from the two actual ray integrals. The generalized functional of §15 need not obey the ratio.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Section 11, equations (94)–(95)",
+      "importance": "Two different deformations yield equal projected force increments bond by bond. Isotropy then restricts two apparently independent material constants to one.",
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+      "sourceVersion": "Published version (2000)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The earlier model assumed an integrated fourth-order tensor representation. This revision derives the required symmetry from the bond force on the same interior plane before integration."
+      ],
       "priority": "support",
       "section": "theory"
     },
@@ -9543,6 +9704,33 @@
       "section": "theory"
     },
     {
+      "id": "B2-result-1@2",
+      "visibility": "public",
+      "paperId": "B2",
+      "version": 2,
+      "title": "Variational solvability and the remaining geometric estimate",
+      "statement": "The geometric step is to control the squared $L^2$ norm by a fixed multiple of the variable-horizon bond energy on the relevant homogeneous space. With that estimate, each lifted Dirichlet problem and the modified mean-zero Neumann problem have a unique variational solution. On all tests the pure Neumann equation is solvable exactly for loads annihilating the constant field, and all solutions then differ by constants.",
+      "assumptions": [
+        "Use the bounded connected domain and nonnegative symmetric finite-range kernel of §3.1, with a positive interior radius tending to zero at the boundary. For the formal steps use measurable radial rows that vanish at and beyond their local radius and have second moment equal to the dimension. Each radius is at most one and no larger than the distance to the complement.",
+        "Dirichlet variations are the graph closure of smooth compact tests. Neumann variations have zero integral. Loads are continuous on the graph. The nonhomogeneous versions use a prescribed lift or the supplied auxiliary function of (3.19)."
+      ],
+      "locator": "SIAM journal edition, pp. 1055–1063, (3.7)–(3.14), Propositions 3.1 and 3.3, Lemma 3.2, (3.18)–(3.21) and §3.4.",
+      "scope": "Only the variational implications of (3.12) are formalized. The space-specific Poincaré estimates, boundary trace theory and construction of lifts are outside these steps. A graph closure cannot automatically be treated as an L²-closed subspace.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Props. 3.1, 3.3 and Lemma 3.2",
+      "importance": "The kernel has a constant null mode. Normalization, compatibility and an exterior lift each remove different ambiguities in the weak formulation.",
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/18M1184576",
+      "sourceVersion": "Published version (2019)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The publisher abstract groups several boundary problems. In the journal the pure Neumann compatibility condition, auxiliary load and graph closure are distinct.",
+        "The key geometric estimates on the Dirichlet closure and mean-zero graph remain hypotheses. This does not certify the full well-posedness claim."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "B2-result-2@1",
       "visibility": "public",
       "paperId": "B2",
@@ -9565,6 +9753,32 @@
       "section": "theory"
     },
     {
+      "id": "B2-result-2@2",
+      "visibility": "public",
+      "paperId": "B2",
+      "version": 2,
+      "title": "The two-endpoint weak form with a distance-capped horizon",
+      "statement": "Write $r(x)=\\min\\{\\operatorname{dist}(x,\\partial\\Omega),\\delta\\}$ in the domain and $q_x(s)=k(s/r(x))/r(x)^{n+2}$. The two-point kernel is $\\rho(x,y)=[q_x(|y-x|)+q_y(|y-x|)]/2$. Each half-row has second moment $n/2$. The integral of $\\rho(x,y)(u(y)-u(x))(v(y)-v(x))$ over $\\Omega^2$ differs from $\\int_\\Omega\\nabla u\\cdot\\nabla v$ by at most $|\\Omega|C\\delta^2$. After exchanging endpoints in the integral the single-row error at $x$ is at most $C r(x)^2$.",
+      "assumptions": [
+        "Take a bounded open set in a finite-dimensional Euclidean space of positive dimension $n$, and $0<\\delta\\le1$. The measurable profile is nonnegative and zero at radii at least one. The integrable function $k(|z|)|z|^2$ has integral $n$.",
+        "Use two fixed smooth compactly supported functions on the ambient space, restricted to the domain. The constant depends on derivative bounds and the dimension, independently of the cap."
+      ],
+      "locator": "SIAM journal edition, pp. 1055–1058, (3.7)–(3.11) and the calculation following (3.14). See also §4.2 on p. 1065.",
+      "scope": "The calculation localizes the symmetric variational form on smooth tests, including rows approaching the interface. The reduction to one endpoint occurs after integration. Neither pointwise convergence of the full strong operator nor convergence of solutions is asserted.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Eqs. (3.7)–(3.11), §3.2",
+      "importance": "The second endpoint can have a different horizon. Replacing the symmetric kernel by a single row without exchanging variables would change the operator.",
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/18M1184576",
+      "sourceVersion": "Published version (2019)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The original summary did not specify the two-endpoint kernel. Each contribution in (3.8) is one half of the corresponding normalized row here. The paper expressly distinguishes the smooth-test limit from convergence of solutions."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "B2-result-3@1",
       "visibility": "public",
       "paperId": "B2",
@@ -9583,6 +9797,33 @@
       "sourceUrl": "https://epubs.siam.org/doi/10.1137/18M1184576",
       "sourceVersion": "Published version (2019)",
       "extractionStatus": "abstract_contribution",
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "B2-result-3@2",
+      "visibility": "public",
+      "paperId": "B2",
+      "version": 2,
+      "title": "Matched local and nonlocal variations across an interface",
+      "statement": "For a feasible pair $(x,y)$, let $D$ be the local gradient and $B$ the symmetric nonlocal bond form. The pair minimizes $\\|Dx\\|^2/2+B(y-a,y-a)/2-l(x)-F(y)$ over its affine class exactly when $\\langle Dx,Dv\\rangle+B(y-a,w)=l(v)+F(w)$ for every permitted pair of variations with matching traces. If the local trace admits a bounded lift into its homogeneous space, the two residuals are equivalent to a unique interface functional acting with opposite signs.",
+      "assumptions": [
+        "Use a real normed local space with a continuous linear gradient into a real Hilbert space and the weighted scalar jump graph on the bounded open nonlocal side. The two-endpoint kernel has nonnegative measurable normalized rows with positive radii at most the distance to the complement and at most one. Each radial row vanishes from its radius onwards and has second moment equal to the spatial dimension. The kernel averages the two endpoint rows.",
+        "Exterior homogeneous conditions select linear subspaces on the two sides. Continuous linear trace maps have the same normed codomain. The base point incorporates the prescribed boundary and interface data. Loads are continuous linear functionals.",
+        "The unshifted problem uses $a=0$. In the one-dimensional auxiliary problem use the given auxiliary field $a$ and add the pairing with $a''$ to the nonlocal volume load $F$."
+      ],
+      "locator": "SIAM journal edition, pp. 1064–1065, §4, (4.1)–(4.3) and §4.2.",
+      "scope": "This is the variational characterization on a specified matching space, with the integral nonlocal energy. It does not construct trace operators, assert existence of a minimizer, or promote the numerical coupling rates to analytical estimates.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Equations (4.1)–(4.3)",
+      "importance": "The weak formulation can be obtained without any right inverse of the trace. Such a lift is only needed for the separate statement about a unique flux.",
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/18M1184576",
+      "sourceVersion": "Published version (2019)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The published variational formulations use a single interface condition and separate exterior constraints. The shifted formulation includes the auxiliary second derivative in the loading. The flux conclusion is an additional consequence when the local lift exists."
+      ],
       "priority": "support",
       "section": "theory"
     },
@@ -9627,6 +9868,35 @@
       "sourceUrl": "https://www.aimsciences.org/article/doi/10.3934/cpaa.2019063",
       "sourceVersion": "Published version (2019)",
       "extractionStatus": "abstract_contribution",
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "C7-result-1@2",
+      "visibility": "public",
+      "paperId": "C7",
+      "version": 2,
+      "title": "Stability of the exterior problem and local smoothing of the cone inverse",
+      "statement": "For zero exterior values the nonsymmetric projected system has a bounded linear inverse from the graph dual. Its graph-norm Lipschitz constant is at most $2(P+1)$. For the even double-cone kernel the supported $L^2$ problem has a unique solution given by a bounded linear map $S$. Each smooth interior cutoff $\\eta$ gives $\\eta(Sf-Sg)\\in H^{2s}$ and $|\\eta(Sf-Sg)|_{\\dot H^{2s}}\\le K_\\eta\\|f-g\\|_2$ for all supported loads.",
+      "assumptions": [
+        "Work in positive finite dimension on a bounded open set. Use the projected difference along the bond with zero value on the diagonal. The graph norm squared adds the squared $L^2$ displacement and the squared projected bond field weighted by the measurable nonnegative symmetric coefficient. The former is bounded by $P$ times the latter with $P\\ge 0$.",
+        "For the first inverse use the half-weighted bond form plus the skew term of Definition 2.1. The measurable nonnegative comparison kernel $t$ controls the corresponding projected energy on all graph vectors by the graph norm squared up to a constant. The measurable skew part $a$ vanishes on $t=0$ almost everywhere, with uniformly bounded row integrals of $a^2/t$.",
+        "Off the diagonal at distances at least $1/(j+1)$ the absolute row masses of $a$ are essentially bounded for each $j$. The row quadratic forms on vectors $v$ have nonnegative lower limit and a common lower bound $-M|v|^2$ almost everywhere in the domain.",
+        "For the second inverse use (3.1) with $0<s<1$, an open scale-invariant symmetric cone containing a nonzero ray and a measurable even density between fixed positive constants. The interaction radius is positive or infinite. Both the displacement and the loads vanish outside the domain."
+      ],
+      "locator": "arXiv:1805.08817v1, pp. 5–9 and 17. Definitions 2.1 and 2.4, Theorem 2.5, (2.7)–(2.8), (3.1)–(3.2) and Theorem 3.1.",
+      "scope": "The first conclusion uses controlled cancellation. The second is proved directly for the cone law and requires no regularity of the boundary. Theorem 3.2 on higher integrability is a separate statement.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorems 2.5 and 3.1",
+      "importance": "An interior estimate for a hypothetical solution does not by itself identify the solution produced by a different graph construction.",
+      "sourceUrl": "https://arxiv.org/pdf/1805.08817v1",
+      "sourceVersion": "arXiv:1805.08817v1, 22 May 2018",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The text checked is the first arXiv version of 22 May 2018. The additional uniform lower bound controls the negative parts as the cut is removed. The published article has not been used to confirm this version.",
+        "In the cone computation the change from endpoints to $(x+z,x)$ preserves the product measure. Its projected energy and the factor $1/2$ in (2.6) agree with the weak system on p. 17. A zero radius in the code represents an infinite radius."
+      ],
       "priority": "support",
       "section": "theory"
     },
@@ -9984,6 +10254,34 @@
       "section": "theory"
     },
     {
+      "id": "I5-result-1@2",
+      "visibility": "public",
+      "paperId": "I5",
+      "version": 2,
+      "title": "Optimal sources for a normalized radial diffusion with zero exterior data",
+      "statement": "The full two-point volume equation and its Dirichlet Poisson limit have unique state operators. Minimizing $\\|u-t\\|_2^2+\\beta\\|f\\|_2^2$ gives a unique control and hence a unique state in each problem. As the horizon goes to zero along any such sequence, the optimal controls and the corresponding states converge strongly in $L^2$ to the local optima.",
+      "assumptions": [
+        "Take a bounded open set in a nontrivial finite-dimensional real Euclidean space. Extend by zero. Each ambient $H^1$ function vanishing off the set admits smooth compactly supported interior approximants converging in $L^2$ and Cauchy in Dirichlet energy.",
+        "Use the full double-integral form on both orientations with coefficient $\\delta^{-d-2} k(|y-x|/\\delta)$, including the exterior interactions. The measurable nonnegative radial profile vanishes beyond one, is nonincreasing on $(0,1]$ and satisfies $\\int k(|z|)|z|^2\\,dz=d$. Take $0<\\delta_n\\le1$ with $\\delta_n\\to0$.",
+        "Controls are zero-extended interior $L^2$ functions. The target is square integrable, the exterior state vanishes and $\\beta>0$. The local equation is tested in distributions with global $H^1$ regularity and zero extension."
+      ],
+      "locator": "SIAM edition, pp. 247–255, (2.9)–(2.15), (3.1)–(3.10), Theorem 3.1, (4.1)–(4.5) and Proposition 4.1.",
+      "scope": "The revised limit concerns the state and control with homogeneous volume data and a specified kernel scaling. It leaves the energy limit, an adjoint limit and the nonhomogeneous shrinking-boundary problem outside the claim. A separate fixed-horizon result retains a prescribed lift.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.1 and Prop. 4.1",
+      "importance": "A fixed-load convergence hypothesis alone would leave the diffusion problem unresolved. The physical kernel now supplies that convergence.",
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/120897857",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The statement in Proposition 4.1 uses extensions and additional regularity of the solutions. The step following (4.12) tests with varying errors. The proof here instead identifies cluster points using fixed interior tests. Density is an explicit hypothesis for uniqueness.",
+        "Both orientations of bonds crossing the boundary enter (2.13). The norm in (2.9a) has an extra factor $1/2$ under the square root. The operator and its second moment here use the bilinear form in the state equation itself."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "I5-result-2@1",
       "visibility": "public",
       "paperId": "I5",
@@ -10002,6 +10300,34 @@
       "sourceUrl": "https://epubs.siam.org/doi/10.1137/120897857",
       "sourceVersion": "Published version (2014)",
       "extractionStatus": "abstract_contribution",
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "I5-result-2@2",
+      "visibility": "public",
+      "paperId": "I5",
+      "version": 2,
+      "title": "Coupled Galerkin error bounds with affine boundary data",
+      "statement": "For each admissible discrete comparison pair, the sum of the state and adjoint graph errors and the control error is at most $K$ times the pair approximation error in graph norms. Here $K=(1+\\beta^{-1})[1+2(1+C)(\\beta+1+C)/\\min(\\beta,1)]$. For zero lifts, a pair approximation error at most $P h^{m+t-s}$ and the stated dual estimate give a measured state and adjoint error plus $\\beta$ times the control error at most $(\\beta+1+C)KPDh^{m+t-r}$.",
+      "assumptions": [
+        "The graph records a gradient and an interior observation in real inner product spaces. Its norm here is the sum of those norms. On the homogeneous graph the observation norm is at most $C\\ge0$ times the gradient norm. Take $\\beta>0$.",
+        "The continuous and discrete triples solve (3.9)–(3.10) and (5.6) with the same target. The discrete homogeneous graph is a subspace of the continuous one. Either continuous or discontinuous elements are allowed when conforming. The comparison state has the discrete lift, and the comparison adjoint has zero exterior data.",
+        "For the second estimate take $h>0$, $D\\ge0$ and a real Hilbert measurement map $R$ linear on graph vectors. Each pair of unit-ball measurement loads and one unit-ball adjoint observation load admits a solution of the transposed block equations whose two gradients admit joint discrete approximation to within $D h^{s-r}$."
+      ],
+      "locator": "SIAM edition, pp. 252–253 and 255–258, (3.9)–(3.14), (5.1)–(5.10) and the conformity discussion on p. 258.",
+      "scope": "The graph bound holds for every conforming space. The power of the mesh width is conditional on explicit primal and dual approximation hypotheses. Verifying these hypotheses in fractional Sobolev spaces and proving conformity for individual elements are separate problems.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorems 5.1 and 5.2",
+      "importance": "The estimate separates errors in the prescribed lift, conforming approximation and the extra dual approximation needed for a sharper measurement rate.",
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/120897857",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "A difference between the exact and discrete states may have nonzero exterior values when the lift changes. Testing instead with the comparison state minus the discrete state preserves homogeneity.",
+        "Case 1 in the journal uses $0\\le r\\le s\\le t\\le1$, $0<s<1$. The exponent in Case 2 has $s=r=0$ in this formula. No endpoint conformity of jump functions at $s=1/2$ is inferred. Equation (5.10c) is conjectural."
+      ],
       "priority": "support",
       "section": "theory"
     },
@@ -11580,6 +11906,31 @@
       "section": "theory"
     },
     {
+      "id": "P5-result-2@2",
+      "visibility": "public",
+      "paperId": "P5",
+      "version": 2,
+      "title": "The Hilbert space of displacements with finite projected energy",
+      "statement": "Write $D u(x,y)=(u(x)-u(y))\\cdot (x-y)/|x-y|$ off the diagonal and set it to zero on the diagonal. The fields in $L^2(\\Omega;\\mathbb R^d)$ with finite $E_\\rho(u)=\\int_{\\Omega^2}\\rho(|x-y|)|Du(x,y)|^2\\,dx\\,dy$ form a real Hilbert space. Its inner product adds the integral of $\\rho Du\\,Dv$ to the displacement inner product. Projection from the weighted graph is injective, and every such displacement has exactly one lift to the graph.",
+      "assumptions": [
+        "Use Lebesgue measure restricted to $\\Omega$ and a measurable radial profile $\\rho$ nonnegative on $[0,\\infty)$. The graph uses the projected increment multiplied by $\\sqrt{\\rho}$."
+      ],
+      "locator": "Cambridge edition, pp. 163–165, Assumption 2.1, (2.1)–(2.2) and Theorem 2.2.",
+      "scope": "The graph construction proves the published completeness conclusion under fewer assumptions. Finite mass, connectivity and the small-radius support condition play no role in completeness.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2.2",
+      "importance": "The uniqueness of the lift identifies the complete graph with the physical displacement space, so the graph cannot introduce extra degrees of freedom.",
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The earlier record cites Theorem 2.1 in an author manuscript. The journal uses that number for the assumptions and places the Hilbert space result in Theorem 2.2."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "P5-result-3@1",
       "visibility": "public",
       "paperId": "P5",
@@ -11599,6 +11950,34 @@
       "sourceUrl": "https://citeseerx.ist.psu.edu/document?doi=edce2c174a15d778f81e675248b3a87d5987726d&repid=rep1&type=pdf",
       "sourceVersion": "Author manuscript archived by CiteSeerX. Page and result numbers refer to the manuscript.",
       "extractionStatus": "full_text_statement",
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "P5-result-3@2",
+      "visibility": "public",
+      "paperId": "P5",
+      "version": 2,
+      "title": "Two Poincaré bounds for a fixed interior region",
+      "statement": "Put $\\widehat\\rho(r)=r^2\\rho(r)$ and let $E_k$ integrate the squared projection of the displacement difference onto the bond direction against $k$ on $\\Omega^2$. For the fixed interior $U$ there is a positive $C$ such that every field in the constrained closure satisfies $\\|u\\|_2^2\\le C E_{\\widehat\\rho}(u)$ and $\\|u\\|_2\\le\\sqrt C\\,\\operatorname{diam}(\\Omega)\\sqrt{E_\\rho(u)}$.",
+      "assumptions": [
+        "Take a measurable interior set $U$ with compact closure in the open set $\\Omega\\subset\\mathbb R^d$. Use the graph-norm closure of smooth compactly supported vector fields with support in $U$.",
+        "The domain is bounded. The radial profile is measurable and nonnegative on nonnegative radii, and $|z|^2\\rho(|z|)$ is locally integrable.",
+        "In each punctured ball about zero the set on which $\\rho(|z|)>0$ has positive Lebesgue measure. This specifies the support condition in a measure-theoretic sense."
+      ],
+      "locator": "Cambridge edition, pp. 167–169, (2.4) and Proposition 2.8. See also p. 182 after (5.2).",
+      "scope": "One constant works for both inequalities at a fixed interior. The constant can depend on that interior. There is no claim of uniformity as the boundary layer shrinks.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Proposition 2.8",
+      "importance": "The diameter factor is needed when the weighted inequality is converted into control by the original bond seminorm.",
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The journal statement displays the second-moment weight in the first inequality. Its consequence uses the original weight.",
+        "The later discussion on p. 182 explicitly allows dependence on the constrained subspace. The revised quantifiers reflect that qualification."
+      ],
       "priority": "support",
       "section": "theory"
     },
@@ -11627,6 +12006,33 @@
       "section": "theory"
     },
     {
+      "id": "P5-result-4@2",
+      "visibility": "public",
+      "paperId": "P5",
+      "version": 2,
+      "title": "Finite kernel mass and equivalence on the constrained space",
+      "statement": "Every $L^2(\\Omega;\\mathbb R^d)$ displacement has finite projected bond energy. The displacement projection is a continuous linear equivalence from the energy graph onto $L^2$ and takes the constrained graph closure exactly onto the $L^2$ closure of its tests. There are constants $0<c\\le C$ with $c\\|u\\|_2\\le\\sqrt{E_\\rho(u)}\\le C\\|u\\|_2$ on that constrained space.",
+      "assumptions": [
+        "Take a measurable interior set $U$ with compact closure in the open set $\\Omega\\subset\\mathbb R^d$. Use the graph-norm closure of smooth compactly supported vector fields with support in $U$.",
+        "Use a measurable nonnegative radial profile for which $z\\mapsto\\rho(|z|)$ is locally integrable and compactly supported.",
+        "In each punctured ball about zero the set on which $\\rho(|z|)>0$ has positive Lebesgue measure. This specifies the support condition in a measure-theoretic sense."
+      ],
+      "locator": "Cambridge edition, pp. 164, 167 and 169, (2.3)–(2.4) and Lemma 2.10.",
+      "scope": "The domain identification holds without a volume constraint. The positive lower bound for the bond seminorm is confined to the test closure.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Lemma 2.10",
+      "importance": "Transporting the test closure makes the finite-mass variational problem an equation on an actual closed subspace of the displacement space.",
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The Cambridge counterpart of Lemma 2.7 in the earlier record is Lemma 2.10. Local integrability applies to the original radial kernel in the ambient dimension."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "P5-result-5@1",
       "visibility": "public",
       "paperId": "P5",
@@ -11647,6 +12053,33 @@
       "sourceUrl": "https://citeseerx.ist.psu.edu/document?doi=edce2c174a15d778f81e675248b3a87d5987726d&repid=rep1&type=pdf",
       "sourceVersion": "Author manuscript archived by CiteSeerX. Page and result numbers refer to the manuscript.",
       "extractionStatus": "full_text_statement",
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "P5-result-5@2",
+      "visibility": "public",
+      "paperId": "P5",
+      "version": 2,
+      "title": "Compact displacement embedding under the journal density condition",
+      "statement": "The map from the constrained energy closure into $L^2(\\Omega;\\mathbb R^d)$ is a compact linear operator. Every sequence bounded in the graph norm has a subsequence of displacements converging strongly in $L^2$. The denominator in (2.5) is positive at every positive radius.",
+      "assumptions": [
+        "Take $d\\ge1$, a bounded open $\\Omega\\subset\\mathbb R^d$ and an interior $U$ with compact closure in $\\Omega$. Close the smooth fields supported in $U$ in the graph norm.",
+        "The measurable profile $\\rho$ is nonnegative on nonnegative radii and nonincreasing on positive radii, with $(0,\\sigma)$ in its closed support for some $\\sigma>0$. The second-moment weight $|z|^2\\rho(|z|)$ is locally integrable.",
+        "Require $\\varepsilon^2/\\int_{B_\\varepsilon(0)}|z|^2\\rho(|z|)\\,dz\\to0$ as $\\varepsilon\\downarrow0$."
+      ],
+      "locator": "Cambridge edition, pp. 163, 167 and 170–171, Assumption 2.1, (2.4), Lemma 2.11 and (2.5).",
+      "scope": "The monotone profile is the original kernel. The second-moment weight occurs only in the density test. The proof also works without a cutoff at large radii.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Lemma 2.11",
+      "importance": "An explicit positivity proof rules out a vacuous ratio in a formalization where division by zero is total.",
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The earlier author-manuscript record speaks of a nonincreasing second-moment weight. The journal statement of Lemma 2.11 places monotonicity on the original profile. Neither version silently replaces the other."
+      ],
       "priority": "support",
       "section": "theory"
     },
@@ -11675,6 +12108,34 @@
       "section": "theory"
     },
     {
+      "id": "P5-result-6@2",
+      "visibility": "public",
+      "paperId": "P5",
+      "version": 2,
+      "title": "A zero signed moment characterizes compactness of the response",
+      "statement": "For all sufficiently small $\\delta>0$ take $U=\\{x\\in\\Omega:\\operatorname{dist}(x,\\partial\\Omega)\\ge\\delta\\}$. Let $A_\\rho$ be the mixed projected bond form. The weak equation $A_\\rho(Ku,w)=-(\\mathcal F u,w)$ defines a unique bounded linear response in the constrained space for every ambient $L^2$ input. With either the interior or the ambient $L^2$ norm as codomain, $K$ is compact exactly when $2\\int_{B_\\delta(0)} F_0(|z|)\\,dz=0$.",
+      "assumptions": [
+        "Take $d\\ge1$ and a bounded nonempty open $\\Omega$. Use the $L^2$ closure of the smooth compact tests supported in $U$, identified with the energy closure under (2.3).",
+        "The leading profile is measurable and nonnegative. Its radial extension is locally integrable and compactly supported.",
+        "In each punctured ball about zero the set on which $\\rho(|z|)>0$ has positive Lebesgue measure. This specifies the support condition in a measure-theoretic sense.",
+        "The signed radial perturbation is measurable and integrable in $\\mathbb R^d$ and vanishes for $r\\ge\\delta$. Here $\\mathcal F u(x)=2\\int_\\Omega F_0(|y-x|)(u(y)-u(x))\\,dy$."
+      ],
+      "locator": "Cambridge edition, pp. 169 and 174–176, Lemma 2.10, (3.4) and Theorem 3.5.",
+      "scope": "The leading inverse and the signed load map are constructed from the integrals. The collar includes its level set. The compactness test uses signed mass, without imposing positivity on the perturbation.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3.5",
+      "importance": "The convolution part is compact. A nonzero diagonal term prevents compactness on an interior patch even though the signed kernel is integrable.",
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The journal counterpart of the earlier Theorem 3.4 is Theorem 3.5. The definition of the operator uses both negative signs in the weak equation on p. 175."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "P5-result-7@1",
       "visibility": "public",
       "paperId": "P5",
@@ -11695,6 +12156,36 @@
       "sourceUrl": "https://citeseerx.ist.psu.edu/document?doi=edce2c174a15d778f81e675248b3a87d5987726d&repid=rep1&type=pdf",
       "sourceVersion": "Author manuscript archived by CiteSeerX. Page and result numbers refer to the manuscript.",
       "extractionStatus": "full_text_statement",
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "P5-result-7@2",
+      "visibility": "public",
+      "paperId": "P5",
+      "version": 2,
+      "title": "The shrinking-collar limit with a unit-mass leading profile",
+      "statement": "There exists a threshold $t_0>0$ such that for every fixed $|t|\\le t_0$ and every $L^2$ load $b$, the constrained equilibria exist uniquely. Along every sequence of positive horizons at most one tending to zero, the displacements converge strongly in $L^2$ to the unique zero-extension weak solution of $-\\mu\\Delta u-2\\mu\\nabla\\operatorname{div}u=b$ with $\\mu=1/[d(d+2)]$.",
+      "assumptions": [
+        "Use $d\\ge1$ and a bounded open domain $\\Omega$. Close smooth fields supported in $\\{x\\in\\Omega:\\operatorname{dist}(x,\\partial\\Omega)\\ge\\delta\\}$ in the projected energy graph. The load is fixed on the ambient domain.",
+        "Impose Dirichlet density. Every field whose zero extension lies in $H^1(\\mathbb R^d)$ admits compact smooth interior vector approximants converging in $L^2$ and Cauchy in the local Navier energy. This is a property of the domain independent of the load and of the nonlocal problems.",
+        "The measurable radial weight $g$ is nonnegative, has total mass one, is positive near zero and supported in the unit ball. Set $\\rho_\\delta(r)=\\delta^{-d}g(r/\\delta)/r^2$ off zero and require that this leading kernel be nonincreasing on positive radii.",
+        "Use $F_\\delta(r)=\\delta^{-d}F_0(r/\\delta)$ for a measurable signed integrable radial perturbation supported in the unit ball.",
+        "For each test $v$ in the constrained closure, add $-2t\\int_{\\Omega^2} F_\\delta(|y-x|)u(x)\\cdot(v(y)-v(x))\\,dx\\,dy$ to the projected bond form at $(u,v)$. Equate this sum to the load pairing with $v$."
+      ],
+      "locator": "Cambridge edition, pp. 179–184, §5, Proposition 5.1, (5.2), Proposition 5.3 and Theorem 5.4.",
+      "scope": "The limit equation is tested against smooth compactly supported vector fields. The zero boundary condition is expressed by whole-space first derivatives of the zero extension and the stated density condition. There is no assertion of pointwise second derivatives or an unqualified identification of the printed modulus.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 5.4 and Prop. 5.1",
+      "importance": "The normalization fixes the displacement scale. The moving collars require compactness uniform over different energy spaces and a boundary condition on the limit.",
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "sourceVersion": "Published version (2014)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "On p. 179 the radial weight has total mass one. The coefficient in Proposition 5.1 on p. 180 uses the unit ball volume divided by $d+2$. The normalized fourth-moment calculation instead gives $1/[d(d+2)]$. The proposed corrected target records that difference.",
+        "The journal uses a smooth domain and writes the equation on p. 183 with an almost everywhere qualifier. The argument on p. 184 tests the equation in distributions. The revised version states precisely the weak conclusion, gives the domain density property explicitly and uses the nonincreasing leading kernel from p. 180."
+      ],
       "priority": "support",
       "section": "theory"
     },
@@ -11739,6 +12230,31 @@
       "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0045794905000805",
       "sourceVersion": "Published version (2005), publisher section excerpts",
       "extractionStatus": "source_excerpt",
+      "priority": "support",
+      "section": "theory"
+    },
+    {
+      "id": "P13-result-2@2",
+      "visibility": "public",
+      "paperId": "P13",
+      "version": 2,
+      "title": "Isotropy of an intact stretch-only bond law",
+      "statement": "For reference bond $\\xi\\ne0$ and current separation $y$, the scalar stretch is $s=(\\|y\\|-\\|\\xi\\|)/\\|\\xi\\|$. It is positive exactly in extension. The central force $f(s)y/\\|y\\|$ is unchanged by a linear material isometry of $\\xi$ at fixed $y$ and transforms equivariantly under a linear spatial isometry of $y$. The two isometries can be independent. Reversing the oriented pair negates the force.",
+      "assumptions": [
+        "The scalar response depends on stretch alone. Use a nonzero reference vector and an intact bond. At zero current separation the formal extension gives the zero vector. Both isometries are orthogonal maps fixing the origin."
+      ],
+      "locator": "Journal edition, pp. 1527–1528, §2, (5), (9), (11)–(13), and §3, (17) and discussion before and after (18)–(20).",
+      "scope": "The claim concerns the virgin response before any directional history of bond failure. The scalar function can be nonlinear. The zero-direction convention is an extension of the displayed force law.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Eqs. (5), (11) and (17)",
+      "importance": "Independent changes of material and spatial orientation distinguish isotropy of the material from covariance under a rotation of the current configuration.",
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0045794905000805",
+      "sourceVersion": "Published version (2005)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "The direction of the current vector determines force direction. The stretch-only assumption removes dependence on the direction of the reference vector. A damaged set of bonds may retain directional information."
+      ],
       "priority": "support",
       "section": "theory"
     },
@@ -19345,6 +19861,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "I4-t1@2",
+      "visibility": "public",
+      "paperId": "I4",
+      "version": 2,
+      "title": "Single-measurement recovery with two coefficient classes",
+      "statement": "A fixed nonzero $f\\in\\widetilde H^s(W_1)$ and the restriction of $\\Lambda_q f$ to $W_2$ determine the state by regularization of $u-f$. Recover $q$ at every interior point for continuous potentials, and almost everywhere for bounded measurable potentials in the indicated range of $s$. The latter conclusion still needs positive-measure continuation.",
+      "assumptions": [
+        "Use a bounded open $\\Omega\\subset\\mathbb R^n$, $n\\ge1$, $0<s<1$, nonempty open exterior sets $W_1,W_2$, with $\\overline W_1$ disjoint from $\\overline\\Omega$, and the nonresonance condition (2).",
+        "Take real $q$ continuous on $\\overline\\Omega$, or a bounded measurable representative with $1/4\\le s<1$. The second formal implication takes the positive-measure continuation property as a separate hypothesis."
+      ],
+      "locator": "Published JFA edition, pp. 3–6, Theorem 1, reconstruction steps (1)–(4), Lemma 2.1, and §4, pp. 15–16.",
+      "scope": "The continuous branch includes a weak state, regularization, uniqueness and a local recovery formula. In the measurable branch the almost everywhere quotient and uniqueness require the separate continuation premise. The two branches together remain open.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 1",
+      "importance": "A single experiment yields all interior values only after the state and the admissible readout have been identified.",
+      "sourceUrl": "https://doi.org/10.1016/j.jfa.2020.108505",
+      "sourceVersion": "Published version (2020)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "These page references and the checked steps belong to the journal article. The accepted manuscript with the JYU cover sheet keeps its previous record.",
+        "The exterior correction is in $\\widetilde H^s(\\Omega)$ by the weak formulation. Mere vanishing off the closed domain is unnecessary here. Interior averages avoid dividing at a zero of a continuous-branch state."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "I4-t2@1",
       "visibility": "public",
       "paperId": "I4",
@@ -19367,6 +19910,33 @@
       "claimKind": "theorem"
     },
     {
+      "id": "I4-t2@2",
+      "visibility": "public",
+      "paperId": "I4",
+      "version": 2,
+      "title": "Exterior uniqueness and the exact trial-space condition for convergence",
+      "statement": "For a target $v$ supported in $\\overline\\Omega$, the exterior restriction of $(-\\Delta)^s v$ determines $v$ uniquely. The penalized problems on $\\widetilde H^s(\\Omega)$ have unique minimizers. Strong $H^s$ convergence to $v$ holds if and only if $v\\in\\widetilde H^s(\\Omega)$. On bounded open sets, support in $\\overline\\Omega$ alone can fail to give convergence.",
+      "assumptions": [
+        "Let $0<s<1$, $n\\ge1$. Let $\\Omega\\subset\\mathbb R^n$ be bounded open and let $W$ be nonempty open with $\\overline W\\cap\\overline\\Omega=\\varnothing$. Take $v\\in H^s(\\mathbb R^n)$ with distributional support in $\\overline\\Omega$.",
+        "Minimize the squared $H^{-s}(W)$ observation residual plus $\\alpha$ times the squared whole-space $H^s$ norm over the closure of smooth compact interior tests, for $\\alpha>0$."
+      ],
+      "locator": "Published JFA edition, Theorem 2 on pp. 3–4, §2.1 on pp. 5–6, and §3.2, Lemma 3.3(ii) on pp. 11–12.",
+      "scope": "The checked steps give the trial-space criterion and an obstruction to the unrestricted convergence claim. The supported-target uniqueness clause remains valid. The journal edition is recorded separately from the accepted manuscript.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 2 and Lemma 3.3(ii)",
+      "importance": "The same exterior data can determine a field uniquely while the chosen reconstruction space prevents convergence to that field.",
+      "sourceUrl": "https://doi.org/10.1016/j.jfa.2020.108505",
+      "sourceVersion": "Published version (2020)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "Theorem 2 uses support in $\\overline\\Omega$ on a bounded open set. Section 2.1 gives equality with the test closure under a Lipschitz hypothesis. Lemma 3.3(ii) uses a preimage in the trial space.",
+        "A small-volume dense open subset of a ball can have the entire closed ball as its closure. A smooth bump supported there can equal one on a set of positive volume outside the open set. Every trial field vanishes almost everywhere outside the open set."
+      ],
+      "priority": "support",
+      "section": "theory"
+    },
+    {
       "id": "I4-t3@1",
       "visibility": "public",
       "paperId": "I4",
@@ -19387,6 +19957,33 @@
       "priority": "support",
       "section": "theory",
       "claimKind": "theorem"
+    },
+    {
+      "id": "I4-t3@2",
+      "visibility": "public",
+      "paperId": "I4",
+      "version": 2,
+      "title": "Positive-measure continuation and the rescaled zero set",
+      "statement": "A weak solution of $((-\\Delta)^s+q)u=0$ in $\\Omega$ that vanishes on a subset of positive measure in $\\Omega$ must vanish on $\\mathbb R^n$. The compactness and boundary continuation steps for the extension remain open here.",
+      "assumptions": [
+        "Use a bounded open $\\Omega\\subset\\mathbb R^n$, $n\\ge1$, $1/4\\le s<1$, $q\\in L^\\infty(\\Omega)$ and $u\\in H^s(\\mathbb R^n)$.",
+        "The conditional reduction uses a compact family of normalized extensions at interior centers, strong bulk and trace coordinates, continuous test pairings, the scaled Robin estimate and uniqueness from zero limiting Cauchy data."
+      ],
+      "locator": "Published JFA edition, p. 4, Theorem 3, §5 on pp. 17–27, Proposition 5.1, Lemmas 5.4 and 5.7, and the rescaling on pp. 24–27.",
+      "scope": "The density-point and trace-limit arguments are proved for actual rescaled fields. Construction of the compact class, including weighted extension estimates, doubling and boundary uniqueness, is still needed.",
+      "workflow": "in_progress",
+      "verdict": "unreviewed",
+      "number": "Theorem 3 and Proposition 5.1",
+      "importance": "The quotient used in single-measurement recovery for measurable coefficients requires an almost everywhere nonzero state.",
+      "sourceUrl": "https://doi.org/10.1016/j.jfa.2020.108505",
+      "sourceVersion": "Published version (2020)",
+      "extractionStatus": "repaired_statement",
+      "reviewNotes": [
+        "A positive-measure zero set need not contain any open piece. The journal argument is distinct from the open-set continuation step in the accepted-manuscript entry.",
+        "With a strongly convergent sequence of traces, convergence in measure identifies its limit without a bound on the normalization factors. This argument does not supply trace compactness."
+      ],
+      "priority": "support",
+      "section": "theory"
     },
     {
       "id": "I6-t2-2@1",
@@ -29290,6 +29887,394 @@
       ],
       "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
       "evidenceIds": []
+    },
+    {
+      "id": "assessment-B2-result-1@2",
+      "visibility": "public",
+      "claimId": "B2-result-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "inconclusive",
+      "scope": "SIAM journal edition, pp. 1055–1063, (3.7)–(3.14), Propositions 3.1 and 3.3, Lemma 3.2, (3.18)–(3.21) and §3.4. Only the variational implications of (3.12) are formalized. The space-specific Poincaré estimates, boundary trace theory and construction of lifts are outside these steps. A graph closure cannot automatically be treated as an L²-closed subspace.",
+      "notes": "The weighted scalar graph realizes the actual two-point integral. Given (3.12), the correction has an exact energy-dual bound. The zero-mean and shifted problems are tested on their respective spaces. The needed gap is still open.",
+      "calculation": [
+        "Use the graph norm identity to turn the supplied displacement bound into coercivity. Solve for the homogeneous correction and test with that correction to identify the least dual constant.",
+        "Represent the integral constraint by the constant field. Prove its bond coordinate is zero, test for compatibility and recover every solution by adding an arbitrary constant.",
+        "For (3.19) combine the volume load and auxiliary Laplacian in one functional and add the auxiliary bond form to it."
+      ],
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/18M1184576",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-B2-result-2@2",
+      "visibility": "public",
+      "claimId": "B2-result-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "SIAM journal edition, pp. 1055–1058, (3.7)–(3.11) and the calculation following (3.14). See also §4.2 on p. 1065. The calculation localizes the symmetric variational form on smooth tests, including rows approaching the interface. The reduction to one endpoint occurs after integration. Neither pointwise convergence of the full strong operator nor convergence of solutions is asserted.",
+      "notes": "The graph of both endpoints is integrated absolutely. Radial symmetry cancels the third-order contribution to the product of increments, leaving an error controlled by the squared local radius times the second moment.",
+      "calculation": [
+        "Scale the radial profile, prove the equality of the interior boundary-distance and complement-distance caps, and verify the physical half-row normalization.",
+        "Integrate the centered Taylor product using the covariance identity for a normalized radial profile. The bound is uniform down to arbitrarily small positive radii.",
+        "Apply Fubini to the absolutely integrable two-point density, swap endpoints, integrate the pointwise row estimate and pass to the limit."
+      ],
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/18M1184576",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-B2-result-3@2",
+      "visibility": "public",
+      "claimId": "B2-result-3@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "SIAM journal edition, pp. 1064–1065, §4, (4.1)–(4.3) and §4.2. This is the variational characterization on a specified matching space, with the integral nonlocal energy. It does not construct trace operators, assert existence of a minimizer, or promote the numerical coupling rates to analytical estimates.",
+      "notes": "The bond graph inner product on its second coordinate is the integral with both horizon weights. Expanding the energy along multiples of a matched variation gives a nonnegative quadratic part plus the residual times the step.",
+      "calculation": [
+        "Allow both signs of the step. Minimality in every direction annihilates the linear part, and conversely its vanishing leaves a nonnegative quadratic difference.",
+        "Lift a common trace on the local side. The local residual vanishes on its zero-trace kernel and therefore factors through the lift. The matched equation gives the opposite residual and uniqueness."
+      ],
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/18M1184576",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-C7-result-1@2",
+      "visibility": "public",
+      "claimId": "C7-result-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "arXiv:1805.08817v1, pp. 5–9 and 17. Definitions 2.1 and 2.4, Theorem 2.5, (2.7)–(2.8), (3.1)–(3.2) and Theorem 3.1. The first conclusion uses controlled cancellation. The second is proved directly for the cone law and requires no regularity of the boundary. Theorem 3.2 on higher integrability is a separate statement.",
+      "notes": "The endpoint graph and translated energy space are identified in both directions. The bounded operator first solves every supported forcing in this common space. Taking a difference then gives the same interior bound for perturbations.",
+      "calculation": [
+        "Apply controlled cancellation and Poincaré–Korn to bound the full graph form below by $1/[2(P+1)]$ times the graph norm squared. Invert on the graph dual and subtract load pairs.",
+        "For the cone, shear product measure to identify the square-integrable projected gradient with the translated energy test and identify their weak forms. Cone Poincaré yields the inverse without assuming existence.",
+        "Apply the interior estimate at $f-g$ and use linearity of the inverse. The cutoff constant is fixed before choosing either load."
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/1805.08817v1",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-I4-t1@2",
+      "visibility": "public",
+      "claimId": "I4-t1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "inconclusive",
+      "scope": "Published JFA edition, pp. 3–6, Theorem 1, reconstruction steps (1)–(4), Lemma 2.1, and §4, pp. 15–16. The continuous branch includes a weak state, regularization, uniqueness and a local recovery formula. In the measurable branch the almost everywhere quotient and uniqueness require the separate continuation premise. The two branches together remain open.",
+      "notes": "The two state limits use the same shifted observation. Only the measurable branch invokes the additional positive-measure premise.",
+      "calculation": [
+        "Subtract the exterior observation of $f$ and minimize the penalized residual over the interior test closure. Add $f$ to the strong limit.",
+        "Identify the negative fractional source by weak tests. For continuous potentials use its local pairing with the state divided by the local state mass.",
+        "Under positive-measure continuation, the state is nonzero almost everywhere. Divide the weak source by the state there and compare any two candidates."
+      ],
+      "sourceUrl": "https://doi.org/10.1016/j.jfa.2020.108505",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-I4-t2@2",
+      "visibility": "public",
+      "claimId": "I4-t2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "inconclusive",
+      "scope": "Published JFA edition, Theorem 2 on pp. 3–4, §2.1 on pp. 5–6, and §3.2, Lemma 3.3(ii) on pp. 11–12. The checked steps give the trial-space criterion and an obstruction to the unrestricted convergence claim. The supported-target uniqueness clause remains valid. The journal edition is recorded separately from the accepted manuscript.",
+      "notes": "The obstruction concerns the convergence clause with only the printed support assumption. The corrected criterion and the obstruction are retained as journal-specific steps. The accepted manuscript is unchanged.",
+      "calculation": [
+        "Use exterior injectivity on supported distributions. Closedness gives necessity for a strong limit, and exact-data regularization gives sufficiency and unique minimizers.",
+        "Cover a countable dense subset by an open set of smaller volume than the unit ball, and intersect it with the ball of radius three.",
+        "Choose a smooth bump equal to one on the unit ball and supported in the ball of radius two. Test-space membership would force the unit ball into the open cover up to a null set. A distant observation ball preserves the required separation."
+      ],
+      "sourceUrl": "https://doi.org/10.1016/j.jfa.2020.108505",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-I4-t3@2",
+      "visibility": "public",
+      "claimId": "I4-t3@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "inconclusive",
+      "scope": "Published JFA edition, p. 4, Theorem 3, §5 on pp. 17–27, Proposition 5.1, Lemmas 5.4 and 5.7, and the rescaling on pp. 24–27. The density-point and trace-limit arguments are proved for actual rescaled fields. Construction of the compact class, including weighted extension estimates, doubling and boundary uniqueness, is still needed.",
+      "notes": "A density point works for every shrinking sequence and every scalar normalization. With a compact extension class and the boundary hypotheses, the limiting contradiction gives the continuation property needed by the measurable readout.",
+      "calculation": [
+        "Rescale the complement of a measurable zero set inside shrinking closed balls. Translation and Haar scaling identify the exact exceptional volume on the unit ball.",
+        "Apply the density theorem and estimate each trace superlevel set by that exceptional volume. Use uniqueness of the limit in measure to identify every strong trace limit as zero.",
+        "Under the stated compactness assumptions, select a common subsequence. The $r^{2s}$ Robin estimate kills the flux. Boundary uniqueness contradicts the limiting bulk norm one."
+      ],
+      "sourceUrl": "https://doi.org/10.1016/j.jfa.2020.108505",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-I5-result-1@2",
+      "visibility": "public",
+      "claimId": "I5-result-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "SIAM edition, pp. 247–255, (2.9)–(2.15), (3.1)–(3.10), Theorem 3.1, (4.1)–(4.5) and Proposition 4.1. The revised limit concerns the state and control with homogeneous volume data and a specified kernel scaling. It leaves the energy limit, an adjoint limit and the nonhomogeneous shrinking-boundary problem outside the claim. A separate fixed-horizon result retains a prescribed lift.",
+      "notes": "Removing the common factor one half from the cost preserves the minimizers. The exterior part of an ambient target contributes only a constant. Each feasible state is the value of the uniquely determined inverse.",
+      "calculation": [
+        "Compare the form starting inside the domain with the two-endpoint form, derive a uniform inverse bound and obtain symmetry from the two weak equations.",
+        "At a fixed load, compactness gives cluster points. The support margin of a smooth interior test eventually removes the exterior starting points. The normalized moment gives the Poisson equation and the trace-density hypothesis gives uniqueness.",
+        "Assemble the limiting symmetric bounded operator by taking each load separately. Strong convergence at fixed loads and positive quadratic regularization give convergence of both optimal quantities."
+      ],
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/120897857",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-I5-result-2@2",
+      "visibility": "public",
+      "claimId": "I5-result-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "SIAM edition, pp. 252–253 and 255–258, (3.9)–(3.14), (5.1)–(5.10) and the conformity discussion on p. 258. The graph bound holds for every conforming space. The power of the mesh width is conditional on explicit primal and dual approximation hypotheses. Verifying these hypotheses in fractional Sobolev spaces and proving conformity for individual elements are separate problems.",
+      "notes": "A comparison pair approximating the two graph vectors forces convergence of both states and the control. The measurement estimate bounds the sum of the two norms after applying R to the errors.",
+      "calculation": [
+        "Subtract the two state equations and the two adjoint equations on the discrete test space. Testing the homogeneous comparison differences cancels the skew observation terms.",
+        "Bound the remaining residuals by the comparison errors and the homogeneous observation constant, then use the control equation to recover the last error.",
+        "With homogeneous lifts, choose norming loads for the two measured errors and the adjoint observation. Subtract their discrete dual approximants by orthogonality. The two powers of the mesh width multiply to the stated exponent."
+      ],
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/120897857",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P1-result-1@2",
+      "visibility": "public",
+      "claimId": "P1-result-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Journal edition, pp. 176–177, introduction and §2, (1)–(5). This establishes that the internal force in the balance law is defined at the jump. It makes no assertion about existence of an evolving crack or a solution of the equation of motion.",
+      "notes": "Translation invariance transforms material coordinates to bond coordinates. A bound on the displacement controls both endpoint values. A one-sided path through the interface excludes continuity of the example.",
+      "calculation": [
+        "The relative displacement has norm at most $2B$. The shifted envelope $G(y-x)$ controls the force, also after restriction to the body.",
+        "Translate the indicator of the body by $x$. Along $tw$ with $t>0$ the jump is $a$ while its value at zero is zero."
+      ],
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P1-result-2@2",
+      "visibility": "public",
+      "claimId": "P1-result-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Journal edition, pp. 184–185, §7, (39)–(41), including the interior qualification before (43). The first formula accounts for missing endpoints in a finite body. The positive normal moment and the area identity require the interior hypothesis. The proof uses Lebesgue integration in place of the paper’s general Riemann convention.",
+      "notes": "The negative endpoint is parametrized by depth. Translate the positive endpoint by that base point and integrate over the admissible depths of each reference bond.",
+      "calculation": [
+        "The positive normal moment dominates the integrated norm of the restricted crossing force. This justifies interchanging bond and depth integrals.",
+        "For an interior patch the admissible interval has length equal to the positive normal advance. The resulting constant traction integrates to area times that vector."
+      ],
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P1-result-3@2",
+      "visibility": "public",
+      "claimId": "P1-result-3@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Journal edition, §2, (6), p. 178, and §8, pp. 187–188, (53)–(54) and (57). The derivative is with respect to relative displacement. The reference vector is fixed and the reference value of the force need not vanish.",
+      "notes": "The derivative and little-o remainder are two formulations of the same local statement. The quadratic bound follows by integrating derivative control along the segment to the displacement.",
+      "calculation": [
+        "Differentiate the two sign changes in the reversed pair law to identify the micromoduli. Uniqueness is uniqueness of the Fréchet derivative.",
+        "Apply the affine mean-value bound on the specified ball. Restrict it to a neighborhood of zero to obtain the big-O estimate."
+      ],
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P1-result-4@2",
+      "visibility": "public",
+      "claimId": "P1-result-4@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Journal edition, (41) on p. 185, (59)–(61) on p. 188, §11 on pp. 194–195 and the scope distinction in §15 on pp. 205–207. This is an alternative derivation for the original pairwise force law. The Lamé form specifies how the moduli are measured. Their equality is deduced from the two actual ray integrals. The generalized functional of §15 need not obey the ratio.",
+      "notes": "Normal traction under transverse extension and transverse traction under shear share a normal weight. The scalar part of the micromodulus is kept in both increments.",
+      "calculation": [
+        "Insert $q=a$ and then $p=a$ or $p=e$. Exchanging the output projection with the force input leaves the projected bond law unchanged. The ray formula preserves this equality.",
+        "The classical responses are $t\\lambda$ and $t\\mu$. Cancel the nonzero test amplitude and substitute the common modulus in the three-dimensional elastic identities."
+      ],
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P13-result-2@2",
+      "visibility": "public",
+      "claimId": "P13-result-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Journal edition, pp. 1527–1528, §2, (5), (9), (11)–(13), and §3, (17) and discussion before and after (18)–(20). The claim concerns the virgin response before any directional history of bond failure. The scalar function can be nonlinear. The zero-direction convention is an extension of the displayed force law.",
+      "notes": "Write relative displacement as the current vector minus the reference vector. Independent isometries preserve both lengths. The unit current vector transforms by the spatial isometry alone.",
+      "calculation": [
+        "Use positivity of the reference length to compare stretch with zero. Equal reference and current lengths across two pairs give the same scalar response.",
+        "Apply the two isometries to the lengths and current direction separately. Apply simultaneous sign reversal to obtain antisymmetry."
+      ],
+      "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0045794905000805",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P5-result-2@2",
+      "visibility": "public",
+      "claimId": "P5-result-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Cambridge edition, pp. 163–165, Assumption 2.1, (2.1)–(2.2) and Theorem 2.2. The graph construction proves the published completeness conclusion under fewer assumptions. Finite mass, connectivity and the small-radius support condition play no role in completeness.",
+      "notes": "The graph is closed in the product of the displacement and scalar bond spaces. The converse implication tests finiteness of the actual density before any integral is used as an energy.",
+      "calculation": [
+        "Identify the second graph coordinate almost everywhere with the weighted projected jump. Its squared norm is precisely the bond integral.",
+        "Project to the first coordinate and apply injectivity to prove uniqueness. The mixed identity and the diagonal identity give the inner product and norm."
+      ],
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P5-result-3@2",
+      "visibility": "public",
+      "claimId": "P5-result-3@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Cambridge edition, pp. 167–169, (2.4) and Proposition 2.8. See also p. 182 after (5.2). One constant works for both inequalities at a fixed interior. The constant can depend on that interior. There is no claim of uniformity as the boundary layer shrinks.",
+      "notes": "The lower bound uses positive mass in balls shorter than the fixed collar. On pairs with both endpoints in the domain the squared radius does not exceed the squared diameter.",
+      "calculation": [
+        "Pass the volume constraint to each member of the test closure and use the lower bound with the second-moment weight.",
+        "Compare the two integrable densities on pairs of endpoints, multiply by the same positive constant and take square roots."
+      ],
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P5-result-4@2",
+      "visibility": "public",
+      "claimId": "P5-result-4@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Cambridge edition, pp. 164, 167 and 169, (2.3)–(2.4) and Lemma 2.10. The domain identification holds without a volume constraint. The positive lower bound for the bond seminorm is confined to the test closure.",
+      "notes": "The finite-mass upper bound gives integrability for every displacement. The inverse of the graph projection is continuous, so both closures agree under projection.",
+      "calculation": [
+        "Use compact support and local integrability to bound the integrated squared jump by a multiple of the displacement norm squared.",
+        "Transport the closure through the linear homeomorphism and restrict the lower estimate to fields satisfying the collar condition."
+      ],
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P5-result-5@2",
+      "visibility": "public",
+      "claimId": "P5-result-5@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Cambridge edition, pp. 163, 167 and 170–171, Assumption 2.1, (2.4), Lemma 2.11 and (2.5). The monotone profile is the original kernel. The second-moment weight occurs only in the density test. The proof also works without a cutoff at large radii.",
+      "notes": "Monotonicity and support give positive mass in every punctured ball. The projected averaging argument then gives subsequential convergence on the actual closure of smooth test fields.",
+      "calculation": [
+        "Use essential mass and local moment integrability to prove strict positivity of each truncated second moment.",
+        "The graph norm controls displacement and projected energy. Pass to the compact averaging criterion and then identify compactness of the displacement operator."
+      ],
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P5-result-6@2",
+      "visibility": "public",
+      "claimId": "P5-result-6@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Cambridge edition, pp. 169 and 174–176, Lemma 2.10, (3.4) and Theorem 3.5. The leading inverse and the signed load map are constructed from the integrals. The collar includes its level set. The compactness test uses signed mass, without imposing positivity on the perturbation.",
+      "notes": "The variational equation determines the output uniquely. The scalar diagonal factor is twice the signed integral over the horizon ball, since every allowed base point sees the whole ball up to a null boundary.",
+      "calculation": [
+        "Use the finite-mass graph equivalence to represent the leading operator and the signed load on the closed interior subspace. Prove invertibility from the fixed-interior lower bound.",
+        "Decompose the perturbation into a compact convolution and a diagonal multiplication. Detect a nonzero diagonal on the infinite-dimensional interior subspace.",
+        "Choose the horizon below the distance of one interior point to the complement. Prove equality of the closed distance cutoffs using the nearest boundary point."
+      ],
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-P5-result-7@2",
+      "visibility": "public",
+      "claimId": "P5-result-7@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "Cambridge edition, pp. 179–184, §5, Proposition 5.1, (5.2), Proposition 5.3 and Theorem 5.4. The limit equation is tested against smooth compactly supported vector fields. The zero boundary condition is expressed by whole-space first derivatives of the zero extension and the stated density condition. There is no assertion of pointwise second derivatives or an unqualified identification of the printed modulus.",
+      "notes": "The revised statement includes the exact volume equations, compactness, componentwise first derivatives on the whole space, identification of the weak limit, uniqueness and convergence along every vanishing path. The printed coefficient and almost everywhere formulation are outside this certificate.",
+      "calculation": [
+        "The truncated second moment equals one. Use one Poincaré estimate and a small signed perturbation to obtain well-posedness and uniform graph bounds.",
+        "Compare long collinear chords with chains at the current horizon. A bounded radial average at a fixed scale then controls the difference of two displacements with different collars. Weak convergence of the mixed term gives strong compactness.",
+        "A three-point identity and transfer of a difference between the two factors of a product bound transverse shifts by longitudinal readings. Scalar difference quotients give whole-space first derivatives of the zero extension.",
+        "Test the original integral against a fixed compact component. Center the difference before reversing the integrals and contract the unit-mass fourth moment. The signed part vanishes.",
+        "Pass symmetry and coercivity to finite sums of smooth tests. Apply Dirichlet density to the difference of two candidate limits. Every subsequence has a refinement converging to the same field."
+      ],
+      "sourceUrl": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-S01-result-2@2",
+      "visibility": "public",
+      "claimId": "S01-result-2@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "SIAM edition, pp. 765–767 and 770–775, (2.4), (2.7), (2.11), Theorems 3.4, 3.10 and 3.11, (3.13)–(3.14). The mesh, density and initial coercivity inputs are explicit. The proof permits additional discontinuous trial functions. It does not prove these inputs for arbitrary meshes or claim the reciprocal cutoff condition is necessary.",
+      "notes": "Cofinality of the cutoff and refinement of the mesh are separate parameters. A dense class of smooth tests is enough to construct approximants, even when the full discrete trial space has infinite unmodified energy.",
+      "calculation": [
+        "The continuous cutoff minima rise to a finite limit. The gap between two minimum values controls the earlier energy of the difference, so uniform coercivity gives a Cauchy sequence. Monotone integration and dominated mixed pairings identify the unique limit equation.",
+        "Compare each discrete minimizer with a trial function approximating a fixed test. For nodal interpolation, cancel the affine Taylor term cell by cell and sum the segment lengths. The remaining energy tends to zero by the second moment.",
+        "Within distance $1/R$ use the Euclidean ball volume and the height bound. Outside use $1\\le R^2|x-y|^2$. The total modified mass is bounded by a constant times $R^2$, which multiplies the squared cell error of order $h^2$."
+      ],
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/140978831",
+      "evidenceIds": []
+    },
+    {
+      "id": "assessment-S04-result-1@2",
+      "visibility": "public",
+      "claimId": "S04-result-1@2",
+      "reviewer": "AI agent",
+      "method": "ai_review",
+      "purpose": "correctness",
+      "result": "pass",
+      "scope": "SIAM edition, pp. A1955–A1958, (19)–(24), §§3.1–3.3 and (31)–(40). See §3.4 for the separate approximation (41)–(48). This is an exact continuous-time, spatially semidiscrete result for summable data. It supplies no error estimate for contour sampling, time integration or the original continuum equation.",
+      "notes": "The bilateral series of the zero-padded exterior solution is absolutely summable. Its scalar propagator is the exponential with multiplier minus the symbol in (31). A complete turn extracts each coefficient.",
+      "calculation": [
+        "The projected evolution has zero initial value and a commutator load. A single nodal pulse gives the signed crossing coefficients. Summing over the retained sites produces a finite band polynomial.",
+        "Integrate the scalar transformed equation in time, then recover each ghost coordinate by Fourier inversion. The resulting retained stencil uses only the adjacent exterior layers.",
+        "For the converse, the mismatch between each response and the retained tail solves a homogeneous bounded equation on the complementary half-line. Zero initial mismatch forces agreement. Adding the core and both responses yields the unique full solution."
+      ],
+      "sourceUrl": "https://epubs.siam.org/doi/10.1137/16M1090107",
+      "evidenceIds": []
     }
   ],
   "corrections": [
@@ -35117,6 +36102,248 @@
       "source": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
       "locator": "Journal pp. 164–170, (2.4)–(2.5), pp. 174–179, (3.4), (4.1) and (4.3)–(4.6)",
       "rationale": "Make the abstract contribution precise, distinguish characteristic parameters from the ordinary spectrum and separate nonlinear existence from uniqueness.",
+      "evidenceIds": []
+    },
+    {
+      "id": "B2-result-1@2-repairs-B2-result-1@1",
+      "visibility": "public",
+      "from": "B2-result-1@2",
+      "to": "B2-result-1@1",
+      "kind": "repairs",
+      "source": "https://epubs.siam.org/doi/10.1137/18M1184576",
+      "locator": "SIAM journal edition, pp. 1055–1063, (3.7)–(3.14), Propositions 3.1 and 3.3, Lemma 3.2, (3.18)–(3.21) and §3.4.",
+      "rationale": "Replace the abstract-only summary with separate integral problems and identify the unproved geometric input.",
+      "evidenceIds": []
+    },
+    {
+      "id": "B2-result-2@2-repairs-B2-result-2@1",
+      "visibility": "public",
+      "from": "B2-result-2@2",
+      "to": "B2-result-2@1",
+      "kind": "repairs",
+      "source": "https://epubs.siam.org/doi/10.1137/18M1184576",
+      "locator": "SIAM journal edition, pp. 1055–1058, (3.7)–(3.11) and the calculation following (3.14). See also §4.2 on p. 1065.",
+      "rationale": "Identify the published interaction law and replace an illustration using a single full-space row by a quantitative estimate for the actual symmetric weak form.",
+      "evidenceIds": []
+    },
+    {
+      "id": "B2-result-3@2-repairs-B2-result-3@1",
+      "visibility": "public",
+      "from": "B2-result-3@2",
+      "to": "B2-result-3@1",
+      "kind": "repairs",
+      "source": "https://epubs.siam.org/doi/10.1137/18M1184576",
+      "locator": "SIAM journal edition, pp. 1064–1065, §4, (4.1)–(4.3) and §4.2.",
+      "rationale": "State exactly the variational coupling described in §4, including the shifted energy, with a distinct hypothesis for the interface flux.",
+      "evidenceIds": []
+    },
+    {
+      "id": "C7-result-1@2-repairs-C7-result-1@1",
+      "visibility": "public",
+      "from": "C7-result-1@2",
+      "to": "C7-result-1@1",
+      "kind": "repairs",
+      "source": "https://arxiv.org/pdf/1805.08817v1",
+      "locator": "arXiv:1805.08817v1, pp. 5–9 and 17. Definitions 2.1 and 2.4, Theorem 2.5, (2.7)–(2.8), (3.1)–(3.2) and Theorem 3.1.",
+      "rationale": "Replace a publisher-level summary by two explicit preprint results, making the extra cancellation hypothesis and the common solution space visible.",
+      "evidenceIds": []
+    },
+    {
+      "id": "I4-t1@2-repairs-I4-t1@1",
+      "visibility": "public",
+      "from": "I4-t1@2",
+      "to": "I4-t1@1",
+      "kind": "repairs",
+      "source": "https://doi.org/10.1016/j.jfa.2020.108505",
+      "locator": "Published JFA edition, pp. 3–6, Theorem 1, reconstruction steps (1)–(4), Lemma 2.1, and §4, pp. 15–16.",
+      "rationale": "Associate the journal statement with its own locator and identify exactly where measurable continuation enters the inverse problem.",
+      "evidenceIds": []
+    },
+    {
+      "id": "I4-t2@2-repairs-I4-t2@1",
+      "visibility": "public",
+      "from": "I4-t2@2",
+      "to": "I4-t2@1",
+      "kind": "repairs",
+      "source": "https://doi.org/10.1016/j.jfa.2020.108505",
+      "locator": "Published JFA edition, Theorem 2 on pp. 3–4, §2.1 on pp. 5–6, and §3.2, Lemma 3.3(ii) on pp. 11–12.",
+      "rationale": "Separate the supported-target uniqueness assertion from the stronger trial-space hypothesis needed for regularization. Record the failure of support alone without changing the original version.",
+      "evidenceIds": []
+    },
+    {
+      "id": "I4-t3@2-repairs-I4-t3@1",
+      "visibility": "public",
+      "from": "I4-t3@2",
+      "to": "I4-t3@1",
+      "kind": "repairs",
+      "source": "https://doi.org/10.1016/j.jfa.2020.108505",
+      "locator": "Published JFA edition, p. 4, Theorem 3, §5 on pp. 17–27, Proposition 5.1, Lemmas 5.4 and 5.7, and the rescaling on pp. 24–27.",
+      "rationale": "Attach the density argument to the precise published version and identify the remaining analytic estimates separately.",
+      "evidenceIds": []
+    },
+    {
+      "id": "I5-result-1@2-repairs-I5-result-1@1",
+      "visibility": "public",
+      "from": "I5-result-1@2",
+      "to": "I5-result-1@1",
+      "kind": "repairs",
+      "source": "https://epubs.siam.org/doi/10.1137/120897857",
+      "locator": "SIAM edition, pp. 247–255, (2.9)–(2.15), (3.1)–(3.10), Theorem 3.1, (4.1)–(4.5) and Proposition 4.1.",
+      "rationale": "Specify the normalization, exterior data, topology and boundary hypothesis required by the proof of the local limit.",
+      "evidenceIds": []
+    },
+    {
+      "id": "I5-result-2@2-repairs-I5-result-2@1",
+      "visibility": "public",
+      "from": "I5-result-2@2",
+      "to": "I5-result-2@1",
+      "kind": "repairs",
+      "source": "https://epubs.siam.org/doi/10.1137/120897857",
+      "locator": "SIAM edition, pp. 252–253 and 255–258, (3.9)–(3.14), (5.1)–(5.10) and the conformity discussion on p. 258.",
+      "rationale": "Make lift approximation and the two approximation inputs for the power estimate explicit for both classes of conforming methods.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P1-result-1@2-repairs-P1-result-1@1",
+      "visibility": "public",
+      "from": "P1-result-1@2",
+      "to": "P1-result-1@1",
+      "kind": "repairs",
+      "source": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+      "locator": "Journal edition, pp. 176–177, introduction and §2, (1)–(5).",
+      "rationale": "Give the derivative-free formulation precise integration hypotheses and test it on a displacement with a genuine jump.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P1-result-2@2-repairs-P1-result-2@1",
+      "visibility": "public",
+      "from": "P1-result-2@2",
+      "to": "P1-result-2@1",
+      "kind": "repairs",
+      "source": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+      "locator": "Journal edition, pp. 184–185, §7, (39)–(41), including the interior qualification before (43).",
+      "rationale": "Recover both endpoint constraints and the actual division by patch area from the journal definition.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P1-result-3@2-repairs-P1-result-3@1",
+      "visibility": "public",
+      "from": "P1-result-3@2",
+      "to": "P1-result-3@1",
+      "kind": "repairs",
+      "source": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+      "locator": "Journal edition, §2, (6), p. 178, and §8, pp. 187–188, (53)–(54) and (57).",
+      "rationale": "Separate the first variation from the extra assumption needed for the stated quadratic accuracy.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P1-result-4@2-repairs-P1-result-4@1",
+      "visibility": "public",
+      "from": "P1-result-4@2",
+      "to": "P1-result-4@1",
+      "kind": "repairs",
+      "source": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+      "locator": "Journal edition, (41) on p. 185, (59)–(61) on p. 188, §11 on pp. 194–195 and the scope distinction in §15 on pp. 205–207.",
+      "rationale": "Derive the Cauchy relation from measured interior tractions and mark the boundary of the original model.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P13-result-2@2-repairs-P13-result-2@1",
+      "visibility": "public",
+      "from": "P13-result-2@2",
+      "to": "P13-result-2@1",
+      "kind": "repairs",
+      "source": "https://www.sciencedirect.com/science/article/pii/S0045794905000805",
+      "locator": "Journal edition, pp. 1527–1528, §2, (5), (9), (11)–(13), and §3, (17) and discussion before and after (18)–(20).",
+      "rationale": "Identify the stretch-only intact law in the full journal context, including the distinction between material and spatial transformations.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P5-result-2@2-repairs-P5-result-2@1",
+      "visibility": "public",
+      "from": "P5-result-2@2",
+      "to": "P5-result-2@1",
+      "kind": "repairs",
+      "source": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "locator": "Cambridge edition, pp. 163–165, Assumption 2.1, (2.1)–(2.2) and Theorem 2.2.",
+      "rationale": "Bind the Cambridge numbering and the concrete domain of the integral to a separate statement.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P5-result-3@2-repairs-P5-result-3@1",
+      "visibility": "public",
+      "from": "P5-result-3@2",
+      "to": "P5-result-3@1",
+      "kind": "repairs",
+      "source": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "locator": "Cambridge edition, pp. 167–169, (2.4) and Proposition 2.8. See also p. 182 after (5.2).",
+      "rationale": "Specify both weights, the common constant and its dependence on the fixed constrained space.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P5-result-4@2-repairs-P5-result-4@1",
+      "visibility": "public",
+      "from": "P5-result-4@2",
+      "to": "P5-result-4@1",
+      "kind": "repairs",
+      "source": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "locator": "Cambridge edition, pp. 164, 167 and 169, (2.3)–(2.4) and Lemma 2.10.",
+      "rationale": "Separate the unrestricted domain identification from the two-sided estimate on the constrained space.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P5-result-5@2-repairs-P5-result-5@1",
+      "visibility": "public",
+      "from": "P5-result-5@2",
+      "to": "P5-result-5@1",
+      "kind": "repairs",
+      "source": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "locator": "Cambridge edition, pp. 163, 167 and 170–171, Assumption 2.1, (2.4), Lemma 2.11 and (2.5).",
+      "rationale": "Use the published monotonicity hypothesis and distinguish it from the author-manuscript wording.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P5-result-6@2-repairs-P5-result-6@1",
+      "visibility": "public",
+      "from": "P5-result-6@2",
+      "to": "P5-result-6@1",
+      "kind": "repairs",
+      "source": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "locator": "Cambridge edition, pp. 169 and 174–176, Lemma 2.10, (3.4) and Theorem 3.5.",
+      "rationale": "Construct the actual solution map and retain the non-strict distance cutoff used in the journal.",
+      "evidenceIds": []
+    },
+    {
+      "id": "P5-result-7@2-repairs-P5-result-7@1",
+      "visibility": "public",
+      "from": "P5-result-7@2",
+      "to": "P5-result-7@1",
+      "kind": "repairs",
+      "source": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/abs/bondbased-peridynamic-system-with-dirichlettype-volume-constraint/75C73C91AE6ADB99FC85E2E449597BAA",
+      "locator": "Cambridge edition, pp. 179–184, §5, Proposition 5.1, (5.2), Proposition 5.3 and Theorem 5.4.",
+      "rationale": "Resolve the fourth-moment normalization and distinguish the weak equation and explicit density condition used for the convergence proof from the printed formulation.",
+      "evidenceIds": []
+    },
+    {
+      "id": "S01-result-2@2-repairs-S01-result-2@1",
+      "visibility": "public",
+      "from": "S01-result-2@2",
+      "to": "S01-result-2@1",
+      "kind": "repairs",
+      "source": "https://epubs.siam.org/doi/10.1137/140978831",
+      "locator": "SIAM edition, pp. 765–767 and 770–775, (2.4), (2.7), (2.11), Theorems 3.4, 3.10 and 3.11, (3.13)–(3.14).",
+      "rationale": "Record the actual cutoff parameter and the distinct approximation mechanisms in the two convergence statements.",
+      "evidenceIds": []
+    },
+    {
+      "id": "S04-result-1@2-repairs-S04-result-1@1",
+      "visibility": "public",
+      "from": "S04-result-1@2",
+      "to": "S04-result-1@1",
+      "kind": "repairs",
+      "source": "https://epubs.siam.org/doi/10.1137/16M1090107",
+      "locator": "SIAM edition, pp. A1955–A1958, (19)–(24), §§3.1–3.3 and (31)–(40). See §3.4 for the separate approximation (41)–(48).",
+      "rationale": "Identify the spatial quadrature and the continuous-time contour boundary of the journal article. Separate their exact equivalence from the subsequent numerical approximation.",
       "evidenceIds": []
     }
   ],

@@ -89,17 +89,35 @@
     "kind": "model",
     "fingerprint": "d205aeb6bcff65302a657750cbf5adde16512e95492b4a337e42ec605843797d"
   },
+  "B2-result-1@2": {
+    "paperId": "B2",
+    "year": 2019,
+    "kind": "step",
+    "fingerprint": "080cd5123cac1e5e41350edc08840c3bc24607c1834e419073dc0daa3a0ce3e7"
+  },
   "B2-result-2@1": {
     "paperId": "B2",
     "year": 2019,
     "kind": "model",
     "fingerprint": "d2bd118fc66bba2169bd7ba285e3d23b3cd3d7a52d422046e56b61dcc9414ac4"
   },
+  "B2-result-2@2": {
+    "paperId": "B2",
+    "year": 2019,
+    "kind": "step",
+    "fingerprint": "7ade101c34af83f7472c7a207bcd6447adadc33bc34914938e21ffa71eab2af3"
+  },
   "B2-result-3@1": {
     "paperId": "B2",
     "year": 2019,
     "kind": "model",
     "fingerprint": "ba97a3938c2928403cb47340d660728bc6b5bee662f14f71b2cc53c27c4990f7"
+  },
+  "B2-result-3@2": {
+    "paperId": "B2",
+    "year": 2019,
+    "kind": "step",
+    "fingerprint": "c269d3e2920cb9a9964b32c07ddac743f897215034d56ca73c82940d597c4af8"
   },
   "B2-result-4@1": {
     "paperId": "B2",
@@ -454,6 +472,12 @@
     "year": 2019,
     "kind": "model",
     "fingerprint": "bd5bebd7bf867ebb87211219415478aaa5a222578fae5b78187780a013f8ef2f"
+  },
+  "C7-result-1@2": {
+    "paperId": "C7",
+    "year": 2019,
+    "kind": "step",
+    "fingerprint": "7312a67c222179052feae38adee175fcbc2471a04ad26f05bb67fb1376e481f4"
   },
   "C7-result-2@2": {
     "paperId": "C7",
@@ -1925,11 +1949,23 @@
     "kind": "step",
     "fingerprint": "205eb4456d52cf1b944a74d9b46bd6d95baa98f2376ee78099c6133fecb00f89"
   },
+  "I4-t1@2": {
+    "paperId": "I4",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "a14409e4d36fe457b7222f5607f8b831dc47881822f48e0a46746147a5ff03c7"
+  },
   "I4-t2@1": {
     "paperId": "I4",
     "year": 2020,
     "kind": "step",
     "fingerprint": "06d53e382b94207c858d708d5925c829e786e8ab0565f076787a179817d60dcd"
+  },
+  "I4-t2@2": {
+    "paperId": "I4",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "e86e47541668c1c50cdea4c4bd003393ea5140bc5ff012272c3ee2ddbe3a9354"
   },
   "I4-t3@1": {
     "paperId": "I4",
@@ -1937,17 +1973,35 @@
     "kind": "step",
     "fingerprint": "c5ac801a77477bb11248ae0348d85978ccf1e40187ca2b9c17b62833d0a03455"
   },
+  "I4-t3@2": {
+    "paperId": "I4",
+    "year": 2020,
+    "kind": "step",
+    "fingerprint": "570680ad7a79baca59f2cd26903a0435627cac95d336be6cec807be3615e9ee4"
+  },
   "I5-result-1@1": {
     "paperId": "I5",
     "year": 2014,
     "kind": "model",
     "fingerprint": "5640123d45e75702c1f6e49b7646b19558598266c5a059e8124d42cf2e6026a0"
   },
+  "I5-result-1@2": {
+    "paperId": "I5",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "44bd72b58965d653f8220c7836490fc371c7c46865ab404c3417178ddf5cd635"
+  },
   "I5-result-2@1": {
     "paperId": "I5",
     "year": 2014,
     "kind": "model",
     "fingerprint": "0f88aa0f13c8613ffaf34c72d3373683b5e677fccb217fb4552e8d15bfd5cff0"
+  },
+  "I5-result-2@2": {
+    "paperId": "I5",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "a981f5c87e073808a6ce1923e018270d6dd24b8a3a2ed014574ff75cf717952c"
   },
   "I5-result-3@1": {
     "paperId": "I5",
@@ -2933,11 +2987,23 @@
     "kind": "model",
     "fingerprint": "ae9ecebfc14faa46eccdaa4663f3471b91ddf262d1ac2ea1ad32a2c74fcff8a2"
   },
+  "P1-result-1@2": {
+    "paperId": "P1",
+    "year": 2000,
+    "kind": "step",
+    "fingerprint": "c29c1465d1f0caa034c9393fc6cd4b1f55b0e1c5450dbd460401d8216d87a138"
+  },
   "P1-result-2@1": {
     "paperId": "P1",
     "year": 2000,
     "kind": "model",
     "fingerprint": "ef5ae5f46288a93db16204b4c3a7e3db511ba06f1eca263cf57ac5d778ba8510"
+  },
+  "P1-result-2@2": {
+    "paperId": "P1",
+    "year": 2000,
+    "kind": "step",
+    "fingerprint": "14dee57c0eef2e6ea27284167948ea1d64751d2ee0c825bd0094e21a18f82d40"
   },
   "P1-result-3@1": {
     "paperId": "P1",
@@ -2945,11 +3011,23 @@
     "kind": "model",
     "fingerprint": "62597c6cc9ab05c34670a3093d2fe5ce3d1f6a5ed4e7fedd01a93e9e73170e74"
   },
+  "P1-result-3@2": {
+    "paperId": "P1",
+    "year": 2000,
+    "kind": "step",
+    "fingerprint": "88ce6ec940bf6ca99d47d447af406ad1f51d49b5d53590051adb16dd82ace29a"
+  },
   "P1-result-4@1": {
     "paperId": "P1",
     "year": 2000,
     "kind": "model",
     "fingerprint": "1cca9a07ac29c6371151d386e2592087b8cb661ce00da9d5a42b224e9160660f"
+  },
+  "P1-result-4@2": {
+    "paperId": "P1",
+    "year": 2000,
+    "kind": "step",
+    "fingerprint": "c7dd387b484dcd9c185e6fceb792e0ba6636c3804c4100cea4f9e63dc0c6a516"
   },
   "P10-t1-1@1": {
     "paperId": "P10",
@@ -3052,6 +3130,12 @@
     "year": 2005,
     "kind": "model",
     "fingerprint": "49a005a387ed8d26ae2744b7780c142fd8ca96a326f2d06504c81e70d77d17e8"
+  },
+  "P13-result-2@2": {
+    "paperId": "P13",
+    "year": 2005,
+    "kind": "step",
+    "fingerprint": "6e014bdda57f7b72ccc0a43a886421612712fca30dc0adfa2a4100c9ae8fbc12"
   },
   "P13-result-3@1": {
     "paperId": "P13",
@@ -3431,11 +3515,23 @@
     "kind": "model",
     "fingerprint": "909183c2032e7f22bb3c45e8a98855d143336816f6c1f4609197d09e051b621a"
   },
+  "P5-result-2@2": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "a3c4061232c26826e5cf6fac4914298ec7efa02fa3e1ff265bcccf813fac6205"
+  },
   "P5-result-3@1": {
     "paperId": "P5",
     "year": 2014,
     "kind": "model",
     "fingerprint": "808f291433ae2cc90987da63b2baee9f277c2721e134e064f040218c87dbf3ae"
+  },
+  "P5-result-3@2": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "421e0cd20440db9cc10af7d7068b68c379037a76a48569824629ca7e76cce846"
   },
   "P5-result-4@1": {
     "paperId": "P5",
@@ -3443,11 +3539,23 @@
     "kind": "model",
     "fingerprint": "af0334c2746a731b20b480aa47068b7c8e8213b4f0d4870adb3f8c84ee3b4295"
   },
+  "P5-result-4@2": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "46e3c360770b7a32fd92dafb2a3af40957f1e43e6fb7bce31376454414993ddb"
+  },
   "P5-result-5@1": {
     "paperId": "P5",
     "year": 2014,
     "kind": "model",
     "fingerprint": "c47d02a8a05b793e2eeb89cb5b17f9277259e8c999177ba72442d1f11281d4fe"
+  },
+  "P5-result-5@2": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "b7a16c49d2cf3cde705c812851ee3933846595cffba819d2724bb4b7772d4649"
   },
   "P5-result-6@1": {
     "paperId": "P5",
@@ -3455,11 +3563,23 @@
     "kind": "model",
     "fingerprint": "fd7e6c61626d70e402e215167f974dc26b70921dacc1cf0d0014d18d4aee908b"
   },
+  "P5-result-6@2": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "4aecedd183f6ef25f0365b202f7b18a4e8b50154d68fec0e1eb9ab8f45aa6171"
+  },
   "P5-result-7@1": {
     "paperId": "P5",
     "year": 2014,
     "kind": "model",
     "fingerprint": "d5aec4c1a60b9756d1b70f805e3dbdd71580e44e57e23dad0bd4233cbebe8942"
+  },
+  "P5-result-7@2": {
+    "paperId": "P5",
+    "year": 2014,
+    "kind": "step",
+    "fingerprint": "e0dc6768335b66a31a26d5ca5b6e09ca704a570d0aeb6f07b5a3120bedd794e2"
   },
   "P6-result-1@2": {
     "paperId": "P6",
@@ -3575,6 +3695,12 @@
     "kind": "model",
     "fingerprint": "504d9b4e62652934f74b13914082b1cfb7b7c704de3d766855d0fd7c2efc5d23"
   },
+  "S01-result-2@2": {
+    "paperId": "S01",
+    "year": 2015,
+    "kind": "step",
+    "fingerprint": "2ae1736587e580859f51d38ce915e96b096d5c089b96f7476a1eacc626f2d160"
+  },
   "S02-case-III-IV@1": {
     "paperId": "S02",
     "year": 2016,
@@ -3640,6 +3766,12 @@
     "year": 2017,
     "kind": "model",
     "fingerprint": "0950df44ebff96ebf82f4a2382ff23815a6d71ec1c0a225251932c4928d52b71"
+  },
+  "S04-result-1@2": {
+    "paperId": "S04",
+    "year": 2017,
+    "kind": "step",
+    "fingerprint": "bd35f87c93edbd291505fa3d043208d942f996b5c163e4eb34171f0e0194e0eb"
   },
   "S04-result-2@1": {
     "paperId": "S04",

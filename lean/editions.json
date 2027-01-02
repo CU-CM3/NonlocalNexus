@@ -550,6 +550,7 @@
     "sha256": "c920830ad8f2b7171f639184ec84a9728badc85b632f06215ff36666379c11c9",
     "atlasSha256": null,
     "steps": [
+      "C7-result-1@2",
       "C7-result-2@2",
       "C7-result-3@1",
       "C7-result-4@1",
@@ -5691,7 +5692,21 @@
         "NonLocalLib.Application.I4.Exterior.from_closed_domain",
         "NonLocalLib.Application.I4.Exterior.single"
       ]
-    }
+    },
+    "supportingEditions": [
+      {
+        "year": 2020,
+        "sourceVersion": "Published version (2020)",
+        "sourceUrl": "https://doi.org/10.1016/j.jfa.2020.108505",
+        "sha256": "e3a542ca5ea1fe3faab1d68df98623264b24adaf8afe6da0e896009cbd622f50",
+        "atlasSha256": "58e20d5d93c97854219704bb93f4784672b71e2df697de96b914ad83332b8297",
+        "steps": [
+          "I4-t1@2",
+          "I4-t2@2",
+          "I4-t3@2"
+        ]
+      }
+    ]
   },
   "A7": {
     "year": 2006,
@@ -5873,7 +5888,13 @@
     "sha256": "42fdd9e923695c3655fb02cf49a35779c00fce455eca67dc590c9c349ca427f7",
     "atlasSha256": null,
     "steps": [
-      "P5-result-1@2"
+      "P5-result-1@2",
+      "P5-result-2@2",
+      "P5-result-3@2",
+      "P5-result-4@2",
+      "P5-result-5@2",
+      "P5-result-6@2",
+      "P5-result-7@2"
     ],
     "full": {
       "P5-result-1@2": {
@@ -5885,5 +5906,71 @@
         "target": "857aa4dad3f94926d270558f277e3ff9e6b974672438651ea9e44d9882123e9e"
       }
     }
+  },
+  "B2": {
+    "year": 2019,
+    "sourceVersion": "Published version (2019)",
+    "sourceUrl": "https://epubs.siam.org/doi/10.1137/18M1184576",
+    "sha256": "0b818d6aaf5466016378a58eba21ea687b9748b6bb4609378e95f49e584600e2",
+    "atlasSha256": null,
+    "steps": [
+      "B2-result-1@2",
+      "B2-result-2@2",
+      "B2-result-3@2"
+    ]
+  },
+  "I5": {
+    "year": 2014,
+    "sourceVersion": "Published version (2014)",
+    "sourceUrl": "https://epubs.siam.org/doi/10.1137/120897857",
+    "sha256": "b4ad95dfd409f1db001b691475139d401075cd44b644e2d49ec9756737b60d4d",
+    "atlasSha256": null,
+    "steps": [
+      "I5-result-1@2",
+      "I5-result-2@2"
+    ]
+  },
+  "P1": {
+    "year": 2000,
+    "sourceVersion": "Published version (2000)",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0022509699000290",
+    "sha256": "a4e687816fe2e01dc509ad087bf427f3daa652d79cfe04e95164d0c8eb2814ce",
+    "atlasSha256": null,
+    "steps": [
+      "P1-result-1@2",
+      "P1-result-2@2",
+      "P1-result-3@2",
+      "P1-result-4@2"
+    ]
+  },
+  "P13": {
+    "year": 2005,
+    "sourceVersion": "Published version (2005)",
+    "sourceUrl": "https://www.sciencedirect.com/science/article/pii/S0045794905000805",
+    "sha256": "b801c62a31f2a8988581d90224f337271004fbeb78f5331f3af9eb48099ae8c4",
+    "atlasSha256": null,
+    "steps": [
+      "P13-result-2@2"
+    ]
+  },
+  "S01": {
+    "year": 2015,
+    "sourceVersion": "Published version (2015)",
+    "sourceUrl": "https://epubs.siam.org/doi/10.1137/140978831",
+    "sha256": "a5b7c6bd4b134e73c0951cf6b89bd814901e9c865b919283f53ba7bc9340c2d1",
+    "atlasSha256": null,
+    "steps": [
+      "S01-result-2@2"
+    ]
+  },
+  "S04": {
+    "year": 2017,
+    "sourceVersion": "Published version (2017)",
+    "sourceUrl": "https://epubs.siam.org/doi/10.1137/16M1090107",
+    "sha256": "910f1f6e161b1380969b54d652a812e59c3da63c20a27a052f372045124fd8a5",
+    "atlasSha256": null,
+    "steps": [
+      "S04-result-1@2"
+    ]
   }
 }
