@@ -844,7 +844,6 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
                 type="button"
                 class="star-brand"
                 aria-label="Nonlocal Nexus galaxy overview"
-                title="Nonlocal Nexus galaxy overview"
                 @click="visit( galaxyHome )"
             >
                 <img src="/favicon.svg" width="32" height="32" alt="" />
@@ -853,62 +852,55 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
                 type="button"
                 class="star-search"
                 aria-label="Search this galaxy"
-                title="Search this galaxy (/)"
+                aria-keyshortcuts="/"
                 aria-haspopup="dialog"
                 @click="modal( 'directory' )"
             >
                 <MapIcon name="search" />
-                <span>Search papers</span>
-                <kbd>/</kbd>
             </button>
             <TheoremMatrixLink @open="open" />
             <button
                 type="button"
                 class="star-path"
                 aria-label="Find a path"
-                title="Find a path between papers"
                 aria-haspopup="dialog"
                 :disabled="papers.length < 2"
                 @click="modal( 'path' )"
             >
                 <MapIcon name="path" />
-                <span>Find a path</span>
             </button>
             <button
                 type="button"
                 class="star-compare"
                 aria-label="Compare two papers"
-                title="Compare two papers"
                 aria-haspopup="dialog"
                 :disabled="papers.length < 2"
                 @click="modal( 'compare' )"
             >
                 <MapIcon name="compare" />
-                <span>Compare</span>
             </button>
             <button
                 type="button"
                 class="icon-button"
                 aria-label="Galaxy guide"
-                title="Galaxy guide (?)"
+                aria-keyshortcuts="?"
                 aria-haspopup="dialog"
                 @click="modal( 'guide' )"
             >
                 <MapIcon name="guide" />
             </button>
             <div class="view-actions">
-                <CommunityActions />
+                <CommunityActions icon-only />
                 <div class="galaxy-views" role="group" aria-label="Map view">
                     <button aria-label="2D view" type="button" @click="emit( 'exit', false )">
-                        2D
+                        <MapIcon name="plane" />
                     </button>
                     <button aria-label="3D view" type="button" @click="emit( 'exit', true )">
-                        3D
+                        <MapIcon name="cube" />
                     </button>
                     <button
                         type="button"
                         aria-label="Galaxy view"
-                        title="Galaxy view"
                         aria-pressed="true"
                         @click="visit( galaxyHome )"
                     >
@@ -1366,12 +1358,13 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
             <span class="star-hint" v-else-if="view.level === 'system'">
                 Larger planets have more results
             </span>
-            <span class="star-hint" v-else-if="overview">
+            <span class="star-hint" v-else-if="overview && ( showingLinks || !$slots.years )">
                 <span class="overview-tip">
                     Drag to rotate
                     <span>· Scroll to zoom</span>
                 </span>
             </span>
+            <slot v-if="overview && !showingLinks" name="years" />
         </div>
 
         <RouteFlight
@@ -1440,7 +1433,7 @@ onBeforeUnmount( () => document.removeEventListener( 'keydown', shortcut ) );
             @surface="toggleLinks( false )"
         />
         <p v-else class="star-empty" role="status">
-            No papers are visible in this view. Select 2D to change the paper scope.
+            No papers in this view. Change the years or select 2D to change the paper scope.
         </p>
         <p v-if="view.unavailable" role="status" class="star-notice">
             This location is unavailable in the current map.

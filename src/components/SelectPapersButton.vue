@@ -3,7 +3,7 @@
         class="start-selection"
         type="button"
         aria-label="Select papers"
-        title="Select papers to view a subgraph"
+        aria-description="Select papers to view a subgraph"
     >
         <svg
             viewBox="0 0 20 20"
@@ -19,10 +19,6 @@
             <circle cx="5" cy="14" r="3" />
             <circle cx="15" cy="14" r="3" />
         </svg>
-        <span>
-            Select
-            <span class="select-suffix">papers</span>
-        </span>
     </button>
 </template>
 
@@ -30,20 +26,14 @@
 button.start-selection {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
     color: var(--green);
     background: var(--soft);
-    font-weight: 600;
 }
 .start-selection circle {
     fill: white;
 }
 .start-selection:hover {
     background: var(--selected);
-}
-@media (max-width: 450px) {
-    .select-suffix {
-        display: none;
-    }
 }
 </style>

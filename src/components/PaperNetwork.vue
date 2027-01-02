@@ -1,6 +1,7 @@
 <script setup>
 import CommunityActions from './CommunityActions.vue';
 import GalaxyIcon from './GalaxyIcon.vue';
+import MapIcon from '../galaxy/MapIcon.vue';
 import {
     computed,
     nextTick,
@@ -18,9 +19,11 @@ import { galaxyHome } from '../router/index.js';
 import { rich, safeExternalUrl } from '../reading.js';
 import { paperGroupLayout, paperGroupName, paperGroupTones } from '../paper-groups.js';
 import { groupReading } from '../paper-group-connections.js';
+import { yearRangeLabel } from '../publication-years.js';
 import { mountNetwork } from '../paper-network.js';
 import { roadWidth } from '../connection-roads.js';
 import ConnectionBundle from './ConnectionBundle.vue';
+import PublicationYears from './PublicationYears.vue';
 import SelectPapersButton from './SelectPapersButton.vue';
 import SpaceSelectionBar from './SpaceSelectionBar.vue';
 import {
@@ -34,6 +37,8 @@ import {
 
 const props = defineProps( {
     data: { type: Object, required: true },
+    yearData: { type: Object, required: true },
+    years: { type: Object, required: true },
     query: { type: String, default: '' },
     browsing: Boolean,
     checksFor: Function,
@@ -208,16 +213,11 @@ function openConnection( link ) {
 }
 
 const enabled = ref( new Set( props.memory.enabled ?? Object.keys( relationTypes ) ) );
-const coreCount = computed( () => props.data.papers.filter( ( p ) => p.tier === 'core' ).length );
+const coreCount = computed( () => props.yearData.papers.filter( ( p ) => p.tier === 'core' ).length );
 const citationCount = computed( () => props.data.edges.filter( ( e ) => e.kind === 'cites' ).length );
-// The 3D axis and its guide use the same scale even when the map is filtered.
-const years = computed( () => {
-    const values = props.data.papers.map( ( paper ) => paper.year );
-    return { first: Math.min( ...values ), last: Math.max( ...values ) };
-} );
 const scopePapers = computed( () => {
     const search = props.query.trim().toLowerCase();
-    return props.data.papers.filter( ( paper ) => {
+    return props.yearData.papers.filter( ( paper ) => {
         if ( !props.secondary && paper.tier !== 'core' ) return false;
         if ( !search ) return true;
         const fields = [
@@ -240,14 +240,36 @@ const papers = computed( () =>
         : scopePapers.value,
 );
 const byId = computed( () => new Map( papers.value.map( ( paper ) => [ paper.id, paper ] ) ) );
+const emptyMessage = computed( () => {
+    if ( props.matchCounts?.size === 0 )
+        return 'No papers match. Select Results to change the filters.';
+    if (
+        papers.value.length &&
+        ( !props.matchCounts || papers.value.some( ( paper ) => props.matchCounts.has( paper.id ) ) )
+    )
+        return '';
+    if ( inSubgraph.value ) return 'No selected papers match. Change the years or select Full map.';
+    if ( !props.secondary )
+        return 'No core papers match. Change the years or include related papers.';
+    if ( props.matchCounts ) return 'No matching papers in this year range. Try a wider range.';
+    return 'No papers in this year range. Select All years to show the collection.';
+} );
 watch( scopePapers, ( scope ) => {
     spaceCamera.value = null;
+    subgraphCamera.value = null;
+    locateRequest.value = null;
+    if ( !draft.value ) return;
     const visible = new Set( scope.map( ( paper ) => paper.id ) );
-    if ( draft.value ) for ( const id of draft.value ) if ( !visible.has( id ) ) draft.value.delete( id );
-    if ( subgraphIds.value ) {
-        const kept = new Set( [ ...subgraphIds.value ].filter( ( id ) => visible.has( id ) ) );
-        subgraphIds.value = kept.size >= 2 ? kept : null;
-    }
+    for ( const id of draft.value ) if ( !visible.has( id ) ) draft.value.delete( id );
+} );
+// A year change can temporarily hide the entire subgraph. Restore its
+// original members as the interval widens, without leaving the subgraph.
+watch( [ () => props.secondary, () => props.query ], () => {
+    if ( !subgraphIds.value ) return;
+    const kept = new Set(
+        scopePapers.value.filter( ( p ) => subgraphIds.value.has( p.id ) ).map( ( p ) => p.id ),
+    );
+    subgraphIds.value = kept.size >= 2 ? kept : null;
 } );
 
 function startSelection( initial = [] ) {
@@ -255,7 +277,7 @@ function startSelection( initial = [] ) {
     locateRequest.value = null;
     browseQuery.value = '';
     checkedOnly.value = false;
-    draft.value = new Set( subgraphIds.value ?? initial );
+    draft.value = new Set( inSubgraph.value ? byId.value.keys() : initial );
 }
 function cancelSelection() {
     locateRequest.value = null;
@@ -357,7 +379,7 @@ const browseGroups = computed( () => {
         .filter( ( group ) => group.papers.length );
 } );
 const groups = computed( () =>
-    paperGroupLayout( props.data.papers )
+    paperGroupLayout( props.yearData.papers )
         .groups.map( ( group ) => ( {
             name: group.name,
             papers: group.paperIds.map( ( id ) => byId.value.get( id ) ).filter( Boolean ),
@@ -399,7 +421,7 @@ function mountCanvas() {
         canvas = null;
         return;
     }
-    canvas = mountNetwork( root.value, props.data, mapMemory.value, {
+    canvas = mountNetwork( root.value, props.yearData, mapMemory.value, {
         subgraph: inSubgraph.value ? papers.value : null,
         selectionLinks: selectionLinks.value,
         getSelection: () => draft.value,
@@ -488,7 +510,7 @@ function locate( id, control ) {
     control.closest( 'dialog' )?.close();
     locatePaper( id );
 }
-defineExpose( { locatePaper, locateFromGalaxy } );
+defineExpose( { locatePaper, locateFromGalaxy, browseQuery, checkedOnly } );
 
 function clearBrowse() {
     browseQuery.value = '';
@@ -584,8 +606,12 @@ onBeforeUnmount( () => canvas?.dispose() );
                     </label>
                     <div class="browse-summary">
                         <span role="status">
-                            {{ browsePapers.length }} of {{ browseIndex.length }}
+                            <template v-if="browseTerm || checkedOnly">
+                                {{ browsePapers.length }} of
+                            </template>
+                            {{ browseIndex.length }}
                             {{ browseIndex.length === 1 ? 'paper' : 'papers' }}
+                            · {{ yearRangeLabel( memory.years ) }}
                             <template v-if="browseResults">
                                 · {{ browseResults.length }}
                                 {{ browseResults.length === 1 ? 'result' : 'results' }}
@@ -601,8 +627,8 @@ onBeforeUnmount( () => canvas?.dispose() );
                         </button>
                     </div>
                 </form>
-                <p v-if="matchCounts?.size === 0" class="browse-empty">
-                    No papers match. Select Results to change the filters.
+                <p v-if="emptyMessage" class="browse-empty">
+                    {{ emptyMessage }}
                 </p>
                 <p v-else-if="browseResults && !browseResults.length" class="browse-empty">
                     {{
@@ -702,7 +728,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                             @change="emit( 'set-scope', $event.target.value === 'all' )"
                         >
                             <option value="core">Core ({{ coreCount }})</option>
-                            <option value="all">All ({{ data.papers.length }})</option>
+                            <option value="all">All ({{ yearData.papers.length }})</option>
                         </select>
                     </label>
                     <label>
@@ -724,6 +750,26 @@ onBeforeUnmount( () => canvas?.dispose() );
                     </label>
                 </div>
                 <h3>Explore the map</h3>
+                <p v-if="years.first !== years.last">
+                    The map starts with papers published before 2022. Drag either end of the range
+                    to select publication years. The map includes the first and last years you
+                    select. Select
+                    <MapIcon name="reset" />
+                    All years to remove the filter.
+                </p>
+                <p v-if="!matchCounts">
+                    Select
+                    <MapIcon name="book" />
+                    Papers to search the map or browse by group. Select Search all papers to include
+                    papers outside the map. Select Read all papers for continuous reading. Scroll
+                    down for more papers, or use the list to jump to a paper.
+                </p>
+                <p>
+                    Select
+                    <MapIcon name="results" />
+                    Find results to search statements, assumptions and reviews. Select Theorem
+                    matrix on the results page to see all theory results.
+                </p>
                 <p>
                     Press / to find a paper by ID. Enter N3 T4 or N3 Theorem 3.10 to open the same
                     result in the matrix. Enter #T4 to see that code across the papers on this map.
@@ -761,24 +807,26 @@ onBeforeUnmount( () => canvas?.dispose() );
                         use two fingers.
                     </li>
                     <li>
-                        Nonlocal Nexus opens in 2D. Select 3D to use publication year as the third
-                        axis. When you switch views, each map remembers its position. Select Show in
-                        3D on a full paper card or in a dot preview to inspect that paper.
+                        Nonlocal Nexus opens in
+                        <MapIcon name="plane" />
+                        2D. Select
+                        <MapIcon name="cube" />
+                        3D to use publication year as the third axis. When you switch views, each
+                        map remembers its position. Select Show in 3D on a full paper card or in a
+                        dot preview to inspect that paper.
                     </li>
                     <li>
-                        Select Dots to see one dot per paper. A ring marks a core paper. Hover over
-                        a dot or focus it to read the title. On a touchscreen, tap a dot to preview
-                        the paper. Select Open paper to read it. Select Cards to return. The map
-                        also shows dots at 18% zoom or less.
+                        Select
+                        <MapIcon name="dots" />
+                        Dots to see one dot per paper. A ring marks a core paper. Hover over a dot
+                        or focus it to read the title. On a touchscreen, tap a dot to preview the
+                        paper. Select Open paper to read it. Select
+                        <MapIcon name="cards" />
+                        Cards to return. The map also shows dots at 18% zoom or less.
                     </li>
                     <li>
                         In the overview, each number counts all visible links between two groups.
                         Select the number to read about both groups and check the sources.
-                    </li>
-                    <li>
-                        Select the paper count to browse by group. Find papers searches all papers
-                        in the collection. Find results searches statements, assumptions, and
-                        reviews.
                     </li>
                     <li>Zoom in to see full titles, authors, and keywords.</li>
                     <li>Select a group title to fold or expand its papers.</li>
@@ -863,7 +911,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                     :aria-pressed="!in3D"
                     @click="setDimension( false )"
                 >
-                    2D
+                    <MapIcon name="plane" />
                 </button>
                 <button
                     type="button"
@@ -871,7 +919,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                     :aria-pressed="in3D"
                     @click="setDimension( true )"
                 >
-                    3D
+                    <MapIcon name="cube" />
                 </button>
                 <button
                     v-if="!draft"
@@ -881,11 +929,7 @@ onBeforeUnmount( () => canvas?.dispose() );
                     :aria-label="
                         returnTrip ? 'Return to ' + returnTrip.id + ' in Galaxy' : 'Galaxy view'
                     "
-                    :title="
-                        returnTrip
-                            ? 'Return to ' + returnTrip.id + ' in Galaxy'
-                            : 'Galaxy view · Explore papers as planets in 3D'
-                    "
+                    aria-description="Explore papers as planets in 3D"
                     @click="emit( 'visit-galaxy', returnTrip?.href || galaxyHome )"
                 >
                     <GalaxyIcon :returning="!!returnTrip" />
@@ -896,10 +940,10 @@ onBeforeUnmount( () => canvas?.dispose() );
             <div class="network-controls paper-controls" role="group" aria-label="Paper controls">
                 <button
                     data-net-action="dots"
-                    :title="dots ? 'Show paper cards' : 'Show all papers as dots'"
+                    :aria-label="dots ? 'Show paper cards' : 'Show all papers as dots'"
                     @click="canvas.toggleDots()"
                 >
-                    {{ dots ? 'Cards' : 'Dots' }}
+                    <MapIcon :name="dots ? 'cards' : 'dots'" />
                 </button>
                 <label class="line-style" title="2D line style">
                     <svg
@@ -925,12 +969,17 @@ onBeforeUnmount( () => canvas?.dispose() );
                         <option value="original">Original</option>
                     </select>
                 </label>
-                <button data-net-action="clear" hidden @click="canvas.clearFocus()">
-                    Clear focus
+                <button
+                    data-net-action="clear"
+                    aria-label="Clear focus"
+                    hidden
+                    @click="canvas.clearFocus()"
+                >
+                    <MapIcon name="close" />
                 </button>
                 <SelectPapersButton
                     v-if="!draft && !inSubgraph && papers.length > 1"
-                    title="Select papers individually or drag a rectangle around them"
+                    aria-description="Select papers individually or drag a rectangle around them"
                     @click="startSelection( memory.focus ? [ memory.focus ] : [] )"
                 />
             </div>
@@ -958,47 +1007,22 @@ onBeforeUnmount( () => canvas?.dispose() );
                 </span>
             </span>
             <div class="network-controls view-controls" role="group" aria-label="Map controls">
-                <button
-                    data-net-action="out"
-                    aria-label="Zoom out"
-                    title="Zoom out"
-                    @click="canvas.zoomAt( 1 / 1.2 )"
-                >
+                <button data-net-action="out" aria-label="Zoom out" @click="canvas.zoomAt( 1 / 1.2 )">
                     −
                 </button>
                 <output
                     class="network-scale"
                     :aria-label="dots ? 'Zoom level, dot view' : 'Zoom level'"
                 ></output>
-                <button
-                    data-net-action="in"
-                    aria-label="Zoom in"
-                    title="Zoom in"
-                    @click="canvas.zoomAt( 1.2 )"
-                >
+                <button data-net-action="in" aria-label="Zoom in" @click="canvas.zoomAt( 1.2 )">
                     +
                 </button>
                 <button
                     data-net-action="fit"
                     :aria-label="fitLabel"
-                    :title="fitLabel"
                     @click="canvas.toggleOverview()"
                 >
-                    <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 20 20"
-                        stroke="currentColor"
-                        stroke-width="1.6"
-                        fill="none"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path v-if="overview" d="M7 3L2 8L7 13M2 8H12A5 5 0 0 1 12 18H9" />
-                        <path v-else d="M7 3H3V7M13 3H17V7M17 13V17H13M7 17H3V13" />
-                    </svg>
-                    <span>{{ fitLabel }}</span>
+                    <MapIcon :name="overview ? 'restore' : 'fit'" />
                 </button>
             </div>
         </div>
@@ -1020,7 +1044,11 @@ onBeforeUnmount( () => canvas?.dispose() );
             @open="( href, trigger, position ) => emit( 'open-page', href, trigger, position )"
             @exit="leaveGalaxy"
             @full-map="showFullMap"
-        />
+        >
+            <template v-if="!fullGalaxy && years.first !== years.last" #years>
+                <PublicationYears v-model="memory.years" :years="years" />
+            </template>
+        </PaperGalaxy>
         <PaperSpace
             v-else-if="in3D"
             :key="inSubgraph ? 'subgraph' : 'all'"
@@ -1322,17 +1350,8 @@ onBeforeUnmount( () => canvas?.dispose() );
             </div>
             <div class="selection-rectangle" hidden aria-hidden="true"></div>
         </div>
-        <p v-if="!galaxyHash && matchCounts?.size === 0" class="network-empty" role="status">
-            No papers match. Select Results to change the filters.
-        </p>
-        <p v-else-if="!galaxyHash && !papers.length" class="network-empty">
-            {{
-                !data.papers.length
-                    ? 'This collection contains no public papers.'
-                    : secondary
-                      ? 'No papers match. Try another keyword.'
-                      : 'No papers match. Try another keyword or include related papers.'
-            }}
+        <p v-if="!galaxyHash && emptyMessage" class="network-empty" role="status">
+            {{ emptyMessage }}
         </p>
         <div v-if="!galaxyHash && !in3D" class="network-tooltip" role="tooltip" hidden></div>
         <aside

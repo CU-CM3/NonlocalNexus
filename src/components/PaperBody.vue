@@ -1,4 +1,5 @@
 <script setup>
+import { ref } from 'vue';
 import ContributionMatrix from './ContributionMatrix.vue';
 import GalaxyLink from './GalaxyLink.vue';
 import PaperMatches from './PaperMatches.vue';
@@ -17,6 +18,8 @@ const emit = defineEmits( [ 'select' ] );
 const { paper, claimId, theory, numerical } = page;
 const { items } = index;
 const group = paperGroupName( paper );
+// In continuous reading, typeset a collapsed guide only when the reader opens it.
+const guideReady = ref( !prefix );
 const selectedSection =
     page.claimSection || ( theory.some( ( row ) => row.claim.id === claimId ) ? 'theory' : 'numerical' );
 </script>
@@ -49,37 +52,39 @@ const selectedSection =
                 :label="paper.conclusion ? 'Suggest a revision' : 'Update summary'"
             />
         </div>
-        <details class="article-disclosure">
+        <details class="article-disclosure" @toggle.once="guideReady = true">
             <summary>Reading guide and source details</summary>
-            <p v-if="paper.conclusion" v-html="rich( paper.summary )"></p>
-            <CommunityActions
-                v-if="paper.conclusion && paper.summary"
-                compact
-                :paper="paper"
-                :source="'paper:' + paper.id"
-                label="Update summary"
-            />
-            <ul v-if="paper.priorities?.length">
-                <li
-                    v-for="priority in paper.priorities"
-                    :key="priority"
-                    v-html="rich( paperText( priority, items ) )"
-                ></li>
-            </ul>
-            <p
-                v-for="step in paper.readingGuide"
-                :key="step"
-                v-html="rich( paperText( step, items ) )"
-            ></p>
-            <p>{{ paper.versionLabel || paper.versionYear }}</p>
-            <p v-if="paper.extractionNote" v-html="rich( paper.extractionNote )"></p>
-            <p v-if="paper.citationCount != null">
-                <a :href="safeExternalUrl( paper.citationSource )" target="_blank" rel="noopener">
-                    Crossref
-                </a>
-                listed {{ paper.citationCount }} citations on
-                {{ paper.citationCheckedAt.slice( 0, 10 ) }}.
-            </p>
+            <template v-if="guideReady">
+                <p v-if="paper.conclusion" v-html="rich( paper.summary )"></p>
+                <CommunityActions
+                    v-if="paper.conclusion && paper.summary"
+                    compact
+                    :paper="paper"
+                    :source="'paper:' + paper.id"
+                    label="Update summary"
+                />
+                <ul v-if="paper.priorities?.length">
+                    <li
+                        v-for="priority in paper.priorities"
+                        :key="priority"
+                        v-html="rich( paperText( priority, items ) )"
+                    ></li>
+                </ul>
+                <p
+                    v-for="step in paper.readingGuide"
+                    :key="step"
+                    v-html="rich( paperText( step, items ) )"
+                ></p>
+                <p>{{ paper.versionLabel || paper.versionYear }}</p>
+                <p v-if="paper.extractionNote" v-html="rich( paper.extractionNote )"></p>
+                <p v-if="paper.citationCount != null">
+                    <a :href="safeExternalUrl( paper.citationSource )" target="_blank" rel="noopener">
+                        Crossref
+                    </a>
+                    listed {{ paper.citationCount }} citations on
+                    {{ paper.citationCheckedAt.slice( 0, 10 ) }}.
+                </p>
+            </template>
         </details>
         <ContributionMatrix
             :paper="paper"

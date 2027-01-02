@@ -12,6 +12,7 @@ import { resultCaption } from '../result-numbers.js';
 import ConnectionList from '../components/ConnectionList.vue';
 import { auditCards } from '../item-inspector.js';
 import { galaxyHref, paperHref, readerHref } from '../router/index.js';
+import { yearRangeLabel } from '../publication-years.js';
 import { rich, safeExternalUrl } from '../reading.js';
 import { relationTypes, importanceText, paperText } from '../paper-relations.js';
 
@@ -247,7 +248,8 @@ onActivated( () => {
                 <article v-else class="connection-article">
                     <div class="article-kicker">
                         {{ page.count }} {{ page.count === 1 ? 'link' : 'links' }} between groups
-                        {{ page.filtered ? '· Filtered view' : '' }}
+                        <template v-if="page.years">· {{ yearRangeLabel( page.years ) }}</template>
+                        <template v-else-if="page.filtered">· Filtered view</template>
                     </div>
                     <h1 tabindex="-1">{{ page.title }}</h1>
                     <div class="group-pair">

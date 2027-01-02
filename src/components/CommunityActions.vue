@@ -4,19 +4,31 @@ import { communityKey } from '../participation.js';
 import { reviewFor } from '../reviews.js';
 import CommunityIcon from './CommunityIcon.vue';
 
-const { claim, section, paper, source, label, compact, reviewOnly, allowReview, kind, field } =
-    defineProps( {
-        claim: Object,
-        section: String,
-        paper: Object,
-        source: String,
-        label: String,
-        kind: String,
-        field: String,
-        compact: Boolean,
-        reviewOnly: Boolean,
-        allowReview: { type: Boolean, default: true },
-    } );
+const {
+    claim,
+    section,
+    paper,
+    source,
+    label,
+    compact,
+    iconOnly,
+    reviewOnly,
+    allowReview,
+    kind,
+    field,
+} = defineProps( {
+    claim: Object,
+    section: String,
+    paper: Object,
+    source: String,
+    label: String,
+    kind: String,
+    field: String,
+    compact: Boolean,
+    iconOnly: Boolean,
+    reviewOnly: Boolean,
+    allowReview: { type: Boolean, default: true },
+} );
 const community = inject( communityKey, null );
 const global = computed( () => !claim && !paper && !source && !kind );
 const target = computed( () =>
@@ -61,17 +73,18 @@ function contribute( event ) {
     <div
         v-if="community && ( !reviewOnly || target )"
         class="community-actions"
-        :class="{ global, contextual: !global, compact }"
+        :class="{ global, contextual: !global, compact, 'icon-only': iconOnly }"
     >
         <a
             v-if="global"
             class="community-action"
             data-community="review"
             :href="community.navigate ? '#reviews' : './#reviews'"
+            :aria-label="iconOnly ? 'Review' : undefined"
             @click.left.exact.stop="browse"
         >
             <CommunityIcon review />
-            Review
+            <template v-if="!iconOnly">Review</template>
         </a>
         <button
             v-else-if="target"
@@ -94,11 +107,14 @@ function contribute( event ) {
             type="button"
             class="community-action"
             data-community="contribute"
+            :aria-label="iconOnly ? 'Contribute' : undefined"
             aria-haspopup="dialog"
             @click="contribute"
         >
             <CommunityIcon />
-            {{ label || ( claim && !compact ? 'Improve this result' : 'Contribute' ) }}
+            <template v-if="!iconOnly">
+                {{ label || ( claim && !compact ? 'Improve this result' : 'Contribute' ) }}
+            </template>
             <span v-if="claim || paper" class="sr-only">· {{ claim?.id || paper.id }}</span>
         </button>
     </div>

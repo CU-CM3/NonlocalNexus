@@ -2,6 +2,14 @@
 import GalaxyIcon from '../components/GalaxyIcon.vue';
 defineProps( { name: String } );
 const icons = {
+    results: 'M3 5h17M3 11h6M3 17h5M19 14a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0Zm-1 3 4 4',
+    plane: 'M4 4h16v16H4ZM4 12h16M12 4v16',
+    cube: 'm12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5L3 7m9 5v10',
+    reset: 'M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1 7',
+    cards: 'M8 3h13v14H8ZM4 7v14h13M11 8h7m-7 4h4',
+    dots: 'M8 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+    fit: 'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
+    restore: 'm9 4-6 6 6 6m-6-6h12a5 5 0 0 1 0 10h-3',
     measure:
         'M7.5 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm14 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM5 15C5 2 19 2 19 15M12 5.3V9M7.2 7.2l2 2.2m7.6-2.2-2 2.2M7.5 17.5h9',
     arrows: 'M6.5 18a2.3 2.3 0 1 1-4.6 0 2.3 2.3 0 1 1 4.6 0ZM5 15.6C7.8 6.4 14.2 4.4 21.3 6M16 2l5.5 4-4 5.5',

@@ -679,6 +679,10 @@ function reveal( event ) {
                     <MapIcon name="collapse" />
                 </summary>
                 <p>
+                    On the overview, drag either end of the year range to filter papers. The
+                    timeline uses the same range. Select All years to remove the filter.
+                </p>
+                <p>
                     Select Timeline. Each bar counts papers in one year. The colors identify the
                     systems. Drag the slider to any year. The arrows and Play skip years with no
                     papers.

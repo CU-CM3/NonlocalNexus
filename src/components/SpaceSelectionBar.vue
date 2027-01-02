@@ -10,7 +10,9 @@ defineEmits( [ 'browse', 'clear', 'cancel', 'apply', 'edit', 'restore' ] );
 <template>
     <div class="subgraph-bar" role="group" :aria-label="choosing ? 'Select papers' : 'Subgraph'">
         <div role="status" aria-atomic="true">
-            <strong>{{ count }} {{ choosing ? 'selected' : 'papers' }}</strong>
+            <strong>
+                {{ count }} {{ choosing ? 'selected' : count === 1 ? 'paper' : 'papers' }}
+            </strong>
             <small v-if="choosing && count < 2">Select at least 2</small>
             <small v-else>{{ links }} {{ links === 1 ? 'link' : 'links' }}</small>
         </div>

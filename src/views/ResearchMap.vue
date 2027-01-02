@@ -16,13 +16,12 @@ import {
 import { resultMarks, marks } from '../verification.js';
 import LeanStep from '../components/LeanStep.vue';
 
-const { data, items } = defineProps( { data: Object, items: Map } );
-const papers = new Map( data.papers.map( ( paper ) => [ paper.id, paper ] ) );
-const results = mapResultIndex( data );
+const { data, catalog, items } = defineProps( { data: Object, catalog: Object, items: Map } );
+const papers = new Map( catalog.papers.map( ( paper ) => [ paper.id, paper ] ) );
+const results = mapResultIndex( catalog );
 const emit = defineEmits( [ 'open-paper', 'open-connection' ] );
 const byId = ( id ) => document.getElementById( id );
 const state = shallowReactive( {
-    data,
     selected: data.papers[ 0 ].id,
     tab: 'source',
     view: 'dependency',
@@ -38,9 +37,11 @@ const state = shallowReactive( {
     bounds: null,
     dragged: false,
 } );
-const clusters = new Set( data.papers.map( ( paper ) => paper.cluster ) );
-const coreCount = data.papers.filter( ( paper ) => paper.tier === 'core' ).length;
-const paperCounts = `${coreCount} core · ${data.papers.length - coreCount} related`;
+const clusters = new Set( catalog.papers.map( ( paper ) => paper.cluster ) );
+const paperCounts = computed( () => {
+    const core = data.papers.filter( ( paper ) => paper.tier === 'core' ).length;
+    return `${core} core · ${data.papers.length - core} related`;
+} );
 const directions = {
     uses: 'Paper using the result → source',
     cites: 'Citing paper → cited paper',
@@ -196,9 +197,9 @@ function mapStage() {
 }
 
 function currentLayout( item, paper, stage ) {
-    if ( state.view === 'atlas' ) return mapLayout( state.data, state.focus, stage );
+    if ( state.view === 'atlas' ) return mapLayout( data, state.focus, stage );
     if ( state.edgeKind === 'cites' )
-        return tieredLayout( state.data, {
+        return tieredLayout( data, {
             tier: state.tier,
             cluster: state.cluster,
             focus: state.neighborhood ? paper.id : null,
@@ -206,8 +207,8 @@ function currentLayout( item, paper, stage ) {
     const focus =
         item.kind === 'claim'
             ? item.id
-            : state.data.claims.find( ( claim ) => claim.paperId === paper.id )?.id;
-    return dependencyLayout( state.data, focus, state.edgeKind );
+            : data.claims.find( ( claim ) => claim.paperId === paper.id )?.id;
+    return dependencyLayout( data, focus, state.edgeKind );
 }
 
 function showEdge( id ) {
@@ -389,7 +390,7 @@ function renderMap() {
         resetPose();
         state.layoutKey = layoutKey;
     }
-    const noMatch = ( state.query || state.kind !== 'all' ) && ![ ...items.values() ].some( matches );
+    const noMatch = ( state.query || state.kind !== 'all' ) && !tree.value.length;
     const noNodes = !layout.nodes.length;
     byId( 'map-empty' ).hidden = !( noMatch || noNodes );
     byId( 'map-empty' ).textContent = noMatch
@@ -494,6 +495,20 @@ onMounted( () => {
     observer.observe( byId( 'stage' ) );
     window.addEventListener( 'keydown', leaveFocus );
 } );
+watch(
+    () => data,
+    () => {
+        state.layoutKey = null;
+        state.edgeId = null;
+        const selected = paperFor( items.get( state.selected ) );
+        if ( !data.papers.some( ( paper ) => paper.id === selected.id ) ) {
+            state.focus = null;
+            state.neighborhood = false;
+            state.selected = data.papers[ 0 ].id;
+        }
+        renderMap();
+    },
+);
 watch(
     () => [
         state.query,

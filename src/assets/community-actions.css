@@ -134,17 +134,7 @@
     flex-wrap: wrap;
     gap: 8px;
 }
-.masthead.on-canvas:has(.community-actions) {
-    flex-wrap: wrap;
-    gap: clamp(5px, 0.45vw, 11px);
-}
-.masthead.on-canvas:has(.community-actions)
-    :is(.find-paper, .find-results, .read-all-papers, .browse-groups, .theorem-matrix) {
-    gap: 6px;
-    padding-inline: 9px;
-    white-space: nowrap;
-}
-.masthead .community-actions.global .community-action {
+.masthead:not(.on-canvas) .community-actions.global .community-action {
     min-height: 44px;
 }
 .article-bar .community-actions.global {
@@ -153,67 +143,12 @@
 .article-bar .community-actions + .atlas-name {
     margin-left: 14px;
 }
-@media (max-width: 1439px) {
-    .star-head:has(.community-actions) {
-        gap: 6px;
-    }
-    .star-head:has(.community-actions) .star-search kbd {
-        display: none;
-    }
-}
-@media (max-width: 1319px) {
-    .star-head:has(.community-actions) .star-compare span,
-    .star-head:has(.community-actions) .star-path span {
-        display: none;
-    }
-    .star-head:has(.community-actions) :is(.star-compare, .star-path) {
-        width: 38px;
-        padding: 0;
-    }
-}
 @media (max-width: 1279px) {
-    .masthead.on-canvas:has(.community-actions)
-        :is(.find-paper, .find-results, .read-all-papers, .browse-groups, .lean-library-link)
-        svg,
-    .star-head:has(.community-actions) .star-search span {
-        display: none;
-    }
-    .star-head:has(.community-actions) .star-search {
-        width: 38px;
-        padding: 0;
-    }
     .reader-bar .community-actions + .atlas-name {
         display: none;
     }
 }
 @media (max-width: 1139px) {
-    .masthead.on-canvas:has(.community-actions),
-    .star-head:has(.community-actions) {
-        row-gap: 6px;
-    }
-    .star-head:has(.community-actions) {
-        flex-wrap: wrap;
-    }
-    .masthead.on-canvas:has(.community-actions) .view-actions {
-        display: flex;
-        width: 100%;
-        align-items: center;
-        justify-content: space-between;
-        gap: 4px;
-        pointer-events: none;
-    }
-    .view-actions > * {
-        pointer-events: auto;
-    }
-    .masthead.on-canvas:not([hidden]):has(.community-actions) ~ .workspace .reading-panel {
-        padding-top: 54px;
-    }
-    .masthead.on-canvas:has(.community-actions)
-        :is(.find-paper, .find-results, .read-all-papers, .browse-groups)
-        svg {
-        display: block;
-    }
-    .star-head:has(.community-actions) .theorem-matrix > span,
     .article-bar .community-actions + .atlas-name,
     .library-bar:has(.community-actions) > span {
         display: none;
@@ -224,12 +159,6 @@
     }
 }
 @media (max-width: 880px) {
-    .star-head:has(.community-actions) .view-actions {
-        display: flex;
-        flex-basis: 100%;
-        justify-content: space-between;
-        align-items: center;
-    }
     .library-bar:has(.community-actions) {
         flex-wrap: wrap;
     }
@@ -263,24 +192,9 @@
     .article-bar nav:has(.community-actions) .previous-title {
         display: none;
     }
-    .masthead.on-canvas:has(.community-actions)
-        :is(.find-paper, .find-results, .read-all-papers, .browse-groups, .theorem-matrix) {
-        padding-inline: 6px;
-    }
-    .masthead.on-canvas:has(.community-actions) .browse-groups svg {
-        display: none;
-    }
 }
 @media (max-width: 590px) {
-    .masthead.on-canvas:has(.community-actions) {
-        gap: 5px;
-        padding-block: 5px;
-    }
-    .masthead.on-canvas:not([hidden]):has(.community-actions) ~ .workspace .reading-panel {
-        padding-top: 40px;
-    }
-    .masthead .community-actions.global .community-action,
-    .star-head .community-actions.global .community-action {
+    .masthead:not(.on-canvas) .community-actions.global .community-action {
         min-height: 38px;
         font-size: 13px;
         padding: 6px 8px;
@@ -299,27 +213,19 @@
     .community-actions.contextual:not(.compact) .community-action {
         flex: 1 1 auto;
     }
-    .paper-galaxy .star-head:has(.community-actions) {
-        row-gap: 4px;
-        padding-inline: 8px;
-    }
+}
+
+.community-actions.icon-only {
+    gap: 6px;
+}
+.community-actions.icon-only .community-action {
+    min-height: var(--map-button, 38px);
+    width: var(--map-button, 38px);
+    padding: 0;
+    border-radius: 9px;
 }
 @media (max-width: 420px) {
-    .paper-galaxy .star-head:has(.community-actions) .galaxy-views button {
-        min-width: 31px;
-        padding-inline: 3px;
-    }
-    .masthead.on-canvas .community-actions.global,
-    .star-head .community-actions.global {
+    .community-actions.icon-only {
         gap: 4px;
-    }
-    :is(.masthead.on-canvas, .star-head) .community-actions.global .community-action {
-        gap: 4px;
-        padding: 6px;
-        font-size: 12px;
-    }
-    .community-actions.global .community-action .community-icon {
-        width: 16px;
-        height: 16px;
     }
 }

@@ -3,6 +3,7 @@ import { groupReading } from '../paper-group-connections.js';
 import { normalizeDoi } from '../discovery.js';
 import { contributions } from '../contributions.js';
 import { resultKey } from '../search-location.js';
+import { inYearRange } from '../publication-years.js';
 import {
     connectionName,
     groupConnections,
@@ -106,9 +107,13 @@ export function comparisonGalaxyHref( first, second ) {
 
 // A pair of group names survives changes in layout and orientation. Include the
 // filters so that a shared page contains exactly the links counted on the map.
-export function groupHref( { first, second }, secondary, enabled ) {
+export function groupHref( { first, second }, secondary, enabled, years ) {
     const filters = new URLSearchParams();
     if ( !secondary ) filters.set( 'scope', 'core' );
+    if ( years ) {
+        filters.set( 'fromYear', years.first );
+        filters.set( 'toYear', years.last );
+    }
     const types = Object.keys( relationTypes ).filter( ( type ) => enabled.has( type ) );
     if ( types.length < Object.keys( relationTypes ).length ) filters.set( 'types', types.join( ',' ) );
     return (
@@ -187,11 +192,17 @@ export function createPageIndex( data ) {
         if ( !first || !second || first === second ) return;
         const types = filters.get( 'types' )?.split( ',' );
         const core = filters.get( 'scope' ) === 'core';
+        const years =
+            filters.has( 'fromYear' ) && filters.has( 'toYear' )
+                ? { first: Number( filters.get( 'fromYear' ) ), last: Number( filters.get( 'toYear' ) ) }
+                : null;
         const rows = links.filter( ( link ) => {
             if ( types && !types.includes( link.type ) ) return false;
             const from = items.get( link.from );
             const to = items.get( link.to );
             if ( core && ( from.tier !== 'core' || to.tier !== 'core' ) ) return false;
+            if ( years && !( inYearRange( from.year, years ) && inYearRange( to.year, years ) ) )
+                return false;
             const a = paperGroupName( from );
             const b = paperGroupName( to );
             return ( a === first && b === second ) || ( a === second && b === first );
@@ -204,7 +215,8 @@ export function createPageIndex( data ) {
             second,
             ...reading,
             count: rows.length,
-            filtered: core || !!types,
+            filtered: core || !!types || !!years,
+            years,
         };
     }
 

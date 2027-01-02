@@ -11,15 +11,17 @@ import {
     restoreBrief,
 } from '../research-tools.js';
 
-const { page, index, selection, external } = defineProps( {
+const { page, index, selection, external, lazy } = defineProps( {
     page: Object,
     index: Object,
     selection: Object,
     external: Array,
+    lazy: Boolean,
 } );
 const results = paperResults( page );
 const neighbors = linkedPapers( page, index );
 const restored = restoreBrief( location.hash, page, index, results, neighbors );
+const ready = ref( !lazy || !!restored );
 const missingSelection = ref( !!restored?.unavailable );
 const form = ref( null );
 async function startNewBrief() {
@@ -73,7 +75,7 @@ const brief = computed( () =>
 </script>
 
 <template>
-    <details class="research-tools" :open="!!restored">
+    <details class="research-tools" :open="!!restored" @toggle.once="ready = true">
         <summary>
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 3h8v4H8zM8 5H5v16h14V5h-3M9 12h6m-6 4h4" />
@@ -84,7 +86,7 @@ const brief = computed( () =>
             <p>The current Nexus data cannot restore the selection in this link.</p>
             <button type="button" @click="startNewBrief">Start a new brief</button>
         </div>
-        <div v-else ref="form" class="brief">
+        <div v-else-if="ready" ref="form" class="brief">
             <p>Prepare a task for your agent. These tools run in your browser.</p>
             <label v-if="results.length">
                 Result

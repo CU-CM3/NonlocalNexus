@@ -8,6 +8,7 @@ import {
     onMounted,
     ref,
     shallowReactive,
+    shallowRef,
     watch,
 } from 'vue';
 import ArticleBar from '../components/ArticleBar.vue';
@@ -24,11 +25,32 @@ const { data, index, start, origin } = defineProps( {
     origin: String,
 } );
 defineEmits( [ 'return' ] );
-const pages = data.papers.map( ( paper ) => index.resolve( paperHref( paper.id ) ) );
-const findPaper = ( id ) => pages.findIndex( ( page ) => page.paper.id === id );
-const active = ref( findPaper( start ) );
-const current = computed( () => pages[ active.value ] );
+const papers = data.papers;
+const findPaper = ( id ) => papers.findIndex( ( paper ) => paper.id === id );
 const selections = shallowReactive( new Map() );
+// The picker needs only the catalog. Resolve results and build article bodies
+// for the requested paper and its neighbors, even on a jump to the last paper.
+function readPage( i ) {
+    const paper = papers[ i ];
+    const page = index.resolve( paperHref( paper.id ) );
+    const selection = selections.get( paper.id );
+    if ( selection ) {
+        page.claimId = selection.id;
+        page.claimSection = selection.section;
+    }
+    return { i, page };
+}
+function pagesAround( i ) {
+    const size = Math.min( 3, papers.length );
+    const first = Math.max( 0, Math.min( i - 1, papers.length - size ) );
+    return Array.from( { length: size }, ( _, offset ) => readPage( first + offset ) );
+}
+const active = ref( findPaper( start ) );
+const pages = shallowRef( pagesAround( active.value ) );
+const first = computed( () => pages.value[ 0 ].i );
+const last = computed( () => pages.value.at( -1 ).i );
+const current = computed( () => pages.value[ active.value - first.value ].page );
+const atEnd = () => last.value === papers.length - 1;
 const prefix = ( i ) => 'reader-' + i + '-';
 const stream = ref( null );
 const contents = ref( null );
@@ -69,12 +91,31 @@ function focusControl( i, event ) {
     focusPaper( i );
 }
 
-function goTo( i, focus = false ) {
-    const article = stream.value.children[ i ];
-    if ( !article ) return;
+async function goTo( i, focus = false ) {
+    if ( i < 0 || i >= papers.length ) return;
+    const outside = i < first.value || i > last.value;
+    if ( outside ) pages.value = pagesAround( i );
     focusPaper( i );
+    if ( outside ) await nextTick();
+    if ( !listeners || active.value !== i ) return;
+    const article = stream.value.children[ i - first.value ];
     if ( focus ) article.querySelector( 'h1' ).focus( { preventScroll: true } );
     article.scrollIntoView( { block: 'start' } );
+}
+
+function appendPaper() {
+    if ( !atEnd() ) pages.value = [ ...pages.value, readPage( last.value + 1 ) ];
+}
+
+async function prependPaper() {
+    // Keep the same line of text under the reader's eyes when scrolling
+    // back from a bookmark. Some browsers already anchor the heading.
+    const heading = stream.value.querySelector( 'h1' );
+    const top = heading.getBoundingClientRect().top;
+    pages.value = [ readPage( first.value - 1 ), ...pages.value ];
+    await nextTick();
+    if ( listeners && heading.isConnected )
+        window.scrollBy( 0, heading.getBoundingClientRect().top - top );
 }
 
 // The paper crossing the upper part of the reading area owns both side panels.
@@ -94,8 +135,13 @@ function followScroll() {
     // A width change can reflow many preceding papers. Keep the same paper in view.
     const resized = viewportWidth !== window.innerWidth;
     viewportWidth = window.innerWidth;
-    if ( resized && active.value !== low ) goTo( active.value );
-    else focusPaper( low );
+    const i = first.value + low;
+    if ( resized && active.value !== i ) return goTo( active.value );
+    focusPaper( i );
+    // Start the next article while the current one is still on screen.
+    if ( i === last.value || stream.value.getBoundingClientRect().bottom < window.innerHeight * 1.5 )
+        appendPaper();
+    if ( low === 0 && first.value > 0 ) prependPaper();
 }
 function scheduleFocus() {
     if ( !frame ) frame = requestAnimationFrame( followScroll );
@@ -122,9 +168,12 @@ function pause() {
     cancelAnimationFrame( motion );
     playing.value = false;
 }
-function toggleScroll() {
+async function toggleScroll() {
     if ( playing.value ) return pause();
-    if ( window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1 ) goTo( 0 );
+    if ( window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1 ) {
+        if ( atEnd() ) await goTo( 0 );
+        else appendPaper();
+    }
     playing.value = true;
     let y = window.scrollY;
     let last = performance.now();
@@ -132,7 +181,10 @@ function toggleScroll() {
         y += Math.min( now - last, 100 ) * 0.032;
         last = now;
         window.scrollTo( 0, y );
-        if ( y + window.innerHeight >= document.documentElement.scrollHeight ) return pause();
+        if ( y + window.innerHeight >= document.documentElement.scrollHeight ) {
+            if ( atEnd() ) return pause();
+            appendPaper();
+        }
         motion = requestAnimationFrame( advance );
     }
     motion = requestAnimationFrame( advance );
@@ -203,7 +255,7 @@ watch(
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" /></svg>
             </button>
             <label class="paper-picker">
-                <span>{{ active + 1 }} of {{ pages.length }}</span>
+                <span>{{ active + 1 }} of {{ papers.length }}</span>
                 <b>{{ ( compact && current.paper.mapLabel ) || current.paper.shortTitle }}</b>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                 <select
@@ -211,8 +263,8 @@ watch(
                     :value="active"
                     @change="goTo( Number( $event.target.value ) )"
                 >
-                    <option v-for="( entry, i ) in pages" :key="entry.paper.id" :value="i">
-                        {{ i + 1 }} · {{ entry.paper.shortTitle }} · {{ entry.paper.year }}
+                    <option v-for="( paper, i ) in papers" v-once :key="paper.id" :value="i">
+                        {{ i + 1 }} · {{ paper.shortTitle }} · {{ paper.year }}
                     </option>
                 </select>
             </label>
@@ -220,7 +272,7 @@ watch(
                 type="button"
                 aria-label="Next paper"
                 title="Next paper"
-                :disabled="active === pages.length - 1"
+                :disabled="active === papers.length - 1"
                 @click="goTo( active + 1 )"
             >
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7" /></svg>
@@ -270,21 +322,21 @@ watch(
         </component>
         <div ref="stream" class="paper-stream">
             <article
-                v-for="( entry, i ) in pages"
-                :key="entry.paper.id"
+                v-for="{ page, i } in pages"
+                :key="page.paper.id"
                 class="paper-article"
-                :data-tone="index.tones.get( paperGroupName( entry.paper ) )"
-                :data-reader-paper="entry.paper.id"
+                :data-tone="index.tones.get( paperGroupName( page.paper ) )"
+                :data-reader-paper="page.paper.id"
                 :aria-current="active === i ? 'true' : undefined"
                 :aria-labelledby="prefix( i ) + 'title'"
                 @click="focusPaper( i )"
                 @focusin="focusControl( i, $event )"
             >
                 <PaperBody
-                    :page="entry"
+                    :page="page"
                     :index="index"
                     :prefix="prefix( i )"
-                    @select="selections.set( entry.paper.id, $event )"
+                    @select="selections.set( page.paper.id, $event )"
                 />
             </article>
         </div>
@@ -301,6 +353,7 @@ watch(
             <KeepAlive>
                 <PaperContext
                     :key="current.paper.id"
+                    lazy
                     :page="current"
                     :index="index"
                     :selection="selections.get( current.paper.id )"

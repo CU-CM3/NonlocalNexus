@@ -14,6 +14,7 @@ import {
     shallowRef,
     watch,
 } from 'vue';
+import MapIcon from '../galaxy/MapIcon.vue';
 import SpacePaperDetails from './SpacePaperDetails.vue';
 import SpacePaperSummary from './SpacePaperSummary.vue';
 import SpaceSelectionBar from './SpaceSelectionBar.vue';
@@ -128,6 +129,12 @@ function separateLink( link, from, to ) {
     return `translate(${-dy * scale} ${dx * scale})`;
 }
 watch( papersById, ( papers ) => {
+    // Changing the publication interval repacks the groups. Recenter the
+    // new layout while keeping the reader's rotation.
+    clearFit();
+    camera.zoom = 1;
+    camera.centerX = camera.centerY = 0.5;
+    hovered.value = focused.value = held.value = null;
     if ( !papers.has( selected.value ) ) selected.value = null;
     trail.value = selected.value ? trail.value.filter( ( entry ) => papers.has( entry.id ) ) : [];
 } );
@@ -989,12 +996,7 @@ watch(
             </template>
             Press Tab to preview a paper. Open Help for the 3D controls.
         </p>
-        <div
-            class="network-controls space-controls"
-            :class="{ 'has-trace': pinnedLink }"
-            role="group"
-            aria-label="3D camera"
-        >
+        <div class="network-controls space-controls" role="group" aria-label="3D camera">
             <button
                 type="button"
                 aria-label="Zoom out"
@@ -1015,9 +1017,7 @@ watch(
                 {{ Math.round( camera.zoom * 100 ) }}%
             </output>
             <button type="button" aria-label="Reset view" @click="resetView">
-                <span class="reset-word">Reset</span>
-                <span class="reset-icon" aria-hidden="true">↺</span>
-                <span class="reset-suffix">view</span>
+                <MapIcon name="reset" />
             </button>
             <SelectPapersButton
                 v-if="!draft && !subgraph && papers.length > 1"
@@ -1030,15 +1030,7 @@ watch(
                 :aria-label="beforeFit ? 'Restore view' : 'Fit connection'"
                 @click="toggleConnectionFit"
             >
-                <template v-if="beforeFit">
-                    <span class="restore-word">Restore</span>
-                    <span class="restore-icon" aria-hidden="true">↶</span>
-                    <span class="fit-suffix">view</span>
-                </template>
-                <template v-else>
-                    Fit
-                    <span class="fit-suffix">connection</span>
-                </template>
+                <MapIcon :name="beforeFit ? 'restore' : 'fit'" />
             </button>
         </div>
     </section>
@@ -1266,14 +1258,6 @@ watch(
 .space-controls button:nth-child(2) {
     font-size: 20px;
 }
-.reset-icon,
-.restore-icon {
-    display: none;
-}
-.reset-suffix,
-.restore-icon + .fit-suffix {
-    margin-left: 0.25em;
-}
 .in-subgraph .space-paper-details {
     max-height: min(58%, calc(100% - 202px));
 }
@@ -1287,30 +1271,13 @@ watch(
         bottom: calc(128px + env(safe-area-inset-bottom));
         max-height: min(42%, calc(100% - 240px));
     }
-    .has-trace .start-selection :deep(span),
-    .has-trace .reset-suffix {
-        display: none;
-    }
 }
 @media (max-width: 450px) {
     .space-controls button {
         padding-inline: 5px;
     }
-    .reset-suffix,
-    .space-controls .fit-suffix {
-        display: none;
-    }
 }
 @media (max-width: 365px) {
-    .reset-word,
-    .has-trace .fit-connection .restore-word {
-        display: none;
-    }
-    .reset-icon,
-    .restore-icon {
-        display: inline;
-        font-size: 18px;
-    }
     .space-controls {
         left: max(6px, env(safe-area-inset-left));
     }

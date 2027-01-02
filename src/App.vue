@@ -21,7 +21,9 @@ import {
 import { countResultsByPaper, findResults, indexResults, resultRowsKey } from './result-search.js';
 import { provideCommunity } from './participation.js';
 import CommunityActions from './components/CommunityActions.vue';
+import CommunityIcon from './components/CommunityIcon.vue';
 import GalaxyIcon from './components/GalaxyIcon.vue';
+import MapIcon from './galaxy/MapIcon.vue';
 import CommunityDialog from './components/CommunityDialog.vue';
 import { matchesAddress } from './catalog.js';
 import { createPacketSelection, packetKey } from './packet-selection.js';
@@ -30,9 +32,12 @@ import { galaxyTravel, historyWriter, requestedAddress } from './galaxy/travel.j
 import ResultFinder from '@/views/ResultFinder.vue';
 import DiscoveryPanel from '@/views/DiscoveryPanel.vue';
 import PaperNetwork from '@/components/PaperNetwork.vue';
+import PublicationYears from '@/components/PublicationYears.vue';
+import { mapDataForYears, publicationYears } from './publication-years.js';
 import TheoremMatrixLink from '@/components/TheoremMatrixLink.vue';
 import {
     createPageIndex,
+    galaxyHome,
     groupHref,
     isGalaxy,
     isPathReader,
@@ -89,9 +94,12 @@ function lookupResults( address ) {
 }
 // Opening a result map must not overwrite the subgraph or camera on the
 // paper map. Use the same scope for its counts and trips into Galaxy.
-const memory = shallowReactive( {} );
-const resultMemory = shallowRef( shallowReactive( {} ) );
+const years = publicationYears( data.papers );
+const memory = shallowReactive( { years: years.initial } );
+const resultMemory = shallowRef( null );
 const mapMemory = computed( () => ( mappedResults.value ? resultMemory.value : memory ) );
+const yearData = computed( () => mapDataForYears( data, mapMemory.value.years ) );
+const filteredYears = computed( () => ( yearData.value === data ? undefined : mapMemory.value.years ) );
 function resultTitle() {
     if ( matrix.value && searches.results.section === 'theory' )
         return 'Theorem matrix · ' + siteTitle;
@@ -122,7 +130,7 @@ function finishSelection() {
 const visited = reactive( new Set() );
 const finder = ref( null );
 const secondary = ref( true );
-const visiblePapers = computed( () => mapMemory.value.visible ?? data.papers );
+const visiblePapers = computed( () => mapMemory.value.visible ?? yearData.value.papers );
 const visibleMatches = computed( () =>
     visiblePapers.value.map( ( paper ) => matchCounts.value.get( paper.id ) ).filter( Boolean ),
 );
@@ -132,6 +140,7 @@ const count = computed( () =>
 );
 const help = ref( null );
 const browseButton = ref( null );
+const resultsButton = ref( null );
 const browsing = ref( false );
 const discovery = ref( null );
 const main = ref( null );
@@ -183,6 +192,12 @@ async function openHelp( showPapers = false, trigger ) {
         help.value.querySelector( '#map-paper-search' )?.focus();
 }
 
+function searchAllPapers() {
+    searches.discovery.query = network.value.browseQuery;
+    searches.discovery.checkedOnly = network.value.checkedOnly;
+    navigate( 'discovery' );
+}
+
 function helpShortcut( event ) {
     if ( page.value || galaxyHash.value ) return;
     const browse =
@@ -223,6 +238,7 @@ function cancelVisit( event ) {
 
 async function showMode( destination, restoreOpener = false ) {
     if ( help.value.open ) help.value.close();
+    const previous = mode.value;
     visited.add( destination );
     mode.value = destination;
     await nextTick();
@@ -249,6 +265,10 @@ async function showMode( destination, restoreOpener = false ) {
     window.scrollTo( 0, 0 );
     if ( destination === 'discovery' ) discovery.value.focusSearch();
     if ( destination === 'results' ) finder.value.focusView();
+    if ( destination === 'reading' && !mapHash.value && !galaxyHash.value ) {
+        if ( previous === 'discovery' ) browseButton.value?.focus( { preventScroll: true } );
+        if ( previous === 'results' ) resultsButton.value?.focus( { preventScroll: true } );
+    }
 }
 
 function navigate( destination ) {
@@ -326,7 +346,7 @@ function visitGalaxy(
     const target = href || mapHash.value || location.pathname + location.search;
     // Keep the original map scope when the reader uses the galaxy or a shared result link.
     const state = href
-        ? { mode: 'reading', baseMap: mapHash.value, fullGalaxy: history.state?.fullGalaxy }
+        ? { mode: 'reading', baseMap: mapHash.value, fullGalaxy: galaxyFull.value }
         : { mode: 'reading' };
     if ( !href && locate ) state.planetOrigin = { ...locate, href: galaxyHash.value };
     if ( initialHighlight ) state.galaxyPanel = { highlight: initialHighlight };
@@ -508,20 +528,30 @@ async function followLocation( { openSearch = false } = {} ) {
     page.value = null;
     planetVisit.value = typeof origin?.href === 'string' && isGalaxy( origin.href ) ? origin : null;
     const leavingGalaxy = !galaxy && !!galaxyHash.value;
-    const full = !!( galaxy && history.state?.fullGalaxy );
+    // Shared detail links can refer to later papers. The overview uses the
+    // map's own interval again, including when reached from a shared link.
+    const full = galaxy && location.hash !== galaxyHome && ( history.state?.fullGalaxy ?? true );
     const withinGalaxy = galaxy && galaxyHash.value && !returning && full === galaxyFull.value;
     galaxyHash.value = galaxy ? location.hash : '';
     galaxyFull.value = full;
     if ( withinGalaxy && base === mapHash.value ) return;
     const previousMap = mapHash.value;
     mapHash.value = resultMap || located ? base : '';
-    if ( resultMap && resultMemory.value.hash !== base )
-        resultMemory.value = shallowReactive( { hash: base } );
-    if ( located && items.get( located ).tier !== 'core' ) secondary.value = true;
+    if ( resultMap && resultMemory.value?.hash !== base )
+        resultMemory.value = shallowReactive( { hash: base, years: years.initial } );
+    const locate = located && !galaxy && previousMap !== base;
+    if ( locate ) {
+        const paper = items.get( located );
+        if ( paper.tier !== 'core' ) secondary.value = true;
+        const { first, last } = memory.years;
+        if ( paper.year < first || paper.year > last )
+            memory.years = { first: Math.min( first, paper.year ), last: Math.max( last, paper.year ) };
+    }
     if ( search ) {
         const filters = searches[ resultMap ? 'results' : search.mode ];
         Object.assign( filters, search.filters );
         if ( !search.filters.area ) delete filters.area;
+        if ( !search.filters.leanOnly ) delete filters.leanOnly;
         if ( !search.filters.linkedOnly ) delete filters.linkedOnly;
         if ( !search.filters.connection ) delete filters.connection;
     }
@@ -545,7 +575,7 @@ async function followLocation( { openSearch = false } = {} ) {
     );
     if ( planetVisit.value && !returning && !page.value && !galaxyHash.value )
         return network.value?.locateFromGalaxy( planetVisit.value );
-    if ( located && !galaxy && !resume && !page.value && mapHash.value === location.hash )
+    if ( locate && !page.value && mapHash.value === location.hash )
         network.value?.locatePaper( located );
 }
 
@@ -609,67 +639,9 @@ onBeforeUnmount( () => {
         class="masthead"
         :class="{ 'on-canvas': mode === 'reading' }"
     >
-        <a
-            v-if="mode === 'reading'"
-            class="nexus-brand"
-            href="./"
-            aria-label="Nonlocal Nexus home"
-            title="Nonlocal Nexus home"
-        >
+        <a v-if="mode === 'reading'" class="nexus-brand" href="./" aria-label="Nonlocal Nexus home">
             <img src="/favicon.svg" width="32" height="32" alt="" />
         </a>
-        <button
-            v-if="mode === 'reading' && !mappedResults && data.papers.length"
-            class="find-paper"
-            title="Find papers"
-            aria-controls="discovery-panel"
-            @click="navigate( 'discovery' )"
-        >
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <circle cx="10" cy="10" r="7" />
-                <path d="m15 15 6 6" />
-            </svg>
-            <span>Find papers</span>
-        </button>
-        <button
-            v-if="mode === 'reading' && data.claims.length"
-            class="find-results"
-            :title="mappedResults ? 'Return to results' : 'Find results'"
-            aria-controls="result-finder"
-            @click="navigate( 'results' )"
-        >
-            <svg
-                v-if="!mappedResults"
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                aria-hidden="true"
-            >
-                <path d="M4 5h16M4 12h16M4 19h10" />
-            </svg>
-            <span v-if="mappedResults">
-                ←
-                <span class="return-label">Results</span>
-            </span>
-            <span v-else>Find results</span>
-        </button>
-        <a
-            v-if="mode === 'reading' && data.core"
-            class="lean-library-link"
-            href="./?lean="
-            title="Lean library"
-            aria-label="Lean library"
-        >
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
-            </svg>
-            <span>Lean</span>
-        </a>
-        <TheoremMatrixLink
-            v-if="data.claims.length && !galaxyHash"
-            :hidden="mode !== 'reading'"
-            @open="openPage"
-        />
         <button
             v-if="mode === 'reading' && data.papers.length"
             ref="browseButton"
@@ -677,38 +649,53 @@ onBeforeUnmount( () => {
             aria-keyshortcuts="/"
             aria-haspopup="dialog"
             aria-controls="atlas-help"
-            :title="
-                mappedResults
-                    ? 'Browse papers with matching results (/)'
-                    : 'Browse map papers by group (/)'
-            "
+            :aria-label="mappedResults ? 'Matching papers' : 'Papers'"
+            aria-describedby="map-paper-count"
             @click="openHelp( true, $event.currentTarget )"
         >
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
-            </svg>
-            <span v-if="mappedResults">
-                <span class="map-result-count">
-                    {{ resultCount }} {{ resultCount === 1 ? 'result' : 'results' }} in
-                </span>
-                {{ count }} {{ count === 1 ? 'paper' : 'papers' }}
-            </span>
-            <span v-else>
+            <MapIcon name="book" />
+            <span id="map-paper-count" class="paper-total" aria-live="polite" aria-atomic="true">
                 {{ count }}
-                <span v-if="!secondary" class="count-total">of {{ data.papers.length }}</span>
-                {{ count === 1 ? 'paper' : 'papers' }}
+                <span class="sr-only">
+                    of {{ mappedResults ? visiblePapers.length : data.papers.length }} papers on the
+                    map
+                </span>
+            </span>
+        </button>
+        <button
+            v-if="mode === 'reading' && data.claims.length"
+            ref="resultsButton"
+            class="find-results"
+            :aria-label="mappedResults ? 'Return to results' : 'Find results'"
+            :aria-describedby="mappedResults ? 'map-result-count' : undefined"
+            aria-controls="result-finder"
+            @click="navigate( 'results' )"
+        >
+            <MapIcon name="results" />
+            <span
+                v-if="mappedResults"
+                id="map-result-count"
+                class="result-total"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                {{ resultCount }}
+                <span class="sr-only">
+                    {{ resultCount === 1 ? 'result' : 'results' }} in {{ count }}
+                    {{ count === 1 ? 'paper' : 'papers' }}
+                </span>
             </span>
         </button>
         <a
-            v-if="mode === 'reading' && data.papers.length && !mappedResults"
-            class="read-all-papers"
-            :href="readerHref()"
-            @click.left.exact.prevent="openPage( readerHref(), $event.currentTarget )"
+            v-if="mode === 'reading' && data.core"
+            class="lean-library-link"
+            href="./?lean="
+            aria-label="Lean library"
         >
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14" />
+                <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
             </svg>
-            Read all papers
+            <span>Lean</span>
         </a>
         <button
             v-if="mappedResults"
@@ -716,7 +703,7 @@ onBeforeUnmount( () => {
             aria-label="Clear map highlights"
             @click="navigate( 'reading' )"
         >
-            Clear
+            <MapIcon name="close" />
         </button>
         <button
             type="button"
@@ -731,6 +718,15 @@ onBeforeUnmount( () => {
             <GalaxyIcon v-if="searchOrigin === 'Galaxy'" />
             <template v-else>{{ searchOrigin }}</template>
         </button>
+        <TheoremMatrixLink
+            v-if="mode === 'results' && !( matrix && searches.results.section === 'theory' )"
+            @open="openPage"
+        />
+        <PublicationYears
+            v-if="!galaxyHash && ( mode === 'reading' || mode === 'map' )"
+            v-model="mapMemory.years"
+            :years="years"
+        />
         <button
             type="button"
             id="help-trigger"
@@ -738,11 +734,12 @@ onBeforeUnmount( () => {
             aria-label="Help"
             aria-haspopup="dialog"
             aria-controls="atlas-help"
-            title="Help (?)"
+            aria-keyshortcuts="?"
+            :title="mode === 'reading' ? undefined : 'Help (?)'"
         >
             ?
         </button>
-        <div class="view-actions"><CommunityActions /></div>
+        <div class="view-actions"><CommunityActions :icon-only="mode === 'reading'" /></div>
     </header>
 
     <dialog
@@ -771,7 +768,13 @@ onBeforeUnmount( () => {
         </div>
     </dialog>
 
-    <dialog id="atlas-help" ref="help" aria-labelledby="atlas-help-title" :class="{ browsing }">
+    <dialog
+        id="atlas-help"
+        ref="help"
+        aria-labelledby="atlas-help-title"
+        :class="{ browsing }"
+        @close="browsing = false"
+    >
         <header class="help-heading">
             <h2 id="atlas-help-title">
                 {{
@@ -785,7 +788,7 @@ onBeforeUnmount( () => {
             <form method="dialog">
                 <button
                     type="submit"
-                    :aria-label="browsing ? 'Close groups' : 'Close help'"
+                    :aria-label="browsing ? 'Close papers' : 'Close help'"
                     autofocus
                 >
                     Close
@@ -797,8 +800,10 @@ onBeforeUnmount( () => {
                 <h3>Reader contributions</h3>
                 <p>
                     Select
+                    <CommunityIcon review />
                     <strong>Review</strong>
                     to compare a Lean statement or a recorded experiment with the paper. Select
+                    <CommunityIcon />
                     <strong>Contribute</strong>
                     to suggest a change, propose a research direction or share a summary.
                     Maintainers check submissions before publication.
@@ -822,9 +827,9 @@ onBeforeUnmount( () => {
                     quotes to search the text. Expand a match to see each term in context.
                 </p>
                 <p>
-                    Theorem matrix opens all theory results from any map view. The matrix groups
-                    results by area and paper. T means theory. N means numerical work. Use the arrow
-                    keys to select a result. Show on map highlights matching papers.
+                    Theorem matrix shows all theory results. The matrix groups results by area and
+                    paper. T means theory. N means numerical work. Use the arrow keys to select a
+                    result. Show on map highlights matching papers.
                 </p>
                 <h3>Follow connections</h3>
                 <p>
@@ -872,10 +877,22 @@ onBeforeUnmount( () => {
             <button v-if="!secondary" type="button" @click="setScope( true )">
                 Include related papers
             </button>
+            <button type="button" aria-controls="discovery-panel" @click="searchAllPapers">
+                <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7" />
+                    <path d="m15 15 6 6" />
+                </svg>
+                Search all papers
+            </button>
             <a
                 :href="readerHref()"
                 @click.left.exact.prevent="openPage( readerHref(), browseButton )"
             >
+                <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                    <path
+                        d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"
+                    />
+                </svg>
                 Read all papers
             </a>
         </div>
@@ -930,12 +947,16 @@ onBeforeUnmount( () => {
         :class="{ 'simple-mode': mode !== 'map', 'reading-mode': mode === 'reading' }"
     >
         <ResearchMap
-            v-if="mode === 'map'"
-            :data="data"
+            v-if="mode === 'map' && yearData.papers.length"
+            :data="yearData"
+            :catalog="data"
             :items="items"
             @open-paper="openRecord"
             @open-connection="( id ) => openPage( linkHref( id ) )"
         />
+        <p v-else-if="mode === 'map'" class="atlas-loading map-empty-years" role="status">
+            No papers in this year range. Select All years to show the collection.
+        </p>
         <div class="center" :hidden="mode === 'map'">
             <section
                 v-if="mode === 'reading'"
@@ -948,6 +969,8 @@ onBeforeUnmount( () => {
                     ref="network"
                     :key="mappedResults ? mapHash : 'reading'"
                     :data="data"
+                    :year-data="yearData"
+                    :years="years"
                     :browsing="browsing"
                     :checks-for="index.checksFor"
                     :galaxy-hash="galaxyHash"
@@ -967,7 +990,12 @@ onBeforeUnmount( () => {
                     @open-group="
                         ( bundle, enabled, trigger ) =>
                             openPage(
-                                groupHref( bundle, mappedResults || secondary, enabled ),
+                                groupHref(
+                                    bundle,
+                                    mappedResults || secondary,
+                                    enabled,
+                                    filteredYears,
+                                ),
                                 trigger,
                             )
                     "
